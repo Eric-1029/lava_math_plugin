@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 7,
+  "noteId": 7001,
+  "notePageId": 1,
+  "workspaceId": 1,
+  "workspacePageIds": [
+    1,
+    2
+  ],
+  "branchIds": [
+    "main",
+    "branch_72faacb6-e2f6-4db8-9350-116a2405c828"
+  ],
+  "notePageIdsByBranch": {
+    "main": 1,
+    "branch_72faacb6-e2f6-4db8-9350-116a2405c828": 2
+  },
+  "sourceWidgetIds": [
+    1001,
+    1002
+  ],
+  "embedId": 2001,
+  "source": "synthetic-test-only",
+  "archiveSha256": "48bf07a996e101c6bc2184f42d8abce5d953831732268085f7262de30f786276",
+  "fileSha256": {
+    "branches\/main\/operation.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "branches\/main\/snapshot.bin": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "branches\/main\/page_content.bin": "4f23323e88e147e5af07f411401425109aed4779b6fa896eff162702826839dd",
+    "branches\/main\/image_objects.bin": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "branches\/main\/note_math_embeds.bin": "790637dd24739daf7f4663e6a40b0d8d54e2b7fc4d05b4091b454441186e0888",
+    "branches\/branch_72faacb6-e2f6-4db8-9350-116a2405c828\/operation.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "branches\/branch_72faacb6-e2f6-4db8-9350-116a2405c828\/snapshot.bin": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "branches\/branch_72faacb6-e2f6-4db8-9350-116a2405c828\/image_objects.bin": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "branches\/branch_72faacb6-e2f6-4db8-9350-116a2405c828\/note_math_embeds.bin": "d74a047072e9d12be1cc609e96e1a378e430a426ed79f2a12032b0aa46dc072f",
+    "branches\/branch_72faacb6-e2f6-4db8-9350-116a2405c828\/page_content.bin": "1be99b31e09f0a06b59e18320ea84866b8ec85b627723374b1ef57b71434ba62",
+    "math\/math_snapshot.bin": "28dfd07632f74fc68023b8dc6b91ac8804865305234a3f729301e9b82bcb0386",
+    "page_defaults.bin": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "page_id_allocator.bin": "0fa2f260ffd1744eaa7e0367ca829d66a3fd4fa1b6c15394d56d93e76b4d9dba",
+    "branches.bin": "37cc981d0eb1ae2bcc14d657825679e7a8fe6cb900892da792f67fded3e1d2b5",
+    "preview.png": "ca97889606ebf545a5bd3c570edd011d9c83bc233dfe947187e407cb968795f9"
+  },
+  "restoreVerified": true,
+  "pdfRedPixels": 722,
+  "pdfSha256": "4601a5b4a737350264403fbdef83deedef658d561aeb8ba9c5e9cb3c18b75bed"
+}

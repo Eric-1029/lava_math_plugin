@@ -15,7 +15,7 @@
 ## 验收门槛
 
 - [ ] 现有函数/几何编辑、页面导航、设置、命中和触控笔交互与 P0 基线等价。
-- [ ] note 级源跨分支共享，placement 仍归 branch；notePageId/workspacePageId/objectId 引用稳定。
+- [ ] note 级源跨分支共享，placement 仍归 branch；复制分支会分配新的 notePageId，并重映射 placement，workspacePageId 继续引用共享源。稳定 ID 不表示不同分支页面使用相同 ID。
 - [ ] 编辑后全部相关嵌入失效更新，其他笔迹、图片和 PDF 层级及输入响应正常。
 - [ ] v7 原件保留；转换失败不发布新源，不编造精确分数/根式，不丢未知或不支持的数据。
 - [ ] 多页/多分支引用、复制、删除、回收站、恢复、备份和 PDF/缩略图导出通过。

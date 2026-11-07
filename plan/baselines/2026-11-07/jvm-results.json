@@ -1,0 +1,146 @@
+{
+  "suites": [
+    {
+      "name": "com.lavacrafter.notes.canvas.CanvasDocumentMathSaveTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.618"
+    },
+    {
+      "name": "com.lavacrafter.notes.canvas.selection.CanvasMathSelectionTransformTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.229"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.AppPreferencesMathTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.266"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathContentModelsCompatibilityTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.166"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathPageStatePersistenceTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.067"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathPreciseSnapshotTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.051"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathWorkspaceRepositoryTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.018"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathEmbedRenderingTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.31"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathEmbedSupportTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.012"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathLatexPreviewTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathNumericInputTest",
+      "tests": "24",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.584"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathOverlayGeometryTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.004"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathPageNavigationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.44"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathSamplingTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.068"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathTouchRouterTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.194"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathWorkspaceEditorSessionTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.088"
+    },
+    {
+      "name": "com.lavacrafter.notes.workspace.MathNavigationPersistenceTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.066"
+    }
+  ],
+  "totals": {
+    "tests": 90,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

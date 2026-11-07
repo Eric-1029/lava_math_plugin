@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-07",
+  "device": {
+    "model": "SM-S948W",
+    "api": 37,
+    "androidRelease": "17"
+  },
+  "sourceCommit": "129a046ddf9a56eb742bd0b8dbaf46e7f522268f",
+  "additionalTest": "MathMigrationBaselineDeviceTest.kt (uncommitted at validation)",
+  "existing": {
+    "tests": 11,
+    "failures": 0,
+    "classNames": [
+      "com.lavacrafter.notes.math.MathPaperDeviceIntegrationTest",
+      "com.lavacrafter.notes.math.MathPageNavigationDeviceTest"
+    ],
+    "seconds": 15.174,
+    "deviceSettingsRestored": true
+  },
+  "fixture": {
+    "tests": 1,
+    "failures": 0,
+    "className": "com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest",
+    "seconds": 0.321,
+    "firstAttempt": "Fixture used original notePageId after branch duplication; corrected to copied branch page ID. No production code changed."
+  },
+  "physicalStylusTested": false,
+  "actualImeInteractionTested": false,
+  "api30Tested": false,
+  "wholeSuiteTested": false
+}

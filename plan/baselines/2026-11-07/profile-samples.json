@@ -1,0 +1,188 @@
+{
+  "scope": "Descriptive math sampling micro-workload; not editor frame time or final performance gate",
+  "deviceApi": 37,
+  "sampleCount": 5,
+  "durationMs": {
+    "min": 9.128125,
+    "median": 9.537969,
+    "max": 15.964323
+  },
+  "samples": [
+    {
+      "artifactDirectory": "profile-01",
+      "runId": "20261107T191508Z",
+      "passed": true,
+      "scenarioCount": 13,
+      "math": {
+        "scenario": "math-graph-zoom",
+        "zoomSteps": 4,
+        "samplePointCount": 15085,
+        "maxSamplePointCount": 7961,
+        "durationMs": 9.537969,
+        "saveCount": 0,
+        "previewCount": 0
+      },
+      "environment": {
+        "variant": "profile",
+        "deviceModel": "SM-S948W",
+        "androidRelease": "17",
+        "orientation": "portrait",
+        "refreshRateHz": 60.00001,
+        "commit": "129a046ddf9a56eb742bd0b8dbaf46e7f522268f"
+      },
+      "batteryPercent": 71.0,
+      "batteryTemperatureC": 34.1,
+      "thermalStatus": 0.0,
+      "wholeProfileWorkloadEndMemoryKb": {
+        "totalPssKb": 124648,
+        "nativeHeapKb": 24797
+      },
+      "deviceSettingsRestored": true,
+      "crashCount": 0,
+      "anrCount": 0
+    },
+    {
+      "artifactDirectory": "profile-03",
+      "runId": "20261107T192125Z",
+      "passed": true,
+      "scenarioCount": 13,
+      "math": {
+        "scenario": "math-graph-zoom",
+        "zoomSteps": 4,
+        "samplePointCount": 15085,
+        "maxSamplePointCount": 7961,
+        "durationMs": 15.964323,
+        "saveCount": 0,
+        "previewCount": 0
+      },
+      "environment": {
+        "variant": "profile",
+        "deviceModel": "SM-S948W",
+        "androidRelease": "17",
+        "orientation": "portrait",
+        "refreshRateHz": 60.00001,
+        "commit": "129a046ddf9a56eb742bd0b8dbaf46e7f522268f"
+      },
+      "batteryPercent": 69.0,
+      "batteryTemperatureC": 35.2,
+      "thermalStatus": 0.0,
+      "wholeProfileWorkloadEndMemoryKb": {
+        "totalPssKb": 124105,
+        "nativeHeapKb": 24431
+      },
+      "deviceSettingsRestored": true,
+      "crashCount": 0,
+      "anrCount": 0
+    },
+    {
+      "artifactDirectory": "profile-04",
+      "runId": "20261107T192141Z",
+      "passed": true,
+      "scenarioCount": 13,
+      "math": {
+        "scenario": "math-graph-zoom",
+        "zoomSteps": 4,
+        "samplePointCount": 15085,
+        "maxSamplePointCount": 7961,
+        "durationMs": 9.327761,
+        "saveCount": 0,
+        "previewCount": 0
+      },
+      "environment": {
+        "variant": "profile",
+        "deviceModel": "SM-S948W",
+        "androidRelease": "17",
+        "orientation": "portrait",
+        "refreshRateHz": 60.00001,
+        "commit": "129a046ddf9a56eb742bd0b8dbaf46e7f522268f"
+      },
+      "batteryPercent": 69.0,
+      "batteryTemperatureC": 35.5,
+      "thermalStatus": 0.0,
+      "wholeProfileWorkloadEndMemoryKb": {
+        "totalPssKb": 124892,
+        "nativeHeapKb": 24889
+      },
+      "deviceSettingsRestored": true,
+      "crashCount": 0,
+      "anrCount": 0
+    },
+    {
+      "artifactDirectory": "profile-05",
+      "runId": "20261107T192156Z",
+      "passed": true,
+      "scenarioCount": 13,
+      "math": {
+        "scenario": "math-graph-zoom",
+        "zoomSteps": 4,
+        "samplePointCount": 15085,
+        "maxSamplePointCount": 7961,
+        "durationMs": 10.360833,
+        "saveCount": 0,
+        "previewCount": 0
+      },
+      "environment": {
+        "variant": "profile",
+        "deviceModel": "SM-S948W",
+        "androidRelease": "17",
+        "orientation": "portrait",
+        "refreshRateHz": 60.00001,
+        "commit": "129a046ddf9a56eb742bd0b8dbaf46e7f522268f"
+      },
+      "batteryPercent": 69.0,
+      "batteryTemperatureC": 35.5,
+      "thermalStatus": 0.0,
+      "wholeProfileWorkloadEndMemoryKb": {
+        "totalPssKb": 124070,
+        "nativeHeapKb": 23970
+      },
+      "deviceSettingsRestored": true,
+      "crashCount": 0,
+      "anrCount": 0
+    },
+    {
+      "artifactDirectory": "profile-06",
+      "runId": "20261107T192210Z",
+      "passed": true,
+      "scenarioCount": 13,
+      "math": {
+        "scenario": "math-graph-zoom",
+        "zoomSteps": 4,
+        "samplePointCount": 15085,
+        "maxSamplePointCount": 7961,
+        "durationMs": 9.128125,
+        "saveCount": 0,
+        "previewCount": 0
+      },
+      "environment": {
+        "variant": "profile",
+        "deviceModel": "SM-S948W",
+        "androidRelease": "17",
+        "orientation": "portrait",
+        "refreshRateHz": 60.00001,
+        "commit": "129a046ddf9a56eb742bd0b8dbaf46e7f522268f"
+      },
+      "batteryPercent": 69.0,
+      "batteryTemperatureC": 36.4,
+      "thermalStatus": 0.0,
+      "wholeProfileWorkloadEndMemoryKb": {
+        "totalPssKb": 125587,
+        "nativeHeapKb": 25510
+      },
+      "deviceSettingsRestored": true,
+      "crashCount": 0,
+      "anrCount": 0
+    }
+  ],
+  "excludedAttempts": [
+    {
+      "artifactDirectory": "profile-performance",
+      "reason": "Windows GBK decoding failed during artifact collection; rerun with Python -X utf8."
+    },
+    {
+      "artifactDirectory": "profile-02",
+      "reason": "No fresh workload events; runner timed out. Later repetitions explicitly force-stopped Profile user 0 before launch."
+    }
+  ],
+  "repeatCommand": "adb shell am force-stop --user 0 com.lavacrafter.notes.profile; python -X utf8 tools/device-test/run.py --suite profile-performance --orientation portrait --refresh-rate 60 --adb <adb-path> --artifacts <unique-output-dir>"
+}
