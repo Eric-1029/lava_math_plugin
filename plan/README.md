@@ -25,8 +25,8 @@ StudioProjects/
 - 已确认 `lava_note` 的 minSdk 从 24 提升到 30，compileSdk/targetSdk 维持 37；本次升级后的版本不支持 API 24–29，不建设 Activity 编辑回退。
 - 已确认先做最小公式编辑页，验证独立 APK 的原位远程 UI，再迁移现有完整数学工作区。
 - 三个仓库已在本地并排；两个新仓库尚无 Gradle/AIDL/APK 实现，插件仓库已有阶段计划和 P0 合成基线。
-- 当前宿主 minSdk 仍为 24；P0 已完成宿主 Debug/AndroidTest/Profile 构建、90 项定向 JVM 测试、12 项真机测试和采样微场景基线。
-- P0 已完成，P1–P8 待执行。实际覆盖及未测范围见 [P0 执行记录](baselines/2026-11-07/README.md)。
+- 当前宿主 minSdk 已为 30，compileSdk/targetSdk 为 37；P1 升级后再次通过 90 项定向 JVM、12 项 API 37 真机回归，APK 最低版本和原数学文件不变均已核对。
+- P0、P1 已完成，P2–P8 待执行。基线范围见 [P0 执行记录](baselines/2026-11-07/README.md)，升级验收见 [P1 执行记录](validation/phase-01-2026-11-07/README.md)；API 30 运行验收仍待 P2。
 
 ## 仓库执行顺序
 
@@ -35,7 +35,7 @@ StudioProjects/
 | Phase | 仓库内执行顺序 | 完成后才可进入 |
 | --- | --- | --- |
 | [P0 准备与基线（已完成）](phase-00-preparation.md) | note → plugin（计划）→ api（现状核对） | P1 |
-| [P1 宿主 SDK 升级](phase-01-host-sdk.md) | note | P2 |
+| [P1 宿主 SDK 升级（已完成）](phase-01-host-sdk.md) | note | P2 |
 | [P2 最小双 APK PoC](phase-02-apk-poc.md) | api → plugin → note → 双 APK 验收 | P3；本阶段是 Go/No-Go |
 | [P3 嵌入渲染验证](phase-03-rendering.md) | api → plugin → note → 联调 | P4 |
 | [P4 正式文档与保存](phase-04-document-save.md) | api → plugin → note → 联调 | P5 |
@@ -54,4 +54,4 @@ StudioProjects/
 
 每个 phase 在对应文件补充：三个仓库的实际分支/SHA/API 版本、测试命令和结果、设备/API、人工交互或截图证据、性能对照（涉及性能时）、未通过项与下一步。未运行、被阻塞和失败分别记录；局部通过不等于全套通过。
 
-2026-11-07 本轮完成计划复核与 P0：新增隔离设备测试、合成 v7 归档、恢复后 PDF/PNG、功能清单和实测记录。SDK 升级与插件工程仍待执行；本轮改动尚未提交或推送。后续 SDK 升级、PoC 和正式迁移分开提交，与本任务无关的既有问题单独记录。
+2026-11-07 已完成 P0 和 P1，宿主 SDK 升级独立提交为 `b05619354cc923e6929f58ea6d14970e02db35c7`。插件工程、PoC 和正式迁移后续分别实施与提交；提交和推送状态以各仓库 Git 状态为准，与本任务无关的既有问题单独记录。

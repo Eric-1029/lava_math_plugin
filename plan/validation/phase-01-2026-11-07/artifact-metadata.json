@@ -1,0 +1,27 @@
+{
+  "apk": [
+    {
+      "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+      "minSdk": 30,
+      "targetSdk": 37,
+      "compileSdk": 37,
+      "sha256": "3fd2a02cb4029d646960e81bbbfc7ff6b7da18bc2bb0290d88685005bae68b8f",
+      "bytes": 113511301
+    },
+    {
+      "artifact": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "minSdk": 30,
+      "targetSdk": 37,
+      "compileSdk": 37,
+      "sha256": "522e33eee02d21256f754929d2a639449af35bf4338e977e51ed02f5b981da39",
+      "bytes": 6790865
+    }
+  ],
+  "releaseMergedManifest": {
+    "artifact": "app\\build\\intermediates\\merged_manifest\\release\\processReleaseMainManifest\\AndroidManifest.xml",
+    "minSdk": 30,
+    "targetSdk": 37
+  },
+  "releaseApkBuilt": false,
+  "sourceCommit": "b05619354cc923e6929f58ea6d14970e02db35c7"
+}
