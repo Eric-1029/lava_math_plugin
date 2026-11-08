@@ -5,7 +5,9 @@ import android.app.Service
 import android.content.Intent
 import android.os.*
 import com.lavacrafter.plugin.api.*
-import com.lavacrafter.plugin.api.poc.PocMathDocument
+import com.lavacrafter.plugin.math.*
+import com.lavacrafter.plugin.api.document.IDocumentHost
+import com.lavacrafter.plugin.math.MathEditorDraft
 import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
@@ -18,11 +20,10 @@ import java.util.concurrent.RejectedExecutionException
 class MathPluginService : Service() {
     private val io = Executors.newSingleThreadExecutor()
     private val sessions = ConcurrentHashMap<String, Session>()
-    @Volatile private var negotiated = false
     @Volatile private var destroyed = false
 
     private inner class Session(val id: String, @Volatile var revision: Long,
-        val host: IHostBridge, val events: IPluginEvents) {
+        var document: PluginMathDocument, val host: IDocumentHost, val events: IMathEvents) {
         @Volatile var generation = -1L
         @Volatile var closed = false
         val pending = AtomicReference<SamplingRequest?>()
@@ -36,30 +37,44 @@ class MathPluginService : Service() {
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
             caller()
-            if (major != PluginProtocol.MAJOR || minor < 0) return -1
-            negotiated = true
-            return PluginProtocol.MINOR
+            return if (major == PluginProtocol.MAJOR && minor >= 0) PluginProtocol.MINOR else -1
         }
-
-        override fun openSession(id: String, source: ParcelFileDescriptor, revision: Long,
-            host: IHostBridge, events: IPluginEvents) {
+        override fun getCapability(id: String, major: Int, minor: Int): IBinder? {
             caller()
-            if (!negotiated || id.length !in 1..80 || revision < 0) {
-                source.close()
+            return if (id == MathProtocol.CAPABILITY && major == MathProtocol.MAJOR && minor in 0..MathProtocol.MINOR) mathBinder else null
+        }
+    }
+
+    private val mathBinder = object : IMathPlugin.Stub() {
+        override fun openSession(id: String, documentId: String, source: ParcelFileDescriptor?, revision: Long,
+            host: IDocumentHost, events: IMathEvents) {
+            caller()
+            if (id.length !in 1..80 || revision < 0) {
+                source?.close()
                 runCatching { events.onError(id, "PROTOCOL", "Handshake required") }
                 return
             }
-            io.execute {
+            enqueue(source) {
                 runCatching {
-                    read(source)
+                    com.lavacrafter.plugin.api.document.DocumentEnvelope.requireUuid(documentId)
+                    val document = if (source == null) {
+                        require(revision == 0L)
+                        PluginMathDocument.create(documentId)
+                    } else ParcelFileDescriptor.AutoCloseInputStream(source).use {
+                        PluginMathDocument.decode(com.lavacrafter.plugin.api.document.DocumentEnvelope.readBytes(it))
+                    }
+                    require(document.id == documentId) { "Document identity mismatch" }
                     check(!destroyed) { "Service closed" }
                     close(id)
                     check(sessions.size < 4) { "Session budget exceeded" }
-                    val session = Session(id, revision, host, events)
+                    val session = Session(id, revision, document, host, events)
                     host.asBinder().linkToDeath(session.death, 0)
                     sessions[id] = session
-                    events.onOpened(id, revision, Process.myPid(), MathCurveSampler.ENGINE)
-                }.onFailure { runCatching { events.onError(id, "DOCUMENT", it.message.orEmpty()) } }
+                    withDraft(document.draft) { events.onOpened(id, revision, Process.myPid(), MathCurveSampler.ENGINE, it) }
+                }.onFailure {
+                    source?.close()
+                    runCatching { events.onError(id, "DOCUMENT", it.message.orEmpty()) }
+                }
             }
         }
 
@@ -77,21 +92,24 @@ class MathPluginService : Service() {
             schedule(session)
         }
 
-        override fun requestSave(id: String, requestId: Long, draft: ParcelFileDescriptor) {
+        override fun requestSave(id: String, requestId: String, draft: ParcelFileDescriptor) {
             caller()
             val session = sessions[id]
             if (session == null) { draft.close(); return }
-            io.execute {
+            enqueue(draft) {
                 val result = runCatching {
-                    val document = read(draft)
+                    val editor = read(draft)
                     check(sessions[id] === session) { "Session closed" }
+                    val document = session.document.copy(draft = editor)
                     val bytes = document.encode()
                     val base = session.revision
                     val fd = session.host.beginWrite(id, base, requestId)
                     ParcelFileDescriptor.AutoCloseOutputStream(fd).use { it.write(bytes) }
                     val hash = MessageDigest.getInstance("SHA-256").digest(bytes)
                         .joinToString("") { "%02x".format(it.toInt() and 255) }
-                    session.host.finishWrite(id, base, requestId, bytes.size, hash)
+                    val revision = session.host.finishWrite(id, base, requestId, bytes.size, hash)
+                    session.document = document
+                    revision
                 }
                 result.onSuccess {
                     session.revision = it
@@ -105,9 +123,20 @@ class MathPluginService : Service() {
         override fun closeSession(id: String) { caller(); close(id) }
     }
 
-    private fun caller() = PeerIdentity.requireCaller(this, PluginProtocol.HOST_PACKAGE)
-    private fun read(fd: ParcelFileDescriptor): PocMathDocument =
-        ParcelFileDescriptor.AutoCloseInputStream(fd).use { PocMathDocument.decode(PocMathDocument.readBytes(it)) }
+    private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
+    private fun enqueue(fd: ParcelFileDescriptor?, action: () -> Unit) {
+        try { io.execute(action) }
+        catch (_: RejectedExecutionException) { fd?.close() }
+    }
+    private fun read(fd: ParcelFileDescriptor): MathEditorDraft =
+        ParcelFileDescriptor.AutoCloseInputStream(fd).use { MathEditorDraft.decode(MathEditorDraft.readBytes(it)) }
+    private fun withDraft(draft: MathEditorDraft, block: (ParcelFileDescriptor) -> Unit) {
+        val file = File.createTempFile("editor-draft-", ".json", cacheDir)
+        try {
+            file.writeBytes(draft.encode())
+            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use(block)
+        } finally { file.delete() }
+    }
 
     private fun schedule(session: Session) {
         if (session.closed) return

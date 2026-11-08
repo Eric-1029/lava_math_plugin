@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.lavacrafter.math.plugin
 
-import com.lavacrafter.plugin.api.PluginProtocol
-import com.lavacrafter.plugin.api.math.CurveBatch
+import com.lavacrafter.plugin.math.MathProtocol
+import com.lavacrafter.plugin.math.CurveBatch
 import org.matheclipse.core.eval.EvalEngine
 import org.matheclipse.core.basic.Config
 import org.matheclipse.core.builtin.Arithmetic
@@ -36,7 +36,7 @@ internal object MathCurveSampler {
     fun sample(expression: String, revision: Long, minX: Double, maxX: Double,
         minY: Double, maxY: Double, count: Int, canceled: () -> Boolean): CurveBatch {
         CurveBatch.validateViewport(minX, maxX, minY, maxY)
-        require(count in 2..PluginProtocol.MAX_SAMPLES)
+        require(count in 2..MathProtocol.MAX_SAMPLES)
         val started = System.nanoTime()
         initialized
         val engine = EvalEngine(true)

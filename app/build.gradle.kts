@@ -9,7 +9,7 @@ android {
         minSdk = 24
         targetSdk = 37
         versionCode = 1
-        versionName = "0.2.0-poc.1"
+        versionName = "0.3.0-poc.1"
     }
     buildTypes { debug { applicationIdSuffix = ".debug" } }
     compileOptions {
@@ -25,6 +25,8 @@ android {
 }
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")
-    implementation("com.lavacrafter.plugins:api:0.2.0-poc.1")
+    implementation("com.lavacrafter.plugins:math:0.3.0-poc.1")
     implementation("org.matheclipse:matheclipse-core:3.2.0")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.15.1")
 }

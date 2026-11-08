@@ -20,8 +20,8 @@ class MainActivity : Activity() {
             text = "打开宿主验证"
             setOnClickListener {
                 runCatching {
-                    PeerIdentity.requireTrustedPackage(this@MainActivity, PluginProtocol.HOST_PACKAGE)
-                    startActivity(Intent().setComponent(ComponentName(PluginProtocol.HOST_PACKAGE,
+                    PeerIdentity.requireTrustedPackage(this@MainActivity, HostConfig.HOST_PACKAGE)
+                    startActivity(Intent().setComponent(ComponentName(HostConfig.HOST_PACKAGE,
                         "com.lavacrafter.notes.pluginpoc.MathPluginPocActivity")))
                 }.onFailure { (root.getChildAt(0) as TextView).text = "请先安装可信的 lava_note Debug APK" }
             }
