@@ -1,0 +1,9 @@
+{
+  "api": 24,
+  "directories": [
+    "files",
+    "cache"
+  ],
+  "pluginPrivateBusinessFiles": 0,
+  "verifiedAfterExactAndCurveBursts": true
+}

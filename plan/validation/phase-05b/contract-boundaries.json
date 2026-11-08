@@ -1,0 +1,55 @@
+{
+  "api": {
+    "publicAidl": [
+      "com/lavacrafter/plugin/api/ILavaPlugin.aidl"
+    ],
+    "sha256": "132437fe69ca695f11f327b0823a231817eaf44842a4e7b3587cfcd2c20fbdbc"
+  },
+  "math": {
+    "publicAidl": [
+      "com/lavacrafter/plugin/math/IMathPlugin.aidl",
+      "com/lavacrafter/plugin/math/IMathEvents.aidl"
+    ],
+    "sha256": "b60646769c2e926e1bd1f44ab9cef636db7f3e736f9c328ff28ad2ce08decdff"
+  },
+  "hostDebug": {
+    "bytes": 52827367,
+    "sha256": "8be36739359452913e3dac9dda7f7b997511d0b68825e4bce7c5ddb8cb07a857",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": false
+  },
+  "hostProfile": {
+    "bytes": 41812095,
+    "sha256": "87c0c1b19f26d26ba1fc029bf68628f74c8bc4f0018cfac79c16e753fbe2eb69",
+    "genericApi": false,
+    "mathCapability": false,
+    "core": false
+  },
+  "hostRelease": {
+    "bytes": 41402279,
+    "sha256": "5ddf956117521ccb94285fd9ae95587ec40d408b8d431b72a1371e615c27b816",
+    "genericApi": false,
+    "mathCapability": false,
+    "core": false
+  },
+  "pluginDebug": {
+    "bytes": 20741083,
+    "sha256": "83ad6d29b8d608bbec08765361d902a3d25af3a55e21f5e768ef1b5728402ece",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": true
+  },
+  "mathExtension": {
+    "baseWire": "3/0",
+    "mathCapability": "2/1",
+    "exactFormat": 1,
+    "existingTransactionOrderPreserved": true,
+    "hostStorageIndependent": true
+  },
+  "sourceOwnership": {
+    "pluginFileCreation": false,
+    "pluginSaveProtocol": false,
+    "apiPersistenceTypes": false
+  }
+}

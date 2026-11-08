@@ -1,0 +1,183 @@
+[
+  {
+    "input": "1\/3+1\/6",
+    "expected": "1\/2",
+    "result": {
+      "format": 1,
+      "revision": 0,
+      "inputHash": "b0c65011de1e89f40df817fdeda91723b7936777f6607bae7df8dea4d7a3a31c",
+      "engine": "symja-core-3.2.0\/basic-exact-1\/fixed-midpoint-1",
+      "status": "EXACT",
+      "domain": "real",
+      "conditions": [],
+      "message": "",
+      "value": {
+        "kind": "RATIONAL",
+        "text": "1",
+        "denominator": "2",
+        "operator": null,
+        "arguments": []
+      },
+      "approximation": "0.5",
+      "precisionBits": 53
+    },
+    "revision": 1,
+    "workspaceEmbedPreviewPdf": true
+  },
+  {
+    "input": "sqrt(8)",
+    "expected": "(2*sqrt(2))",
+    "result": {
+      "format": 1,
+      "revision": 1,
+      "inputHash": "379e1b3c3fb6dcbd782a27d4f6992915499a3a3896b7dce4170b4235fa6fdb41",
+      "engine": "symja-core-3.2.0\/basic-exact-1\/fixed-midpoint-1",
+      "status": "EXACT",
+      "domain": "real",
+      "conditions": [],
+      "message": "",
+      "value": {
+        "kind": "APPLY",
+        "text": "",
+        "denominator": "",
+        "operator": "TIMES",
+        "arguments": [
+          {
+            "kind": "INTEGER",
+            "text": "2",
+            "denominator": "",
+            "operator": null,
+            "arguments": []
+          },
+          {
+            "kind": "APPLY",
+            "text": "",
+            "denominator": "",
+            "operator": "SQRT",
+            "arguments": [
+              {
+                "kind": "INTEGER",
+                "text": "2",
+                "denominator": "",
+                "operator": null,
+                "arguments": []
+              }
+            ]
+          }
+        ]
+      },
+      "approximation": "2.8284271247461903",
+      "precisionBits": 53
+    },
+    "revision": 2,
+    "workspaceEmbedPreviewPdf": true
+  },
+  {
+    "input": "sin(Pi\/6)",
+    "expected": "1\/2",
+    "result": {
+      "format": 1,
+      "revision": 2,
+      "inputHash": "f994480e2a9719c51f73a2da9b580ad3490c89f812588edc91dba86ffec5de7e",
+      "engine": "symja-core-3.2.0\/basic-exact-1\/fixed-midpoint-1",
+      "status": "EXACT",
+      "domain": "real",
+      "conditions": [],
+      "message": "",
+      "value": {
+        "kind": "RATIONAL",
+        "text": "1",
+        "denominator": "2",
+        "operator": null,
+        "arguments": []
+      },
+      "approximation": "0.5",
+      "precisionBits": 53
+    },
+    "revision": 3,
+    "workspaceEmbedPreviewPdf": true
+  },
+  {
+    "input": "Pi",
+    "expected": "Pi",
+    "result": {
+      "format": 1,
+      "revision": 3,
+      "inputHash": "4d87941d681ca4e89ca303d033b7d383d3acfbb6d9d9616bd88d7c19cf92c3dd",
+      "engine": "symja-core-3.2.0\/basic-exact-1\/fixed-midpoint-1",
+      "status": "EXACT",
+      "domain": "real",
+      "conditions": [],
+      "message": "",
+      "value": {
+        "kind": "SYMBOL",
+        "text": "Pi",
+        "denominator": "",
+        "operator": null,
+        "arguments": []
+      },
+      "approximation": "3.141592653589793",
+      "precisionBits": 53
+    },
+    "revision": 4,
+    "workspaceEmbedPreviewPdf": true
+  },
+  {
+    "input": "sqrt(2)",
+    "expected": "sqrt(2)",
+    "result": {
+      "format": 1,
+      "revision": 4,
+      "inputHash": "27ff0f8e64c56fc7a33584ef567159036390797fb326ea6dbc7d0d9ac6070126",
+      "engine": "symja-core-3.2.0\/basic-exact-1\/fixed-midpoint-1",
+      "status": "EXACT",
+      "domain": "real",
+      "conditions": [],
+      "message": "",
+      "value": {
+        "kind": "APPLY",
+        "text": "",
+        "denominator": "",
+        "operator": "SQRT",
+        "arguments": [
+          {
+            "kind": "INTEGER",
+            "text": "2",
+            "denominator": "",
+            "operator": null,
+            "arguments": []
+          }
+        ]
+      },
+      "approximation": "1.4142135623730951",
+      "precisionBits": 53
+    },
+    "revision": 5,
+    "workspaceEmbedPreviewPdf": true
+  },
+  {
+    "input": "9007199254740993+1",
+    "expected": "9007199254740994",
+    "result": {
+      "format": 1,
+      "revision": 5,
+      "inputHash": "81e9e6ce2290346b17fd7ccb249a7bc8c93be3deec8cc4defc90a0d39726b93e",
+      "engine": "symja-core-3.2.0\/basic-exact-1\/fixed-midpoint-1",
+      "status": "EXACT",
+      "domain": "real",
+      "conditions": [],
+      "message": "",
+      "value": {
+        "kind": "INTEGER",
+        "text": "9007199254740994",
+        "denominator": "",
+        "operator": null,
+        "arguments": []
+      },
+      "approximation": "9.007199254740994E15",
+      "precisionBits": 53
+    },
+    "revision": 6,
+    "workspaceEmbedPreviewPdf": true
+  }
+]

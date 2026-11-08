@@ -1,0 +1,8 @@
+
+com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest:.
+
+Time: 0.093
+
+OK (1 test)
+
+

@@ -1,0 +1,50 @@
+[
+  {
+    "case": 0,
+    "header": "%PDF-1.4",
+    "bytes": 654381,
+    "imageXObjects": 0,
+    "textObjects": 10,
+    "pathStrokes": 48
+  },
+  {
+    "case": 1,
+    "header": "%PDF-1.4",
+    "bytes": 655642,
+    "imageXObjects": 0,
+    "textObjects": 14,
+    "pathStrokes": 48
+  },
+  {
+    "case": 2,
+    "header": "%PDF-1.4",
+    "bytes": 654381,
+    "imageXObjects": 0,
+    "textObjects": 10,
+    "pathStrokes": 48
+  },
+  {
+    "case": 3,
+    "header": "%PDF-1.4",
+    "bytes": 655561,
+    "imageXObjects": 0,
+    "textObjects": 8,
+    "pathStrokes": 46
+  },
+  {
+    "case": 4,
+    "header": "%PDF-1.4",
+    "bytes": 655495,
+    "imageXObjects": 0,
+    "textObjects": 10,
+    "pathStrokes": 48
+  },
+  {
+    "case": 5,
+    "header": "%PDF-1.4",
+    "bytes": 651347,
+    "imageXObjects": 0,
+    "textObjects": 8,
+    "pathStrokes": 44
+  }
+]

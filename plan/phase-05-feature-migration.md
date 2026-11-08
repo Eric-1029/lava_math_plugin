@@ -1,6 +1,6 @@
 # P5：职责纠偏、精确结果最小链路与既有功能迁移
 
-状态：P5-A已完成（API24验收）；P5-B/C待执行（2026-11-08）。前置为[P4历史检查点](phase-04-document-save.md)，其保存架构存在已识别的职责偏差，必须先完成P5-A。依据：[目标一致性审查](reviews/2026-11-08-goal-alignment.md)、[宿主架构](../../lava_note/docs/ARCHITECTURE_AND_MIGRATION_PLAN.md)。下一阶段[P6](phase-06-math-kernel.md)。
+状态：P5-A已完成（API24验收）；P5-B已完成（API24验收）；P5-C待执行（2026-11-08）。前置为[P4历史检查点](phase-04-document-save.md)，其保存架构存在已识别的职责偏差，必须先完成P5-A。依据：[目标一致性审查](reviews/2026-11-08-goal-alignment.md)、[宿主架构](../../lava_note/docs/ARCHITECTURE_AND_MIGRATION_PLAN.md)。下一阶段[P6](phase-06-math-kernel.md)。
 
 目标：lava_note负责数学工作区/embed全部UI与全部存储；插件只用Symja Core计算；API只传输计算输入/结果；精确结果是本阶段先行门槛，不等到全量迁移后再补。
 
@@ -39,12 +39,20 @@ P5-A出口：
 | `Pi`、`sqrt(2)` | 保留常量/根式，近似值另列 |
 | `9007199254740993 + 1` | `9007199254740994`，不经Double中转 |
 
-- [ ] 每个例子验证Core结果、实际Binder传输、工作区与embed显示、宿主保存重开与导出；数值误差测试不能替代精确结构断言。
-- [ ] Exact/Approximate/Undefined/Unsupported/Unevaluated/Timeout可区分；未知或未求解式不被包装成已完成精确解。
-- [ ] 小数输入策略明确，原始输入保留；已有浮点数据不被猜测为精确分数。
-- [ ] 计算失败不阻断源保存，旧结果不作为当前精确结果；原定义域不因显示化简消失，未支持的有条件化简明确拒绝或保持原式。
+实现边界（P5-B）：制品0.5.0-poc.1，基础wire3/0不变，math2/1追加evaluateExact/cancelExact/onExactEvaluated，原AIDL顺序保持。MathResult1传输有界整数/有理数/符号树，CurveBatch2仍为独立近似几何。两个计算lane分别合并请求、取消和检查generation，视口变化不重算或取消标量结果。
+
+小数输入按近似值处理；含x表达式返回原解析树与Unevaluated，不做条件化简。当前domain=real，条件列表为空；更广假设/域/CAS仍在P6。Core使用原生精确路径和上游必要规则表，限制预算、AST/整数大小及根式/幂的开销；超出子集明确Unsupported，不承诺完整CAS。
+
+宿主自有MathCalculation模型与LMATH payload3保存原始输入和派生缓存（读取旧payload1/2），不持久化API传输字节或Core对象。计算完成不改编辑序号/dirty；草稿只保存用户状态，正式提交独立保存当前缓存并关联新revision。输入hash变化则旧缓存不能进入正式源；离线缓存明确旧结果。统一renderer排版分数/根式/大整数，供真实MathOverlayView/CanvasDocumentContentView及PNG/PDF复用；Debug入口仍是合成验证，生产入口切换属于P5-C。
+
+- [x] 每个例子验证Core结果、实际Binder传输、工作区与embed显示、宿主保存重开与导出；数值误差测试不能替代精确结构断言。
+- [x] Exact/Approximate/Undefined/Unsupported/Unevaluated/Timeout可区分；未知或未求解式不被包装成已完成精确解。
+- [x] 小数输入策略明确，原始输入保留；已有浮点数据不被猜测为精确分数。
+- [x] 计算失败不阻断源保存，旧结果不作为当前精确结果；原定义域不因显示化简消失，未支持的有条件化简明确拒绝或保持原式。
 
 ## P5-C：完整既有功能与v7迁移
+
+先审查宿主实际计算消费者、真实v7模型和现有placement存储，再按api → plugin → note串行实现。P5-B的MathDocument仍是单表达式/自由点合成门槛，不能直接充当完整多页生产模型；P5-C必须保留原工作区/嵌入交互和既有数据语义，按实际需要扩展数学输入/结果，不建立插件文档格式或通用API保存框架。MathResult格式/节点集与宿主缓存格式独立演进；新数学类型不能静默返回给只协商2/1的消费者。生产入口接入还需多表达式/对象的结果归属、变量依赖、Undo/Redo与异步时效验证。
 
 1. 插件实现既有表达式、数值/几何/构造/求解消费者需要的计算；所有公式解释/求值走Core，不复制exp4j解析器或建立长期回退。API按实际缺口扩展独立数学能力。
 2. 宿主保留数学工作区和embed全部UI、公式键盘/toolbox、选择/拖动、resize/旋转、页面导航、多pane、设置、Undo/Redo、命中、渲染、预览与PDF；仅将数学计算请求改为插件。自由点即时交互由宿主处理，需要的数学约束结果异步更新。
@@ -66,3 +74,9 @@ P5-C出口：
 ## P5-A交付记录
 
 [实施与验收](validation/phase-05a/README.md)：宿主149项定向JVM、API2项；API24常规25项、实际卸载插件1项、独立进程恢复2项，共28项唯一设备/恢复用例通过。另对保存中断/取消/FD/Core重跑5项通过，不重复计入唯一用例数。精确结果P5-B与真实数学工作区/v7转换P5-C仍待执行。
+
+## P5-B交付记录
+
+[实施与验收](validation/phase-05b/README.md)：宿主153项定向JVM、基础API2项、数学API2项、插件Core2项，共159项通过；API24常规30项、实际卸载插件1项、独立进程恢复2项，共33项唯一用例通过，另有冷启动精确请求1项复测通过。六个例子均检查精确结构、实际Binder、宿主正式源重开、共享workspace/embed渲染、PNG/PDF。目视发现并修正数学坐标导致文字翻转/字距压缩，新增大整数字距断言后最终全组通过。
+
+P5-C仍未开始：真实多页工作区/v7/分支placement/复制备份接入与宿主runtime exp4j移除尚未完成；本次最小链路是Debug集成门槛，不是完整产品迁移。

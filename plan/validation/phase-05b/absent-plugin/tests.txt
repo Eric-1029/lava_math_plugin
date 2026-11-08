@@ -1,0 +1,8 @@
+
+com.lavacrafter.notes.pluginpoc.MathPluginAbsentDeviceTest:.
+
+Time: 7.947
+
+OK (1 test)
+
+
