@@ -1,8 +1,0 @@
-
-com.lavacrafter.notes.pluginpoc.MathPluginRenderingDeviceTest:..
-com.lavacrafter.notes.pluginpoc.MathPluginComputeDeviceTest:..
-com.lavacrafter.notes.pluginpoc.MathPluginPocDeviceTest:....
-
-Time: 34.739
-
-OK (8 tests)

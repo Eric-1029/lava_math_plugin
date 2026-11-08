@@ -1,0 +1,17 @@
+{
+  "host": [
+    "package: name='com.lavacrafter.notes.debug' versionCode='1' versionName='1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+    "minSdkVersion:'24'",
+    "targetSdkVersion:'37'"
+  ],
+  "plugin": [
+    "package: name='com.lavacrafter.math.plugin.debug' versionCode='1' versionName='0.3.0-poc.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+    "minSdkVersion:'24'",
+    "targetSdkVersion:'37'"
+  ],
+  "tests": [
+    "package: name='com.lavacrafter.notes.debug.test' versionCode='' versionName='' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+    "minSdkVersion:'24'",
+    "targetSdkVersion:'37'"
+  ]
+}

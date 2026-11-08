@@ -1,0 +1,23 @@
+{
+  "maintainedRuntimeApi": 24,
+  "retiredRuntimeApi": 37,
+  "compileSdk": 37,
+  "targetSdk": 37,
+  "removedCurrentPhaseFiles": [
+    "plan/validation/phase-04/phase-a/api37-a-summary.json",
+    "plan/validation/phase-04/phase-a/api37-a-tests.txt",
+    "plan/validation/phase-04/phase-a/api37-legacy-a-summary.json",
+    "plan/validation/phase-04/phase-a/api37-legacy-a-tests.txt",
+    "plan/validation/phase-04/phase-a/api37/pdf-inspection.json",
+    "plan/validation/phase-04/phase-a/api37/plugin-p3/canvas.png",
+    "plan/validation/phase-04/phase-a/api37/plugin-p3/export/computed-math.pdf",
+    "plan/validation/phase-04/phase-a/api37/plugin-p3/export/files/notes/1/preview.png",
+    "plan/validation/phase-04/phase-a/api37/plugin-p3/metrics.json",
+    "plan/validation/phase-04/phase-a/api37/plugin-p3/pdf-render.png",
+    "plan/validation/phase-04/phase-a/api37/plugin-p3/workspace.png",
+    "plan/validation/phase-04/phase-a/api37/plugin-p4/compute-burst.json"
+  ],
+  "sharedSourceFilesRemoved": 0,
+  "historicalP0ThroughP3Retained": true,
+  "retiredFilesLocallyArchivedOutsideVersionControl": true
+}

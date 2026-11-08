@@ -28,7 +28,11 @@ StudioProjects/
 - 用户在 P2 明确插件不必负责渲染；改为宿主原生输入/绘图 + 独立 APK 数学计算，不再使用远程 Surface UI。
 - 三个仓库已建立最小 Gradle/AIDL/计算 APK 与宿主 Debug 测试入口；完整既有数学功能和正式数据迁移仍待后续阶段。
 - 当前三个模块 minSdk 为 24，compileSdk/targetSdk 为 37。P1 曾升级到 30，历史测试事实保留；P2 验收以恢复到 24 后的新产物为准。
-- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4 执行中，先承接未完成项，P5–P8 待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
+- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4 已补齐遗留项并完成合成正式文档/事务验收，P5–P8 待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
+
+## 后续平台维护范围
+
+用户于 2026-11-08 确认：后续只保留 **API24** 的运行兼容与验收，不维护 API37 专项测试、性能矩阵或产物。保留共享测试（它们在 API24 运行）、必要的宿主兼容代码及 compileSdk/targetSdk 37 编译配置。P4 API37 专用目录和结果已移出受维护目录；P0–P3 的历史验收/原始元数据保留为归档，不再触发维护义务。物理笔体验仍须在 API24 实机独立验收，当前模拟器的软件注入不能代替。
 
 ## 仓库执行顺序
 
@@ -40,7 +44,7 @@ StudioProjects/
 | [P1 宿主 SDK 升级（已完成）](phase-01-host-sdk.md) | note | P2 |
 | [P2 最小双 APK PoC（已完成）](phase-02-apk-poc.md) | api → plugin → note → 双 APK 验收 | P3；本阶段是 Go/No-Go |
 | [P3 批量计算与宿主渲染（检查点收尾）](phase-03-rendering.md) | api → plugin → note → 联调 | P4-A 承接剩余技术验收 |
-| [P4 接续技术验收与正式文档保存（执行中）](phase-04-document-save.md) | api → plugin → note → 联调；先 P4-A，后 P4-B | P5 |
+| [P4 接续技术验收与正式文档保存（已完成）](phase-04-document-save.md) | api → plugin → note → 联调；先 P4-A，后 P4-B | P5 |
 | [P5 现有数学功能迁移](phase-05-feature-migration.md) | plugin → note → 联调；契约变更先到 api | P6 |
 | [P6 精确数学内核](phase-06-math-kernel.md) | plugin → note 回归；契约变更先到 api | P7 |
 | [P7 采样与求解扩展](phase-07-sampling-solver.md) | plugin → note 回归；契约变更先到 api | P8 |
@@ -56,6 +60,6 @@ StudioProjects/
 
 每个 phase 在对应文件补充：三个仓库的实际分支/SHA/API 版本、测试命令和结果、设备/API、人工交互或截图证据、性能对照（涉及性能时）、未通过项与下一步。未运行、被阻塞和失败分别记录；局部通过不等于全套通过。
 
-2026-11-07 已完成 P0–P2。P1 曾将 SDK 升到 30（`b05619354cc923e6929f58ea6d14970e02db35c7`）；P2 按用户新决策恢复 24，并交付独立计算 APK 与宿主原生 UI PoC。三个仓库的实际构建 SHA/API 版本见 P2 验收记录。P3 于 2026-11-08 按用户要求收尾，未通过的缩略图断言及尚未执行的验收已转入 P4-A。只有 P4-A 技术门槛完成后才进入 P4-B 正式文档；真实数学工作区迁移仍在 P5。
+2026-11-07 已完成 P0–P2。P1 曾将 SDK 升到 30（`b05619354cc923e6929f58ea6d14970e02db35c7`）；P2 按用户新决策恢复 24，并交付独立计算 APK 与宿主原生 UI PoC。三个仓库的实际构建 SHA/API 版本见 P2 验收记录。P3 于 2026-11-08 按用户要求收尾，未通过的缩略图断言及尚未执行的验收已转入 P4-A。P4-A 随后先于 P4-B 完成；P4-B 也已验收，真实数学工作区迁移仍在 P5。
 
-当前交接：[P3 实施与验证检查点](validation/phase-03-checkpoint/README.md)。定向 JVM 134 项通过；Core/API 24 设备新增测试 1/2 通过，缩略图曲线断言失败。剩余工作以 P4-A 清单为唯一执行位置。
+当前交接：[P4-B 完成记录](validation/phase-04/phase-b/README.md)。147 项定向 JVM、API24 的26项设备/恢复断言通过；P3 遗留预览/PDF/Core验证已完成。下一步按 P5 扩展真实数学模型、v7 导入与笔记生命周期；P4 未转换真实笔记。

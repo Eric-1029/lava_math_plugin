@@ -1,0 +1,18 @@
+{
+  "apiArtifact": "0.3.0-poc.1",
+  "baseWire": "3/0",
+  "mathCapability": "1/0",
+  "runtimeAcceptanceApi": 24,
+  "compileSdk": 37,
+  "targetSdk": 37,
+  "hostDebugBuild": true,
+  "hostAndroidTestBuild": true,
+  "hostProfileBuild": true,
+  "hostReleaseBuild": true,
+  "profileIsolation": true,
+  "releaseIsolation": true,
+  "apiAndMathLint": true,
+  "pluginLint": true,
+  "baseOnlyCapabilityTest": true,
+  "publicAidlExports": true
+}

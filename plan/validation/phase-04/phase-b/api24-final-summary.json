@@ -1,9 +1,9 @@
 {
-  "device": "api37-legacy-a",
-  "api": 37,
+  "device": "api24-final",
+  "api": 24,
   "minSdk": 24,
   "engine": "Symja Core 3.2.0",
   "passed": true,
-  "tests": 12,
+  "tests": 24,
   "settingsRestored": true
 }

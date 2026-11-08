@@ -57,7 +57,7 @@ Android 官方区分 default 与 nio desugaring：默认包含 Java time/stream 
 
 ## 建议落到执行计划的门槛
 
-1. **P3 即做 Core 的最小真实接入**：固定版本/解析后的依赖树、冷初始化、parse-once 数值批次、错误/取消、API 24 启动与 API 37 真机；插件移除 exp4j 计算依赖。宿主尚未迁移的生产数学路径可暂留 exp4j，不能将其伪称已替换。
+1. **P3 即做 Core 的最小真实接入**：固定版本/解析后的依赖树、冷初始化、parse-once 数值批次、错误/取消、API24 启动与运行验收；插件移除 exp4j 计算依赖。宿主尚未迁移的生产数学路径可暂留 exp4j，不能将其伪称已替换。
 2. P3 重跑已确认表达式及独立数值参照、奇点/NaN、输入/保存/重连与 Canvas/PNG/PDF；记录 APK 体积、冷/热耗时、批量吞吐、PSS/GC。只有打包成功不能判为兼容完成。
 3. **P4/P5** 将正式源/修订和既有数学调用统一接到 Core；保留原始表达式、旧 Double 的 approximate 来源、定义域与 v7 备份；不让两种引擎按表达式静默切换。
 4. **P6** 扩展 Core 的精确/符号能力与 AST 语义，不再把“是否接 Symja”留到该阶段决策；数值优化从相同语义出发。**P8** 核对宿主/插件剩余 exp4j 依赖为零，并完成实际第三方源码/NOTICE 清单。
@@ -95,6 +95,8 @@ Config.BUILTIN_FUNCTION_INIT = () -> {
 // 必须在设置 supplier 之后，才首次调用 F.initSymja()。
 ```
 
-Arithmetic 注册加乘幂、Sqrt、Abs；ConstantDefinitions 注册 Pi/E；ExpTrigsFunctions 注册三角、指数与对数。这些类的已查源码没有 GraphicsOptions/ObjectMapper 直接引用。N 需要单独注册，因为 `EvalEngine.evalDouble` 在普通数值路径未得到实数时会退到 `evalN()`，默认 N 的注册位于那个同时包含图形评估器的 FunctionDefinitions.Initializer 内。[默认注册顺序](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/FunctionDefinitions.java)、[Arithmetic](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/Arithmetic.java)、[ConstantDefinitions](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ConstantDefinitions.java)、[ExpTrigsFunctions](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ExpTrigsFunctions.java)、[EvalEngine](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java)。
+Arithmetic 注册加乘幂、Sqrt、Abs；ConstantDefinitions 注册 Pi/E；ExpTrigsFunctions 注册三角、指数与对数。这些类的已查源码没有 GraphicsOptions/ObjectMapper 直接引用。若新增能力实际进入 evalN 路径，需评估并单独注册 N，因为 `EvalEngine.evalDouble` 在普通数值路径未得到实数时会退到 `evalN()`，默认 N 的注册位于那个同时包含图形评估器的 FunctionDefinitions.Initializer 内。[默认注册顺序](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/FunctionDefinitions.java)、[Arithmetic](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/Arithmetic.java)、[ConstantDefinitions](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ConstantDefinitions.java)、[ExpTrigsFunctions](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ExpTrigsFunctions.java)、[EvalEngine](https://github.com/axkr/symja_android_library/blob/v3.2.0/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java)。
 
 这是基于公开 hook 的项目能力配置建议，没有查到上游承诺该特定子集完整支持 Android 24 的示例。必须分别在 JVM 与 API 24 检查启动、解析、三角/对数/根式、分数、未定义点与取消。它不等于完整 Core 功能初始化；Integrate/Solve 等未注册能力不能悄悄宣称可用。后续 P6 逐项扩展所需评估器，并继续验证每个新增功能的 Android 依赖。保留当前 Jackson 传递依赖并不表示它的 ObjectMapper 在 API 24 上可调用；它只能在本轮未使用的能力路径中保持未初始化。
+
+P4 实施校正：当前 UnaryNumerical 路径在 API24 通过独立数值参照，实际未注册 N；上述注册 N 是扩展 evalDouble/evalN 路径时的建议，不是当前实现。后续只维护 API24 验收，不维护 API37 专项。

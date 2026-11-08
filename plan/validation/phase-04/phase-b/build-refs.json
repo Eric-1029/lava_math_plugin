@@ -1,0 +1,18 @@
+{
+  "api": {
+    "branch": "main",
+    "commit": "6f259d912aa24916566d3ed3f72ed8942bee9304"
+  },
+  "pluginImplementation": {
+    "branch": "main",
+    "commit": "f7ab5f4daa76aa4c982bf4e45dad87bd224defb9"
+  },
+  "host": {
+    "branch": "feat/math-plugin-migration",
+    "commit": "3352f84eca330208829f2a6471591969159e2005"
+  },
+  "apiArtifact": "0.3.0-poc.1",
+  "baseWire": "3/0",
+  "mathCapability": "1/0",
+  "runtimeAcceptanceApi": 24
+}
