@@ -34,7 +34,7 @@ StudioProjects/
 - 用户在 P2 明确插件不必负责渲染；改为宿主原生输入/绘图 + 独立 APK 数学计算，不再使用远程 Surface UI。
 - 三个仓库已建立最小 Gradle/AIDL/计算 APK 与宿主 Debug 测试入口；完整既有数学功能和正式数据迁移仍待后续阶段。
 - 当前三个模块 minSdk 为 24，compileSdk/targetSdk 为 37。P1 曾升级到 30，历史测试事实保留；P2 验收以恢复到 24 后的新产物为准。
-- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4完成历史合成事务检查点，现已识别只计算职责偏差；P5-A/B已完成API24验收，P5-C与P6–P8待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
+- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4完成历史合成事务检查点，现已识别只计算职责偏差；P5-A/B已完成API24验收，P5-C进行中（C1已完成，C2/C3待执行），P6–P8待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
 
 ## 后续平台维护范围
 
@@ -68,4 +68,6 @@ StudioProjects/
 
 2026-11-07 已完成 P0–P2。P1 曾将 SDK 升到 30（`b05619354cc923e6929f58ea6d14970e02db35c7`）；P2 按用户新决策恢复 24，并交付独立计算 APK 与宿主原生 UI PoC。三个仓库的实际构建 SHA/API 版本见 P2 验收记录。P3 于 2026-11-08 按用户要求收尾，未通过的缩略图断言及尚未执行的验收已转入 P4-A。P4-A 随后先于 P4-B 完成；P4-B 也已验收，真实数学工作区迁移仍在 P5。
 
-当前交接：[P5-C真实功能迁移](phase-05-feature-migration.md)。[P5-A](validation/phase-05a/README.md)已完成计算专用契约与宿主独立保存；[P5-B](validation/phase-05b/README.md)已完成精确结果最小链路，159项定向JVM、API24的33项唯一设备/恢复用例及1项冷启动复测通过。保留[P4历史测试](validation/phase-04/phase-b/README.md)的147项JVM/26项API24结果。下一步审查真实模型与消费者，完成工作区/v7/分支placement和复制备份接入，并移除宿主runtime exp4j；P6仍须等P5-C通过后开始。
+当前交接：[P5-C / C2生产计算切换](phase-05c-production-migration.md)。[C1真实数据基础已完成](validation/phase-05c-c1/README.md)：168项定向JVM、API24的34项唯一设备/恢复用例通过。v7原件保留、v8对象ID/近似来源/精确缓存、并发保存与备份已接入宿主；真实源继续复用既有原子快照，撤销强制迁入PoC SQLite的旧设想。
+
+[P5-A](validation/phase-05a/README.md)和[P5-B](validation/phase-05b/README.md)验收记录保留。当前生产计算仍依赖exp4j，Math插件接入仍是Debug最小链路；下一步按消费者表完成C2，再验收C3交互/生命周期。P5-C整体未完成，P6不能提前开始。

@@ -1,0 +1,11 @@
+{
+  "api": 24,
+  "from": 7,
+  "to": 8,
+  "retainedSha256": "28dfd07632f74fc68023b8dc6b91ac8804865305234a3f729301e9b82bcb0386",
+  "originalBytes": 305,
+  "objectIds": [
+    "d1e61e95-3422-3de9-b6c4-69033180104e"
+  ],
+  "stableAfterSave": true
+}

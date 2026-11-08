@@ -1,0 +1,17 @@
+{
+  "hostTargetedJvm": 168,
+  "focusedJvmRerun": 11,
+  "hostDebug": true,
+  "hostAndroidTest": true,
+  "hostProfile": true,
+  "hostRelease": true,
+  "profileReleaseIsolation": true,
+  "artifactBoundaries": true,
+  "api24Regular": 31,
+  "api24PluginAbsent": 1,
+  "api24Recovery": 2,
+  "uniqueDeviceCases": 34,
+  "expectedProcessDeaths": 2,
+  "productionComputeSwitched": false,
+  "wholeP5CComplete": false
+}

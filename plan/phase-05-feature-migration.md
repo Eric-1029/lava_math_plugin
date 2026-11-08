@@ -1,6 +1,6 @@
 # P5：职责纠偏、精确结果最小链路与既有功能迁移
 
-状态：P5-A已完成（API24验收）；P5-B已完成（API24验收）；P5-C待执行（2026-11-08）。前置为[P4历史检查点](phase-04-document-save.md)，其保存架构存在已识别的职责偏差，必须先完成P5-A。依据：[目标一致性审查](reviews/2026-11-08-goal-alignment.md)、[宿主架构](../../lava_note/docs/ARCHITECTURE_AND_MIGRATION_PLAN.md)。下一阶段[P6](phase-06-math-kernel.md)。
+状态：P5-A已完成（API24验收）；P5-B已完成（API24验收）；P5-C进行中（2026-11-08）。前置为[P4历史检查点](phase-04-document-save.md)，其保存架构存在已识别的职责偏差，必须先完成P5-A。依据：[目标一致性审查](reviews/2026-11-08-goal-alignment.md)、[宿主架构](../../lava_note/docs/ARCHITECTURE_AND_MIGRATION_PLAN.md)。下一阶段[P6](phase-06-math-kernel.md)。
 
 目标：lava_note负责数学工作区/embed全部UI与全部存储；插件只用Symja Core计算；API只传输计算输入/结果；精确结果是本阶段先行门槛，不等到全量迁移后再补。
 
@@ -52,13 +52,15 @@ P5-A出口：
 
 ## P5-C：完整既有功能与v7迁移
 
+分步执行与代码审查见[P5-C实施计划](phase-05c-production-migration.md)。本阶段尚未完成，不以C1存储迁移代替生产计算切换。
+
 先审查宿主实际计算消费者、真实v7模型和现有placement存储，再按api → plugin → note串行实现。P5-B的MathDocument仍是单表达式/自由点合成门槛，不能直接充当完整多页生产模型；P5-C必须保留原工作区/嵌入交互和既有数据语义，按实际需要扩展数学输入/结果，不建立插件文档格式或通用API保存框架。MathResult格式/节点集与宿主缓存格式独立演进；新数学类型不能静默返回给只协商2/1的消费者。生产入口接入还需多表达式/对象的结果归属、变量依赖、Undo/Redo与异步时效验证。
 
 1. 插件实现既有表达式、数值/几何/构造/求解消费者需要的计算；所有公式解释/求值走Core，不复制exp4j解析器或建立长期回退。API按实际缺口扩展独立数学能力。
 2. 宿主保留数学工作区和embed全部UI、公式键盘/toolbox、选择/拖动、resize/旋转、页面导航、多pane、设置、Undo/Redo、命中、渲染、预览与PDF；仅将数学计算请求改为插件。自由点即时交互由宿主处理，需要的数学约束结果异步更新。
-3. 宿主导入v7并保存确定性ID映射，保留原件与所有未知内容；带文本的表达式由插件进行数学语义校验，仅有Double的旧坐标保留approximate，不编造分数/根式。转换失败不发布。
+3. 宿主导入v7并保存确定性ID映射，保留原件与所有未知内容；仅有Double的旧坐标保留approximate，不编造分数/根式。宿主结构迁移失败不发布；数学语义由插件异步校验，未支持/无插件不阻断原始输入保存，也不发布虚假的有效计算结果。
 4. 接入note级源与既有branch级placement，先由宿主提交源再写placement；复制分支重映射notePageId，workspacePageId仍引用共享源。不要增加竞争placement格式。
-5. 真实笔记接入PluginDocumentStore时按生命周期关闭/取一致快照；验证复制、删除、回收站、恢复、备份。离线打开/编辑/保存与缓存状态均由宿主负责。
+5. 复用既有宿主原子压缩快照及note级源/branch级placement；不把完整工作区强制迁入PoC的PluginDocumentStore。源采用宿主v8扩展并保留v7原件；跨实例/页面的读改写及备份使用一致锁。验证复制、删除、回收站、恢复、备份；离线打开/编辑/保存与缓存状态均由宿主负责。
 6. P5出口完成全部生产计算消费者切换，并从宿主runtime移除exp4j。历史数值对照数据可留在测试工具；不再拖到P8才首次清理生产依赖。
 
 P5-C出口：
@@ -79,4 +81,4 @@ P5-C出口：
 
 [实施与验收](validation/phase-05b/README.md)：宿主153项定向JVM、基础API2项、数学API2项、插件Core2项，共159项通过；API24常规30项、实际卸载插件1项、独立进程恢复2项，共33项唯一用例通过，另有冷启动精确请求1项复测通过。六个例子均检查精确结构、实际Binder、宿主正式源重开、共享workspace/embed渲染、PNG/PDF。目视发现并修正数学坐标导致文字翻转/字距压缩，新增大整数字距断言后最终全组通过。
 
-P5-C仍未开始：真实多页工作区/v7/分支placement/复制备份接入与宿主runtime exp4j移除尚未完成；本次最小链路是Debug集成门槛，不是完整产品迁移。
+P5-B收尾时P5-C未开始；现P5-C进行中，当前子步骤及未完成出口见[P5-C实施计划](phase-05c-production-migration.md)。P5-B最小链路仍是Debug集成门槛，不是完整产品迁移。
