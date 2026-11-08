@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.lavacrafter.notes.debug/com.lavacrafter.notes.MainActivity }
+Status: ok
+Activity: com.lavacrafter.notes.debug/com.lavacrafter.notes.MainActivity
+ThisTime: 1116
+TotalTime: 1116
+WaitTime: 1121
+Complete

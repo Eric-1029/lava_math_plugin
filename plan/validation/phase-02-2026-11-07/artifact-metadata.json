@@ -1,0 +1,58 @@
+{
+  "hostDebug": {
+    "bytes": 52228654,
+    "sha256": "5d0322eee9b222df2e0ecef5efdae138db1c3ccf2e02868aec6ee2f59911bfe7",
+    "badging": [
+      "package: name='com.lavacrafter.notes.debug' versionCode='1' versionName='1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ],
+    "pluginServiceImplementationAbsent": true,
+    "signerSha256": "certificate SHA-256 digest: c5ab6ad71a0edf74ba0eed26ed322157856024e6ebb3cbb8df6c2625bc0017d0"
+  },
+  "pluginDebug": {
+    "bytes": 912586,
+    "sha256": "90d8bca2f3c2f7867ea5f3140bd410c8f356928669faab37b2560571600efe1b",
+    "badging": [
+      "package: name='com.lavacrafter.math.plugin.debug' versionCode='1' versionName='0.1.0-poc.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ],
+    "signerSha256": "certificate SHA-256 digest: c5ab6ad71a0edf74ba0eed26ed322157856024e6ebb3cbb8df6c2625bc0017d0"
+  },
+  "hostAndroidTest": {
+    "bytes": 2802870,
+    "sha256": "eb7a9cec93fd11ab119ddee8eb9f142fe92a491a5635c461fb6cae4aabfa1629",
+    "badging": [
+      "package: name='com.lavacrafter.notes.debug.test' versionCode='' versionName='' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ]
+  },
+  "hostProfile": {
+    "bytes": 41779327,
+    "sha256": "d66d4305bce270a7f4ac3a37a818a05eeeed67222caed406086c017fabf14887",
+    "badging": [
+      "package: name='com.lavacrafter.notes.profile' versionCode='1' versionName='1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ],
+    "debugPluginCodeAbsent": true
+  },
+  "hostRelease": {
+    "bytes": 41369511,
+    "sha256": "b7e48b5056e17c52d1dd7009bfbefdaead61541e705846bad4f21b0800e79ffb",
+    "badging": [
+      "package: name='com.lavacrafter.notes' versionCode='1' versionName='1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ],
+    "debugPluginCodeAbsent": true
+  },
+  "apiDebugAar": {
+    "version": "0.1.0-poc.1",
+    "minSdk": 24,
+    "bytes": 20097,
+    "sha256": "1300b276c2f75b906efd627a5a45d39a077a0d8da72c42dd07c1d4c99d6c7454"
+  }
+}

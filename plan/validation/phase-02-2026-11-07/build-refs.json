@@ -1,0 +1,19 @@
+{
+  "apiVersion": "0.1.0-poc.1",
+  "minSdk": 24,
+  "repositories": {
+    "lava_plugin_api": {
+      "branch": "main",
+      "commit": "a12f6ae7f091dd550eaf722f78751fd958631db2"
+    },
+    "lava_math_plugin": {
+      "branch": "main",
+      "commit": "d84ca02a4a0e5751ae74bd3fcf921aeba8ecddcf"
+    },
+    "lava_note": {
+      "branch": "feat/math-plugin-migration",
+      "commit": "bfb9160913a69152ad5c7a1c5105c0eb747d82e3"
+    }
+  },
+  "note": "Plugin commit identifies the built application; the following plan-only commit records these results. No push performed."
+}

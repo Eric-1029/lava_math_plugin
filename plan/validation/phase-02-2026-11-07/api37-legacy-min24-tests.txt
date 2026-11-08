@@ -1,0 +1,8 @@
+
+com.lavacrafter.notes.math.MathPaperDeviceIntegrationTest:.........
+com.lavacrafter.notes.math.MathPageNavigationDeviceTest:..
+com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest:.
+
+Time: 11.802
+
+OK (12 tests)

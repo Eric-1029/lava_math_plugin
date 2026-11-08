@@ -2,6 +2,8 @@
 
 状态：已完成（2026-11-07）。前置：[P0](phase-00-preparation.md) 完成。下一阶段：[P2](phase-02-apk-poc.md)。执行证据：[P1 验收记录](validation/phase-01-2026-11-07/README.md)。
 
+后续变更：P2 改为宿主 UI/渲染与独立计算服务后，用户确认将三个模块 minSdk 恢复为 24，并补测 API 24。本文保留 P1 当时的操作与验收，不代表当前最低版本。
+
 ## 仓库执行顺序
 
 本阶段的应用配置和说明变更只在 `lava_note` 的 `feat/math-plugin-migration` 分支执行；阶段状态及验收记录维护在本仓库的 `plan/`。

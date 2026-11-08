@@ -6,10 +6,10 @@
 
 ```text
 StudioProjects/
-├─ lava_note/                    # 宿主、正式源、分支 placement、缓存和导出
+├─ lava_note/                    # 原生 UI/renderer、正式源、分支 placement、缓存和导出
 │  └─ docs/ARCHITECTURE_AND_MIGRATION_PLAN.md
 ├─ lava_plugin_api/              # Apache-2.0，通用协议与数学可选能力契约
-└─ lava_math_plugin/             # 独立 APK、数学 UI/引擎、本目录的执行计划
+└─ lava_math_plugin/             # 独立计算 APK、数学引擎、本目录的执行计划
    └─ plan/
 ```
 
@@ -22,22 +22,22 @@ StudioProjects/
 
 ## 已确认边界与当前状态
 
-- 已确认 `lava_note` 的 minSdk 从 24 提升到 30，compileSdk/targetSdk 维持 37；本次升级后的版本不支持 API 24–29，不建设 Activity 编辑回退。
-- 已确认先做最小公式编辑页，验证独立 APK 的原位远程 UI，再迁移现有完整数学工作区。
-- 三个仓库已在本地并排；两个新仓库尚无 Gradle/AIDL/APK 实现，插件仓库已有阶段计划和 P0 合成基线。
-- 当前宿主 minSdk 已为 30，compileSdk/targetSdk 为 37；P1 升级后再次通过 90 项定向 JVM、12 项 API 37 真机回归，APK 最低版本和原数学文件不变均已核对。
-- P0、P1 已完成，P2–P8 待执行。基线范围见 [P0 执行记录](baselines/2026-11-07/README.md)，升级验收见 [P1 执行记录](validation/phase-01-2026-11-07/README.md)；API 30 运行验收仍待 P2。
+- 用户在 P2 确认三个模块 minSdk 恢复到 24，compileSdk/targetSdk 维持 37；不再需要远程 Surface UI 的最低版本约束。
+- 用户在 P2 明确插件不必负责渲染；改为宿主原生输入/绘图 + 独立 APK 数学计算，不再使用远程 Surface UI。
+- 三个仓库已建立最小 Gradle/AIDL/计算 APK 与宿主 Debug 测试入口；完整既有数学功能和正式数据迁移仍待后续阶段。
+- 当前三个模块 minSdk 为 24，compileSdk/targetSdk 为 37。P1 曾升级到 30，历史测试事实保留；P2 验收以恢复到 24 后的新产物为准。
+- P0、P1、P2 已完成，P3–P8 待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
 
 ## 仓库执行顺序
 
-第一轮：**note 建分支和准备基线 → note 升级 minSdk → api 最小契约 → plugin 独立 APK/编辑页 → note 远程 pane → 双 APK 验收**。
+第一轮：**note 建分支和基线 → note P1 minSdk 30 → P2 恢复 24 + api 计算契约 → plugin 独立计算 APK → note 原生编辑/渲染 pane → 双 APK 验收**。
 
 | Phase | 仓库内执行顺序 | 完成后才可进入 |
 | --- | --- | --- |
 | [P0 准备与基线（已完成）](phase-00-preparation.md) | note → plugin（计划）→ api（现状核对） | P1 |
 | [P1 宿主 SDK 升级（已完成）](phase-01-host-sdk.md) | note | P2 |
-| [P2 最小双 APK PoC](phase-02-apk-poc.md) | api → plugin → note → 双 APK 验收 | P3；本阶段是 Go/No-Go |
-| [P3 嵌入渲染验证](phase-03-rendering.md) | api → plugin → note → 联调 | P4 |
+| [P2 最小双 APK PoC（已完成）](phase-02-apk-poc.md) | api → plugin → note → 双 APK 验收 | P3；本阶段是 Go/No-Go |
+| [P3 批量计算与宿主渲染接入](phase-03-rendering.md) | api → plugin → note → 联调 | P4 |
 | [P4 正式文档与保存](phase-04-document-save.md) | api → plugin → note → 联调 | P5 |
 | [P5 现有数学功能迁移](phase-05-feature-migration.md) | plugin → note → 联调；契约变更先到 api | P6 |
 | [P6 精确数学内核](phase-06-math-kernel.md) | plugin → note 回归；契约变更先到 api | P7 |
@@ -54,4 +54,4 @@ StudioProjects/
 
 每个 phase 在对应文件补充：三个仓库的实际分支/SHA/API 版本、测试命令和结果、设备/API、人工交互或截图证据、性能对照（涉及性能时）、未通过项与下一步。未运行、被阻塞和失败分别记录；局部通过不等于全套通过。
 
-2026-11-07 已完成 P0 和 P1，宿主 SDK 升级独立提交为 `b05619354cc923e6929f58ea6d14970e02db35c7`。插件工程、PoC 和正式迁移后续分别实施与提交；提交和推送状态以各仓库 Git 状态为准，与本任务无关的既有问题单独记录。
+2026-11-07 已完成 P0–P2。P1 曾将 SDK 升到 30（`b05619354cc923e6929f58ea6d14970e02db35c7`）；P2 按用户新决策恢复 24，并交付独立计算 APK 与宿主原生 UI PoC。三个仓库的实际构建 SHA/API 版本见 P2 验收记录。P3 尚未开始，正式数学工作区与真实数据迁移继续按后续阶段实施。

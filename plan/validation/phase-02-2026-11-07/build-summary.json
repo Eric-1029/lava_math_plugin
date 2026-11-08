@@ -1,0 +1,21 @@
+{
+  "apiLint": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "pluginLint": {
+    "errors": 0,
+    "warnings": 6,
+    "notes": [
+      "MissingApplicationIcon",
+      "DataExtractionRules",
+      "SetTextI18n (installation helper UI)"
+    ]
+  },
+  "hostReleaseAndProfileIsolation": "passed",
+  "hostMinSdk": 24,
+  "apiMinSdk": 24,
+  "pluginMinSdk": 24,
+  "compileSdk": 37,
+  "targetSdk": 37
+}

@@ -1,0 +1,7 @@
+{
+  "baselineFileCount": 9,
+  "baselineFilesStillPresent": 9,
+  "allExistingMathFilesUnchanged": true,
+  "newTestFilesExcluded": 4,
+  "method": "SHA-256 comparison of original note math_snapshot.bin and branch note_math_embeds.bin; paths and contents omitted"
+}
