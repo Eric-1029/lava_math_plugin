@@ -1,0 +1,54 @@
+{
+  "hostDebug": {
+    "bytes": 54970605,
+    "sha256": "9c0fa51f645fc69f955743b2467dec121a46aabd668c79fa9ed44dbf02f44e7e",
+    "badging": [
+      "package: name='com.lavacrafter.notes.debug' versionCode='1' versionName='1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ],
+    "symjaCoreAbsent": true
+  },
+  "pluginDebug": {
+    "bytes": 20749547,
+    "sha256": "4a34ce42052d70dbb3ec613d50f9a3fa51946ec128c401dc93075053968195b5",
+    "badging": [
+      "package: name='com.lavacrafter.math.plugin.debug' versionCode='1' versionName='0.2.0-poc.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ],
+    "containsSymjaCore": true,
+    "containsExp4j": false
+  },
+  "hostAndroidTest": {
+    "bytes": 3078175,
+    "sha256": "ffd9f2dc85e8671645da68fcb5db1d71dc950a8e387ad4583d985d99542d9efc",
+    "badging": [
+      "package: name='com.lavacrafter.notes.debug.test' versionCode='' versionName='' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ]
+  },
+  "hostProfile": {
+    "bytes": 41795711,
+    "sha256": "8d0f5446a722f0cd2fab76edb3202ed18a093e5878c1265b7d4d95ac4c3e65ec",
+    "badging": [
+      "package: name='com.lavacrafter.notes.profile' versionCode='1' versionName='1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ],
+    "symjaCoreAbsent": true,
+    "pocApiAbsent": true
+  },
+  "hostRelease": {
+    "bytes": 41369511,
+    "sha256": "4945ac8283cb74b9b4078bba3b7379956e8d4e873b47eae6f9f7c97ef4ec817b",
+    "badging": [
+      "package: name='com.lavacrafter.notes' versionCode='1' versionName='1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+      "minSdkVersion:'24'",
+      "targetSdkVersion:'37'"
+    ],
+    "symjaCoreAbsent": true,
+    "pocApiAbsent": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "apiVersion": "0.2.0-poc.1",
+  "wireMajor": 2,
+  "repositories": {
+    "lava_plugin_api": {
+      "branch": "main",
+      "commit": "0a9370980a53db1ffc6c8f80a98c28a8f8b210f8"
+    },
+    "lava_math_plugin": {
+      "branch": "main",
+      "commit": "5e9112bb72dd4c60f0cc45eefa67e72c39e5f686"
+    },
+    "lava_note": {
+      "branch": "feat/math-plugin-migration",
+      "commit": "49b151069e008661251f76502f270018678b96c0"
+    }
+  },
+  "note": "Existing Stage commits contain this implementation; closure documentation follows separately."
+}

@@ -22,6 +22,6 @@ adb shell am start -n com.lavacrafter.notes.debug/com.lavacrafter.notes.pluginpo
 
 The host also has a **Math Plugin PoC** Debug launcher entry. The plugin launcher opens that host entry. The test document lives under the host's `files/plugin-poc/`, separate from real notes.
 
-See [plan/README.md](plan/README.md) for migration status and the API repository's `docs/PROTOCOL_POC.md` for wire/ownership rules. P2 is a compute-service integration PoC, not the completed migration of existing math functionality.
+See [plan/README.md](plan/README.md) for migration status and the API repository's `docs/PROTOCOL_POC.md` for wire/ownership rules. The development entry is a compute/render integration PoC, not the completed migration of existing math functionality. P3 is closed as a partial checkpoint; unresolved acceptance moves to P4-A.
 
 P3 uses the public `Config.BUILTIN_FUNCTION_INIT` hook to initialize only arithmetic, predicates, attributes, constants and trigonometric functions before `F.initSymja()`. Core graphics/JSON/script/runtime compilation are outside this mode; drawing belongs to the host. This avoids loading the graphics ObjectMapper path on API 24 without downgrading Jackson or adding platform stubs. Full symbolic capabilities remain P6 work. See [the source review](plan/research/symja-core-review.md).

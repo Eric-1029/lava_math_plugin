@@ -1,6 +1,6 @@
 # P3：批量计算与宿主渲染接入
 
-状态：执行中。前置：[P2](phase-02-apk-poc.md) 通过。下一阶段：[P4](phase-04-document-save.md)。
+状态：已收尾（2026-11-08，部分完成，未通过完整技术验收）。用户要求停止扩展，未完成项已移入 [P4-A](phase-04-document-save.md)。前置 P2 已通过；本阶段不得标记为技术 Go。记录：[P3 检查点](validation/phase-03-checkpoint/README.md)。
 
 目标：在 minSdk 24 下，让独立插件返回有界数值几何，宿主既有工作区 renderer、主 Canvas、预览与 PDF 只消费完成结果。本阶段使用隔离合成内容；正式工作区的默认切换和真实笔记迁移在 P4/P5，不提前实施。
 
@@ -11,6 +11,15 @@
 3. `lava_note`：使用表达式 hash/revision、engine、viewport/精度桶作为几何缓存键；限制条目/字节/在途任务。读取、解码及 Path 构建在后台，发布时再次核对会话和 generation，给过期结果关闭 FD。
 4. `lava_note`：为既有 `MathWidgetRenderer` 增加已完成几何输入，贯通 `MathOverlayView`、`CanvasDocumentContentView`、`NotePdfPagePainter` 与 `NotePreviewGenerator`；样本命中只使用结果，不再解释表达式。以合成嵌入验证位置、缩放、旋转与多嵌入复用。
 5. 双 APK：验证编辑、缓存命中、断开/stale、重连、导出及内存/延迟；在 API 24 与目标真机运行。导出只接受当前完成结果，缺失/过期时明确失败并要求重算，不等待无限期 IPC，也不偷偷导出旧图。
+
+## 本轮实际结果
+
+- API 0.2.0-poc.1、受限 Symja Core 数值采样、有限缓存和既有渲染出口已形成代码检查点。插件 APK 不含 exp4j，minSdk 仍为 24。
+- 定向 JVM 134 项通过，Debug/AndroidTest/Profile/Release 构建及隔离检查通过。
+- API 24 新增设备测试 2 项：1 项通过、1 项失败。失败位于缩略图曲线像素断言；PDF 解码、进程终止/重连和性能记录位于失败之后，尚未完成。
+- 当前 Core 版本尚未重跑 P2 的 4 项输入/保存回归，API 37 新链路也未验证。
+
+以下原门槛保留用于追溯；未完成验收统一在 P4-A 执行，不因本轮收尾而勾选。
 
 ## 验收门槛
 
