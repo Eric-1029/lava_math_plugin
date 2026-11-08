@@ -1,5 +1,7 @@
 # P4-B：通用能力与正式文档保存完成记录
 
+后续目标审查：本文件保留当时实现与测试事实，不是最终职责规范。插件文档codec/ID/保存参与和私有临时文件已被判定需在P5-A移除，精确结果在P5-B先行验收；详见[审查](../../../reviews/2026-11-08-goal-alignment.md)。原测试结论不扩展为这些新目标已完成。
+
 日期：2026-11-08。前置 [P4-A](../phase-a/README.md) 已先完成；P4-B 随后实施。当前仅维护 API24 运行与验收，compileSdk/targetSdk37 作为独立编译配置保留。[实际源码引用](build-refs.json)、[构建边界](contract-boundaries.json)、[SDK元数据](sdk-metadata.json)。插件 SHA 为实现提交；本记录/平台清理为后续文档提交。
 
 ## 实现与 API 维护边界

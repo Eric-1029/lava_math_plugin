@@ -20,15 +20,21 @@ StudioProjects/
 
 架构约束在宿主文档维护，执行进度只在本目录维护，API 方法和字段规范随实现写入 API 仓库。修改其中一处时核对其他两处是否需要同步，不维护第二套阶段状态。
 
+## 当前目标与审查结论
+
+用户于2026-11-08明确：**lava_note拥有数学工作区/embed全部UI与全部存储；math_plugin只使用Symja Core计算；API只传输；必须输出精确数学结果。**
+
+[当前代码与目标差异审查](reviews/2026-11-08-goal-alignment.md)：UI/宿主物理存储方向正确，但P4插件拥有文档codec/ID/保存事务参与、API混入存储契约，必须先纠偏。当前只有Double曲线采样，精确结果尚未实现；宿主生产仍用exp4j。P4测试通过不是最终目标达成。
+
 ## 已确认边界与当前状态
 
-- 用户已确定使用 **Symja Core（matheclipse-core）取代 exp4j**。最小 Core 集成前移到当前 P3；P6 完善精确语义和符号能力，不再留待 P6 选择引擎。旧宿主计算器仅在迁移期间保留作对照，不建立长期自动回退分支。
+- 用户已确定使用 **Symja Core（matheclipse-core）取代 exp4j**。最小Core集成已在P3；P5-B先验收精确结果最小链路，P6扩展精确语义与符号覆盖，不再留待 P6 选择引擎。旧宿主计算器仅在迁移期间保留作对照，不建立长期自动回退分支。
 
 - 用户在 P2 确认三个模块 minSdk 恢复到 24，compileSdk/targetSdk 维持 37；不再需要远程 Surface UI 的最低版本约束。
 - 用户在 P2 明确插件不必负责渲染；改为宿主原生输入/绘图 + 独立 APK 数学计算，不再使用远程 Surface UI。
 - 三个仓库已建立最小 Gradle/AIDL/计算 APK 与宿主 Debug 测试入口；完整既有数学功能和正式数据迁移仍待后续阶段。
 - 当前三个模块 minSdk 为 24，compileSdk/targetSdk 为 37。P1 曾升级到 30，历史测试事实保留；P2 验收以恢复到 24 后的新产物为准。
-- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4 已补齐遗留项并完成合成正式文档/事务验收，P5–P8 待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
+- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4完成历史合成事务检查点，现已识别只计算职责偏差；P5-A/B/C与P6–P8待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
 
 ## 后续平台维护范围
 
@@ -44,9 +50,9 @@ StudioProjects/
 | [P1 宿主 SDK 升级（已完成）](phase-01-host-sdk.md) | note | P2 |
 | [P2 最小双 APK PoC（已完成）](phase-02-apk-poc.md) | api → plugin → note → 双 APK 验收 | P3；本阶段是 Go/No-Go |
 | [P3 批量计算与宿主渲染（检查点收尾）](phase-03-rendering.md) | api → plugin → note → 联调 | P4-A 承接剩余技术验收 |
-| [P4 接续技术验收与正式文档保存（已完成）](phase-04-document-save.md) | api → plugin → note → 联调；先 P4-A，后 P4-B | P5 |
-| [P5 现有数学功能迁移](phase-05-feature-migration.md) | plugin → note → 联调；契约变更先到 api | P6 |
-| [P6 精确数学内核](phase-06-math-kernel.md) | plugin → note 回归；契约变更先到 api | P7 |
+| [P4 计算/存储历史检查点（有职责纠偏项）](phase-04-document-save.md) | api → plugin → note → 联调；历史结果保留 | P5-A纠偏 |
+| [P5-A职责 / P5-B精确结果 / P5-C功能迁移](phase-05-feature-migration.md) | 先api → plugin → note，精确门槛通过后扩大全量 | P6 |
+| [P6 精确语义与Core能力扩展](phase-06-math-kernel.md) | plugin → note 回归；契约变更先到 api | P7 |
 | [P7 采样与求解扩展](phase-07-sampling-solver.md) | plugin → note 回归；契约变更先到 api | P8 |
 | [P8 清理与发布](phase-08-release.md) | api → plugin → note → 联合发布验收 | 发布 |
 
@@ -62,4 +68,4 @@ StudioProjects/
 
 2026-11-07 已完成 P0–P2。P1 曾将 SDK 升到 30（`b05619354cc923e6929f58ea6d14970e02db35c7`）；P2 按用户新决策恢复 24，并交付独立计算 APK 与宿主原生 UI PoC。三个仓库的实际构建 SHA/API 版本见 P2 验收记录。P3 于 2026-11-08 按用户要求收尾，未通过的缩略图断言及尚未执行的验收已转入 P4-A。P4-A 随后先于 P4-B 完成；P4-B 也已验收，真实数学工作区迁移仍在 P5。
 
-当前交接：[P4-B 完成记录](validation/phase-04/phase-b/README.md)。147 项定向 JVM、API24 的26项设备/恢复断言通过；P3 遗留预览/PDF/Core验证已完成。下一步按 P5 扩展真实数学模型、v7 导入与笔记生命周期；P4 未转换真实笔记。
+当前交接：[目标一致性审查](reviews/2026-11-08-goal-alignment.md) → [P5-A/B/C](phase-05-feature-migration.md)。保留[P4历史测试](validation/phase-04/phase-b/README.md)的147项JVM/26项API24结果；先移除插件保存职责，再验收精确结果，最后迁移真实工作区/v7并移除宿主runtime exp4j。当前未完成精确输出或真实笔记迁移。

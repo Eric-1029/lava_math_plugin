@@ -1,5 +1,7 @@
 # lava_math_plugin
 
+Target: computation only through Symja Core; lava_note owns all workspace/embed UI and all storage. [The current-code review](plan/reviews/2026-11-08-goal-alignment.md) identifies P4 document/save responsibilities to remove in P5-A and exact output still to implement in P5-B. The existing numeric/save PoC is not the completed target.
+
 An independently installed Android math compute plugin. New application code is GPL-3.0-only; the shared protocol library is Apache-2.0. The APK now uses Symja Core 3.2.0 for bounded numerical plotting. Expressions are parsed once and sampled with a reusable Core numerical evaluator. The existing complete math workspace has not yet been migrated.
 
 `lava_note` owns the editor, IME, gestures, graph rendering and committed source. This APK provides a trusted AIDL Service that evaluates a formula and returns numerical samples via FD. No cross-process Surface is used, and minSdk is restored to 24.
