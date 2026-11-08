@@ -17,17 +17,20 @@ class MathPluginService : Service() {
     private val io = Executors.newSingleThreadExecutor()
     private val sessions = ConcurrentHashMap<String, Session>()
     @Volatile private var destroyed = false
-
-    private inner class Session(val id: String, val events: IMathEvents) {
+    private class Lane {
         @Volatile var generation = -1L
-        @Volatile var closed = false
         var pending: Request? = null
         var scheduled = false
+    }
+    private inner class Session(val id: String, val events: IMathEvents) {
+        @Volatile var closed = false
+        val plot = Lane()
+        val exact = Lane()
         val death = IBinder.DeathRecipient { close(id) }
     }
+    private data class Plot(val minX: Double, val maxX: Double, val minY: Double, val maxY: Double, val count: Int)
     private data class Request(val generation: Long, val revision: Long, val expression: String,
-        val minX: Double, val maxX: Double, val minY: Double, val maxY: Double, val count: Int,
-        val output: ParcelFileDescriptor)
+        val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0)
 
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
@@ -51,7 +54,7 @@ class MathPluginService : Service() {
                 try {
                     events.asBinder().linkToDeath(session.death, 0)
                     sessions[id] = session
-                    events.onOpened(id, Process.myPid(), MathCurveSampler.ENGINE)
+                    events.onOpened(id, Process.myPid(), CoreRuntime.ENGINE)
                 } catch (_: RemoteException) { close(id) }
             }
         }
@@ -60,73 +63,78 @@ class MathPluginService : Service() {
             caller()
             val session = sessions[id]
             if (session == null) { output.close(); return }
-            synchronized(session) {
-                if (session.closed || generation <= session.generation) { output.close(); return }
-                session.generation = generation
-                session.pending?.output?.close()
-                session.pending = Request(generation, sourceRevision, expression, minX, maxX, minY, maxY, sampleCount, output)
-                if (session.scheduled) return
-                session.scheduled = true
-                try { io.execute { drain(session) } }
-                catch (_: RejectedExecutionException) {
-                    session.scheduled = false
-                    session.pending?.output?.close(); session.pending = null
-                }
-            }
+            enqueue(session, session.plot, Request(generation, sourceRevision, expression, output, Plot(minX, maxX, minY, maxY, sampleCount)))
         }
-        override fun cancel(id: String, generation: Long) {
+        override fun evaluateExact(id: String, generation: Long, sourceRevision: Long, expression: String,
+            budgetMillis: Int, output: ParcelFileDescriptor) {
             caller()
-            sessions[id]?.let { session -> synchronized(session) {
-                if (generation < session.generation) return
-                session.generation = generation
-                session.pending?.output?.close(); session.pending = null
-            } }
+            val session = sessions[id]
+            if (session == null) { output.close(); return }
+            enqueue(session, session.exact, Request(generation, sourceRevision, expression, output, budgetMillis = budgetMillis))
         }
+        override fun cancel(id: String, generation: Long) { caller(); sessions[id]?.plot?.let { cancel(it, generation) } }
+        override fun cancelExact(id: String, generation: Long) { caller(); sessions[id]?.exact?.let { cancel(it, generation) } }
         override fun closeSession(id: String) { caller(); close(id) }
     }
     private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
-    private fun drain(session: Session) {
-        while (true) {
-            val request = synchronized(session) {
-                session.pending.also {
-                    session.pending = null
-                    if (it == null) session.scheduled = false
-                }
-            } ?: return
+    private fun cancel(lane: Lane, generation: Long) = synchronized(lane) {
+        if (generation >= lane.generation) {
+            lane.generation = generation
+            lane.pending?.output?.close(); lane.pending = null
+        }
+    }
+    private fun enqueue(session: Session, lane: Lane, request: Request) = synchronized(lane) {
+        if (session.closed || request.generation <= lane.generation) { request.output.close(); return }
+        lane.generation = request.generation
+        lane.pending?.output?.close(); lane.pending = request
+        schedule(session, lane)
+    }
+    private fun schedule(session: Session, lane: Lane) {
+        if (lane.scheduled || session.closed) return
+        lane.scheduled = true
+        try { io.execute { drain(session, lane) } }
+        catch (_: RejectedExecutionException) {
+            lane.scheduled = false
+            lane.pending?.output?.close(); lane.pending = null
+        }
+    }
+    private fun drain(session: Session, lane: Lane) {
+        val request = synchronized(lane) { lane.pending.also { lane.pending = null } }
+        if (request != null) {
             var error = ""
             try {
                 require(OsConstants.S_ISREG(Os.fstat(request.output.fileDescriptor).st_mode)) { "Output must be a regular host file" }
                 require(request.expression.length <= MathProtocol.MAX_EXPRESSION_CHARS && request.revision >= 0)
-                val batch = MathCurveSampler.sample(request.expression, request.revision, request.minX,
-                    request.maxX, request.minY, request.maxY, request.count) {
-                    session.closed || session.generation != request.generation
+                val canceled = { session.closed || lane.generation != request.generation }
+                ParcelFileDescriptor.AutoCloseOutputStream(request.output).use { output ->
+                    val plot = request.plot
+                    if (plot != null) MathCurveSampler.sample(request.expression, request.revision, plot.minX,
+                        plot.maxX, plot.minY, plot.maxY, plot.count, canceled).write(output)
+                    else MathExactEvaluator.evaluate(request.expression, request.revision, request.budgetMillis, canceled).write(output)
                 }
-                ParcelFileDescriptor.AutoCloseOutputStream(request.output).use(batch::write)
-            } catch (_: CancellationException) {
-                error = "CANCELED"
-            } catch (failure: Exception) {
-                error = failure.message ?: failure.javaClass.simpleName
+            } catch (_: CancellationException) { error = "CANCELED"
+            } catch (failure: Exception) { error = failure.message ?: failure.javaClass.simpleName
             } finally { runCatching { request.output.close() } }
-            if (!session.closed && session.generation == request.generation) {
-                runCatching { session.events.onEvaluated(session.id, request.generation, error) }
+            if (!session.closed && lane.generation == request.generation) runCatching {
+                if (request.plot == null) session.events.onExactEvaluated(session.id, request.generation, error)
+                else session.events.onEvaluated(session.id, request.generation, error)
             }
+        }
+        synchronized(lane) {
+            lane.scheduled = false
+            if (lane.pending != null) schedule(session, lane)
         }
     }
     private fun close(id: String) {
         sessions.remove(id)?.let { session ->
-            synchronized(session) {
-                session.closed = true
-                session.pending?.output?.close(); session.pending = null
-            }
+            session.closed = true
+            listOf(session.plot, session.exact).forEach { cancel(it, Long.MAX_VALUE) }
             runCatching { session.events.asBinder().unlinkToDeath(session.death, 0) }
         }
     }
     override fun onBind(intent: Intent): IBinder = binder
     override fun onDestroy() {
-        synchronized(sessions) {
-            destroyed = true
-            sessions.keys.toList().forEach(::close)
-        }
+        synchronized(sessions) { destroyed = true; sessions.keys.toList().forEach(::close) }
         io.shutdown()
         super.onDestroy()
     }
