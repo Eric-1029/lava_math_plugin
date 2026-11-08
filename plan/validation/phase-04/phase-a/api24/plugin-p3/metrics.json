@@ -1,0 +1,18 @@
+{
+  "hitTest300Nanos": 110865400,
+  "computedDraw50Nanos": 30423500,
+  "legacyCachedDraw50Nanos": 19358000,
+  "freshRoundTripNanos": 105690800,
+  "decodeNanos": 757800,
+  "initialRoundTripNanos": 287181300,
+  "initialComputeNanos": 53627600,
+  "gcCount": "4",
+  "gcTimeMs": "27",
+  "computeNanos": 94667100,
+  "pssBeforeKb": 118641,
+  "pssAfterKb": 125592,
+  "exportNanos": 159052400,
+  "pdfBytes": 9135,
+  "cacheEntries": 4,
+  "cacheEstimatedBytes": 311680
+}

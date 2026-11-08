@@ -13,15 +13,18 @@ import java.util.concurrent.Executors
 import java.util.concurrent.CancellationException
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.RejectedExecutionException
 
 class MathPluginService : Service() {
     private val io = Executors.newSingleThreadExecutor()
     private val sessions = ConcurrentHashMap<String, Session>()
     @Volatile private var negotiated = false
+    @Volatile private var destroyed = false
 
     private inner class Session(val id: String, @Volatile var revision: Long,
         val host: IHostBridge, val events: IPluginEvents) {
         @Volatile var generation = -1L
+        @Volatile var closed = false
         val pending = AtomicReference<SamplingRequest?>()
         val scheduled = AtomicBoolean(false)
         val death = IBinder.DeathRecipient { close(id) }
@@ -49,6 +52,7 @@ class MathPluginService : Service() {
             io.execute {
                 runCatching {
                     read(source)
+                    check(!destroyed) { "Service closed" }
                     close(id)
                     check(sessions.size < 4) { "Session budget exceeded" }
                     val session = Session(id, revision, host, events)
@@ -65,7 +69,7 @@ class MathPluginService : Service() {
             val session = sessions[id]
             if (session == null || generation < session.generation) { draft.close(); return }
             synchronized(session) {
-                if (generation < session.generation) { draft.close(); return }
+                if (session.closed || sessions[id] !== session || generation < session.generation) { draft.close(); return }
                 session.generation = generation
                 session.pending.getAndSet(SamplingRequest(generation, sourceRevision, draft,
                     minX, maxX, minY, maxY, sampleCount))?.draft?.close()
@@ -106,8 +110,9 @@ class MathPluginService : Service() {
         ParcelFileDescriptor.AutoCloseInputStream(fd).use { PocMathDocument.decode(PocMathDocument.readBytes(it)) }
 
     private fun schedule(session: Session) {
+        if (session.closed) return
         if (!session.scheduled.compareAndSet(false, true)) return
-        io.execute {
+        try { io.execute {
             try {
                 while (true) {
                     val request = session.pending.getAndSet(null) ?: break
@@ -115,8 +120,11 @@ class MathPluginService : Service() {
                 }
             } finally {
                 session.scheduled.set(false)
-                if (session.pending.get() != null) schedule(session)
+                if (!session.closed && session.pending.get() != null) schedule(session)
             }
+        } } catch (_: RejectedExecutionException) {
+            session.scheduled.set(false)
+            session.pending.getAndSet(null)?.draft?.close()
         }
     }
 
@@ -142,12 +150,16 @@ class MathPluginService : Service() {
     }
     private fun close(id: String) {
         sessions.remove(id)?.let {
-            it.pending.getAndSet(null)?.draft?.close()
+            synchronized(it) {
+                it.closed = true
+                it.pending.getAndSet(null)?.draft?.close()
+            }
             runCatching { it.host.asBinder().unlinkToDeath(it.death, 0) }
         }
     }
     override fun onBind(intent: Intent): IBinder = binder
     override fun onDestroy() {
+        destroyed = true
         sessions.keys.toList().forEach(::close)
         io.shutdown()
         super.onDestroy()

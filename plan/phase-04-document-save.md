@@ -1,10 +1,20 @@
 # P4：接续 Core/渲染验收与正式文档保存
 
-状态：待执行。前置：接收 [P3 部分实现检查点](validation/phase-03-checkpoint/README.md)。先完成 P4-A 技术门槛，才能进入 P4-B 正式文档工作；下一阶段为 [P5](phase-05-feature-migration.md)。
+状态：执行中（2026-11-08）。前置：接收 [P3 部分实现检查点](validation/phase-03-checkpoint/README.md)。先完成 P4-A 技术门槛，才能进入 P4-B 正式文档工作；下一阶段为 [P5](phase-05-feature-migration.md)。
 
 目标：宿主持有原生编辑 UI 与唯一正式源；插件解释/序列化数学数据，通过受控会话和 FD 提交，成功确认与 revision 发布保持一致。保存期间的旧完成回调不得覆盖新的宿主输入。
 
-## P4-A：承接 P3 未完成项（必须先完成）
+## 与代码复核后的实施约束
+
+- P3 预览失败有明确的像素回归；先修复既有 preview painter 的嵌入层，再补 API 24/37 和 Core 数值/资源验证，不跳过原断言。
+- 当前 `PocDocumentStore` 只有单进程内 pending 与 AtomicFile，不具备跨实例 lease、幂等提交、持久恢复记录或目录 fsync，不能直接改名后当作正式事务。
+- 现有 `RecoverableCompressedSnapshotStore` 处理 gzip/protobuf sidecar 恢复，不是 LMATH 的版本发布协议；复用 AtomicFile 经验，但不套用其“恢复任意 .new”的语义来发布未确认的插件写入。
+- P4-B 在生产源目录约定下实现可复用的宿主存储，先以隔离合成笔记验证；插件拥有 LMATH 编解码，宿主只校验有界信封、身份/revision/hash并原子发布。既有 v7 入口与真实笔记在 P5 才切换。
+- 采用宿主 SQLite 事务清单保存有界源字节、revision、幂等回执、lease 和草稿，单次数据库事务是发布边界；FD staging 是可丢弃输入，不维护重复的文件发布指针。数据库使用显式持久同步并验证实际设置，覆盖真实数据库满和进程终止恢复。
+
+## P4-A：承接 P3 未完成项（已完成）
+
+执行结果：[P4-A 记录](validation/phase-04/phase-a/README.md)。135 项 JVM、40 项 API24/37 设备测试通过，已修复预览并完成 PDF/故障恢复后半段。下面保留原清单；进入 P4-B 后的协议调整仍需重新验证。
 
 按 `api → plugin → note → 双 APK` 顺序核对，继续保持 minSdk 24。数学引擎固定为 Symja Core，不回退 exp4j，不以提高 API 绕过兼容问题。
 
@@ -20,11 +30,15 @@ P4-A 出口：上述技术验收全部有实际结果，并更新 P3 检查点�
 
 ## P4-B：正式文档与保存协议
 
+### API 可维护性调整
+
+通用 `:api` 只提供基础版本协商、能力查询、调用方身份和可选文档FD契约；数学 `:math` 单独提供自己的 Binder 接口、能力版本及DTO。基础接口不包含采样、Core、LMATH或已知应用包名。数学能力演进不提高基础wire版本，未知能力返回不支持；以一个不依赖数学模块的示例能力测试验证边界。宿主生产存储只依赖通用API，数学消费端仍在Debug验证入口。既有P3“Release完全不含API”门槛调整为不含Debug数学入口/数学扩展/Core，通用API属于明确的生产依赖。
+
 ### 仓库执行顺序
 
 1. `lava_plugin_api`：完善协议/能力/schema 协商，定义单写者 lease、baseRevision、begin/finalize、冲突、幂等键、草稿、失效通知及错误语义。协议、schema、engine 分别版本化。
 2. `lava_math_plugin`：定义并实现 LMATH/1 文档契约和序列化往返，覆盖稳定 ID、原始表达式、定义域、精确/近似来源。数学格式与解释器留在插件，不塞进通用 API；本阶段用合成文档验证；通过 Core 适配解释数据，不把 IExpr 或 Core 内部 Java 序列化当成持久化/IPC 格式。
-3. `lava_note`：实现权威文档存储、staging/revisions/manifest、校验与发布、草稿恢复、单写 lease 和 revision 比较；插件不能获得 noteDir 路径或直接访问分支存储。
+3. `lava_note`：实现权威文档存储、staging FD 与 SQLite 权威清单、校验与事务发布、草稿恢复、单写 lease 和 revision 比较；插件不能获得 noteDir 路径或直接访问分支存储。
 4. 双 APK：用可控故障验证提交、冲突、重复请求、进程终止和重开；再验证源提交与分支 placement 的先后顺序。
 
 P4 冻结 P5 所需的最小文档表示与兼容规则，P6 完善精确 AST/计算实现。后续增加 AST 类型必须按 schema 能力演进；未支持的内容不得静默丢弃或以 Double 覆盖原始精确输入。

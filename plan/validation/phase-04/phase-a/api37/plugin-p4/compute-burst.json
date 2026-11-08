@@ -1,0 +1,7 @@
+{
+  "requests": 500,
+  "callbacks": 1,
+  "hostFdBefore": 156,
+  "hostFdAfter": 156,
+  "finalGeneration": 500
+}
