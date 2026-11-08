@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries><package android:name="com.lavacrafter.notes.debug" /></queries>
+    <uses-permission android:name="com.lavacrafter.notes.debug.permission.BIND_MATH_PLUGIN_POC" />
+    <application android:label="Lava Math PoC" android:allowBackup="false"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar" android:supportsRtl="true">
+        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".MathPluginService" android:exported="true"
+            android:permission="com.lavacrafter.notes.debug.permission.BIND_MATH_PLUGIN_POC" />
+    </application>
+</manifest>
