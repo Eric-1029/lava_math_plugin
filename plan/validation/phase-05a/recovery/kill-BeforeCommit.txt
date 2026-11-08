@@ -1,0 +1,3 @@
+
+com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

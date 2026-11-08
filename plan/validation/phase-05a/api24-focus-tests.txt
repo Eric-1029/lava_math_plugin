@@ -1,0 +1,9 @@
+
+com.lavacrafter.notes.pluginpoc.MathPluginPocDeviceTest:.
+com.lavacrafter.notes.pluginpoc.MathPluginComputeDeviceTest:....
+
+Time: 15.064
+
+OK (5 tests)
+
+

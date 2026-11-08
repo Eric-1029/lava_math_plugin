@@ -1,0 +1,14 @@
+
+com.lavacrafter.notes.pluginpoc.MathPluginPocDeviceTest:.....
+com.lavacrafter.notes.pluginpoc.MathPluginComputeDeviceTest:....
+com.lavacrafter.notes.pluginpoc.MathPluginRenderingDeviceTest:..
+com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest:..
+com.lavacrafter.notes.math.MathPaperDeviceIntegrationTest:.........
+com.lavacrafter.notes.math.MathPageNavigationDeviceTest:..
+com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest:.
+
+Time: 85.231
+
+OK (25 tests)
+
+

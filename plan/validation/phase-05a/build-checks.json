@@ -1,0 +1,16 @@
+{
+  "hostDebug": true,
+  "hostAndroidTest": true,
+  "hostProfile": true,
+  "hostRelease": true,
+  "profileIsolation": true,
+  "releaseIsolation": true,
+  "apiMathAndPluginLint": true,
+  "publicAidlExports": true,
+  "hostJvm": 149,
+  "apiJvm": 2,
+  "uniqueDeviceCases": 28,
+  "focusedRerunCases": 5,
+  "deliberateHostProcessDeaths": 2,
+  "api": 24
+}
