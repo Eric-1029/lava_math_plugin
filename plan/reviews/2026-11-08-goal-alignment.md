@@ -12,7 +12,7 @@
 
 ### R1 / 高：插件参与持久化模型和保存业务，超出“只计算”
 
-[PluginMathDocument.kt](../../app/src/main/java/com/lavacrafter/math/plugin/PluginMathDocument.kt#L11)定义LMATH格式、编解码并创建表达式/点UUID。[MathPluginService.kt](../../app/src/main/java/com/lavacrafter/math/plugin/MathPluginService.kt#L95)的requestSave将编辑草稿序列化为正式源，通过beginWrite/finishWrite提交，openSession又从源生成编辑器投影。源码实际行为超出了公式解析/计算。
+`PluginMathDocument.kt`（审查基线f7ab5f4，P5-A已删除）定义LMATH格式、编解码并创建表达式/点UUID。[MathPluginService.kt](../../app/src/main/java/com/lavacrafter/math/plugin/MathPluginService.kt#L95)的requestSave将编辑草稿序列化为正式源，通过beginWrite/finishWrite提交，openSession又从源生成编辑器投影。源码实际行为超出了公式解析/计算。
 
 宿主[save()](../../../lava_note/app/src/debug/java/com/lavacrafter/notes/pluginpoc/MathPluginPocViewModel.kt#L337)在插件未ready时只能走关闭时的草稿路径，正式保存依赖插件requestSave。文件位于宿主并不消除这种保存业务依赖。原P5把v7 importer分配给插件也不符合本轮目标。
 
@@ -69,3 +69,7 @@
 5. 宿主控制所有源、迁移、ID、结果缓存、备份与文件；插件无存储/保存接口；API不求值、不存储。P5退出时生产无exp4j。
 
 本轮修改范围仅为架构、计划和协议说明；运行时代码中的上述偏差**仍然存在，等待P5-A/B/C实施**。未运行新的构建/数学/设备测试，原检查点结果不作为本轮新增验证。
+
+## P5-A实施跟进
+
+本文件以上内容为审查基线事实。后续P5-A已删除插件保存/文档/ID分配与临时文件路径，API移除持久化信封和编辑投影，宿主直接提交SQLite并管理独立存储租约。旧源/草稿由宿主升级，既有v7读取仍在宿主；真实转换在P5-C。精确输出R2与生产exp4j替换R3仍未完成，分别属于P5-B/C；当前P5-A最终验收见phase计划及新增记录。

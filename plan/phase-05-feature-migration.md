@@ -1,6 +1,6 @@
 # P5：职责纠偏、精确结果最小链路与既有功能迁移
 
-状态：待执行，计划已按2026-11-08用户目标修订。前置为[P4历史检查点](phase-04-document-save.md)，其保存架构存在已识别的职责偏差，必须先完成P5-A。依据：[目标一致性审查](reviews/2026-11-08-goal-alignment.md)、[宿主架构](../../lava_note/docs/ARCHITECTURE_AND_MIGRATION_PLAN.md)。下一阶段[P6](phase-06-math-kernel.md)。
+状态：P5-A已实现并进行最终验收；P5-B/C待执行（2026-11-08）。前置为[P4历史检查点](phase-04-document-save.md)，其保存架构存在已识别的职责偏差，必须先完成P5-A。依据：[目标一致性审查](reviews/2026-11-08-goal-alignment.md)、[宿主架构](../../lava_note/docs/ARCHITECTURE_AND_MIGRATION_PLAN.md)。下一阶段[P6](phase-06-math-kernel.md)。
 
 目标：lava_note负责数学工作区/embed全部UI与全部存储；插件只用Symja Core计算；API只传输计算输入/结果；精确结果是本阶段先行门槛，不等到全量迁移后再补。
 
@@ -8,10 +8,10 @@
 
 顺序：api定义计算契约 → plugin实现 → note接入与本地存储；共享composite输出必须串行构建。
 
-1. `lava_plugin_api`：基础协商/身份/能力保留；数学契约只保留计算会话、输入/变量/条件/预算、精确结果与数值采样/错误/取消。移除数学保存RPC、保存回调、编辑器投影和文档写桥依赖。持久化DocumentEnvelope及文档格式归宿主，不再作为API存储契约。计算DTO的传输编解码与边界校验仍属于API。
-2. `lava_math_plugin`：取消PluginMathDocument、对象ID创建、source文件解码与requestSave/IDocumentHost调用；会话只包含计算状态，revision等只是回显的关联标识。Core解析输入并输出结果，不决定保存或页面/编辑器状态。不在cacheDir保存临时草稿/采样文件，改用宿主提供的有界计算输出FD或无文件IPC。
+1. `lava_plugin_api`：基础协商/身份/能力保留；数学契约只保留计算会话、输入/变量/条件/预算、数值采样/错误/取消；精确DTO在P5-B落地。移除数学保存RPC、保存回调、编辑器投影和文档写桥依赖。持久化DocumentEnvelope已迁至宿主data/plugins，文档格式归宿主，不再作为API存储契约。计算DTO的传输编解码与边界校验仍属于API。
+2. `lava_math_plugin`：取消PluginMathDocument、对象ID创建、source文件解码与requestSave/IDocumentHost调用；会话只包含计算状态，revision等只是回显的关联标识。Core解析输入并输出结果，不决定保存或页面/编辑器状态。不在cacheDir保存临时草稿/采样文件，当前使用宿主创建的有界普通文件输出FD，拒绝管道等可能无限阻塞的输出。
 3. `lava_note`：定义/实现自有数学文档模型、稳定ID和codec；本地调用现有SQLite事务/草稿/lease能力。保存无需插件就绪，不把插件回调当作正式保存前提。工作区/embed创建、编辑命令、Undo/Redo、布局和选择始终由宿主处理。
-4. `lava_note`：负责v7读取、版本升级、ID映射、原件备份和发布。只把计算需要的数学输入传给插件，插件不提供v7文件importer。Core数学语义解析仍在插件，宿主导入不执行CAS。
+4. `lava_note`：所有格式读取/版本升级/ID映射/备份/发布归宿主。P5-A实现旧P4源/草稿与SQLite元数据升级，继续使用既有宿主v7读取器；真实v7到新模型的转换仍在P5-C。插件不提供v7文件importer，只接收数学输入；Core语义解析仍在插件，宿主codec不执行CAS。
 5. 接口取消属于数学能力破坏性变更，升级math capability major；基础协商未改变则不提高基础wire major。同步更新两个实验APK，不新增旧保存兼容层。更新原P4测试与制品边界脚本中的旧桥/存储格式假设；保留历史结果。
 
 P5-A出口：
