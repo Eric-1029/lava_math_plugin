@@ -7,7 +7,7 @@
 ## 仓库执行顺序
 
 1. `lava_plugin_api`：完善协议/能力/schema 协商，定义单写者 lease、baseRevision、begin/finalize、冲突、幂等键、草稿、失效通知及错误语义。协议、schema、engine 分别版本化。
-2. `lava_math_plugin`：定义并实现 LMATH/1 文档契约和序列化往返，覆盖稳定 ID、原始表达式、定义域、精确/近似来源。数学格式与解释器留在插件，不塞进通用 API；本阶段用合成文档验证。
+2. `lava_math_plugin`：定义并实现 LMATH/1 文档契约和序列化往返，覆盖稳定 ID、原始表达式、定义域、精确/近似来源。数学格式与解释器留在插件，不塞进通用 API；本阶段用合成文档验证；通过 Core 适配解释数据，不把 IExpr 或 Core 内部 Java 序列化当成持久化/IPC 格式。
 3. `lava_note`：实现权威文档存储、staging/revisions/manifest、校验与发布、草稿恢复、单写 lease 和 revision 比较；插件不能获得 noteDir 路径或直接访问分支存储。
 4. 双 APK：用可控故障验证提交、冲突、重复请求、进程终止和重开；再验证源提交与分支 placement 的先后顺序。
 

@@ -22,11 +22,13 @@ StudioProjects/
 
 ## 已确认边界与当前状态
 
+- 用户已确定使用 **Symja Core（matheclipse-core）取代 exp4j**。最小 Core 集成前移到当前 P3；P6 完善精确语义和符号能力，不再留待 P6 选择引擎。旧宿主计算器仅在迁移期间保留作对照，不建立长期自动回退分支。
+
 - 用户在 P2 确认三个模块 minSdk 恢复到 24，compileSdk/targetSdk 维持 37；不再需要远程 Surface UI 的最低版本约束。
 - 用户在 P2 明确插件不必负责渲染；改为宿主原生输入/绘图 + 独立 APK 数学计算，不再使用远程 Surface UI。
 - 三个仓库已建立最小 Gradle/AIDL/计算 APK 与宿主 Debug 测试入口；完整既有数学功能和正式数据迁移仍待后续阶段。
 - 当前三个模块 minSdk 为 24，compileSdk/targetSdk 为 37。P1 曾升级到 30，历史测试事实保留；P2 验收以恢复到 24 后的新产物为准。
-- P0、P1、P2 已完成，P3–P8 待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
+- P0、P1、P2 已完成，P3 执行中，P4–P8 待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
 
 ## 仓库执行顺序
 
@@ -37,7 +39,7 @@ StudioProjects/
 | [P0 准备与基线（已完成）](phase-00-preparation.md) | note → plugin（计划）→ api（现状核对） | P1 |
 | [P1 宿主 SDK 升级（已完成）](phase-01-host-sdk.md) | note | P2 |
 | [P2 最小双 APK PoC（已完成）](phase-02-apk-poc.md) | api → plugin → note → 双 APK 验收 | P3；本阶段是 Go/No-Go |
-| [P3 批量计算与宿主渲染接入](phase-03-rendering.md) | api → plugin → note → 联调 | P4 |
+| [P3 批量计算与宿主渲染接入（执行中）](phase-03-rendering.md) | api → plugin → note → 联调 | P4 |
 | [P4 正式文档与保存](phase-04-document-save.md) | api → plugin → note → 联调 | P5 |
 | [P5 现有数学功能迁移](phase-05-feature-migration.md) | plugin → note → 联调；契约变更先到 api | P6 |
 | [P6 精确数学内核](phase-06-math-kernel.md) | plugin → note 回归；契约变更先到 api | P7 |
@@ -54,4 +56,4 @@ StudioProjects/
 
 每个 phase 在对应文件补充：三个仓库的实际分支/SHA/API 版本、测试命令和结果、设备/API、人工交互或截图证据、性能对照（涉及性能时）、未通过项与下一步。未运行、被阻塞和失败分别记录；局部通过不等于全套通过。
 
-2026-11-07 已完成 P0–P2。P1 曾将 SDK 升到 30（`b05619354cc923e6929f58ea6d14970e02db35c7`）；P2 按用户新决策恢复 24，并交付独立计算 APK 与宿主原生 UI PoC。三个仓库的实际构建 SHA/API 版本见 P2 验收记录。P3 尚未开始，正式数学工作区与真实数据迁移继续按后续阶段实施。
+2026-11-07 已完成 P0–P2。P1 曾将 SDK 升到 30（`b05619354cc923e6929f58ea6d14970e02db35c7`）；P2 按用户新决策恢复 24，并交付独立计算 APK 与宿主原生 UI PoC。三个仓库的实际构建 SHA/API 版本见 P2 验收记录。P3 现已开始，正式数学工作区与真实数据迁移继续按后续阶段实施。
