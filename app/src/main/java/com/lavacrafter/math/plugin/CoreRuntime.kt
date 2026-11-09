@@ -12,7 +12,7 @@ import org.matheclipse.core.interfaces.IRational
 import org.matheclipse.core.interfaces.IReal
 
 internal object CoreRuntime {
-    const val ENGINE = "symja-core-3.2.0/scalar-input-2/fixed-midpoint-1"
+    const val ENGINE = "symja-core-3.2.0/scalar-input-2/graph-input-1"
     private val initialized by lazy {
         Config.DISABLE_JMX = true
         Config.MAX_INPUT_LEAVES = 512

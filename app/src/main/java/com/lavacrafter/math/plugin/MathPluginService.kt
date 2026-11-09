@@ -29,8 +29,11 @@ class MathPluginService : Service() {
         val death = IBinder.DeathRecipient { close(id) }
     }
     private data class Plot(val minX: Double, val maxX: Double, val minY: Double, val maxY: Double, val count: Int)
+    private data class Graph(val variable: String, val minAxis: Double, val maxAxis: Double, val minValue: Double,
+        val maxValue: Double, val domainMin: Double, val domainMax: Double, val count: Int)
     private data class Request(val generation: Long, val revision: Long, val expression: String,
-        val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0, val inputs: Array<String>? = null)
+        val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0, val inputs: Array<String>? = null,
+        val graph: Graph? = null)
 
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
@@ -82,6 +85,15 @@ class MathPluginService : Service() {
                 budgetMillis = budgetMillis, inputs = inputs.copyOf()))
         }
         override fun cancelExact(id: String, generation: Long) { caller(); sessions[id]?.exact?.let { cancel(it, generation) } }
+        override fun evaluateGraph(id: String, generation: Long, sourceRevision: Long, input: String, defaultVariable: String,
+            minAxis: Double, maxAxis: Double, minValue: Double, maxValue: Double, domainMin: Double, domainMax: Double,
+            sampleCount: Int, budgetMillis: Int, output: ParcelFileDescriptor) {
+            caller()
+            val session = sessions[id]
+            if (session == null) { output.close(); return }
+            enqueue(session, session.plot, Request(generation, sourceRevision, input, output, budgetMillis = budgetMillis,
+                graph = Graph(defaultVariable, minAxis, maxAxis, minValue, maxValue, domainMin, domainMax, sampleCount)))
+        }
         override fun closeSession(id: String) { caller(); close(id) }
     }
     private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
@@ -112,11 +124,15 @@ class MathPluginService : Service() {
             var error = ""
             try {
                 require(OsConstants.S_ISREG(Os.fstat(request.output.fileDescriptor).st_mode)) { "Output must be a regular host file" }
-                require(request.expression.length <= MathProtocol.MAX_EXPRESSION_CHARS && request.revision >= 0)
+                require(request.expression.length <= (if (request.graph != null) MathProtocol.MAX_INPUT_CHARS else MathProtocol.MAX_EXPRESSION_CHARS) && request.revision >= 0)
                 val canceled = { session.closed || lane.generation != request.generation }
                 ParcelFileDescriptor.AutoCloseOutputStream(request.output).use { output ->
                     val plot = request.plot
-                    if (plot != null) MathCurveSampler.sample(request.expression, request.revision, plot.minX,
+                    val graph = request.graph
+                    if (graph != null) MathGraphEvaluator.evaluate(request.expression, graph.variable, request.revision,
+                        graph.minAxis, graph.maxAxis, graph.minValue, graph.maxValue, graph.domainMin, graph.domainMax,
+                        graph.count, request.budgetMillis, canceled).write(output)
+                    else if (plot != null) MathCurveSampler.sample(request.expression, request.revision, plot.minX,
                         plot.maxX, plot.minY, plot.maxY, plot.count, canceled).write(output)
                     else if (request.inputs != null) MathScalarEvaluator.evaluate(request.inputs, request.revision, request.budgetMillis, canceled).write(output)
                     else MathExactEvaluator.evaluate(request.expression, request.revision, request.budgetMillis, canceled).write(output)
@@ -125,7 +141,7 @@ class MathPluginService : Service() {
             } catch (failure: Exception) { error = failure.message ?: failure.javaClass.simpleName
             } finally { runCatching { request.output.close() } }
             if (!session.closed && lane.generation == request.generation) runCatching {
-                if (request.plot == null) session.events.onExactEvaluated(session.id, request.generation, error)
+                if (request.plot == null && request.graph == null) session.events.onExactEvaluated(session.id, request.generation, error)
                 else session.events.onEvaluated(session.id, request.generation, error)
             }
         }
