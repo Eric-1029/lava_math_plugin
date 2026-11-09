@@ -8,6 +8,14 @@ import java.util.concurrent.CancellationException
 class MathScalarEvaluatorTest {
     private fun evaluate(vararg inputs: String) = MathScalarEvaluator.evaluate(arrayOf(*inputs), 7, 2000) { false }.results
 
+    @Test fun arithmeticAndIrrationalExponentsAreComputedWithinTheExistingBudget() {
+        val results = evaluate("2^(1+1)", "2^sqrt(2)", "2^(2^500)")
+        assertEquals(results[0].message, MathValue.integer("4"), results[0].value)
+        assertEquals(results[1].message, MathResult.Status.EXACT, results[1].status)
+        assertEquals(Math.pow(2.0, kotlin.math.sqrt(2.0)), results[1].approximation.toDouble(), 1e-14)
+        assertEquals(MathResult.Status.UNSUPPORTED, results[2].status)
+    }
+
     @Test fun rawLatexAndLargeIntegersRetainExactResultsAndOriginalHashes() {
         val inputs = listOf("\\frac{1}{3}+\\frac{1}{6}", "\\sqrt{8}", "\\sin(\\pi/6)", "\\pi", "\\sqrt{2}", "9007199254740993+1")
         val results = evaluate(*inputs.toTypedArray())

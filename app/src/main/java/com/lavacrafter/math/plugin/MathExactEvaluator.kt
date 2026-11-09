@@ -51,7 +51,7 @@ internal object MathExactEvaluator {
                 }
                 inspect(input); checkBudget()
                 if (hasVariable) return result(MathResult.Status.UNEVALUATED, convert(input), message = "Variables retained without conditional simplification")
-                CoreRuntime.guardExactPowers(input, allowInexact = scalarInput)
+                CoreRuntime.guardExactPowers(input, allowInexact = scalarInput, engine = if (scalarInput) engine else null)
                 val value = engine.evaluate(input)
                 checkBudget()
                 if (value.isIndeterminate || value.isInfinity || value.isNegativeInfinity || value.isComplexInfinity || value.isComplex || value.isComplexNumeric)

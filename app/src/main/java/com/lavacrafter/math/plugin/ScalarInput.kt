@@ -496,7 +496,7 @@ internal class ScalarInput(private val engine: EvalEngine) {
     private fun evaluateConstantInteger(input: String, variableName: String): Int? = runCatching {
         val parsed = engine.parse(normalizeMathExpression(input, variableName))
         CoreRuntime.validate(parsed, org.matheclipse.core.expression.F.symbol("__constant__", engine), extended = true)
-        CoreRuntime.guardExactPowers(parsed, allowInexact = true)
+        CoreRuntime.guardExactPowers(parsed, allowInexact = true, engine = engine)
         val value = engine.evaluate(parsed)
         if (value is org.matheclipse.core.interfaces.IInteger) value.toBigNumerator().toString().toInt()
         else {

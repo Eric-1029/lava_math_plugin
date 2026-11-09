@@ -12,7 +12,7 @@ import org.matheclipse.core.interfaces.IRational
 import org.matheclipse.core.interfaces.IReal
 
 internal object CoreRuntime {
-    const val ENGINE = "symja-core-3.2.0/scalar-input-1/fixed-midpoint-1"
+    const val ENGINE = "symja-core-3.2.0/scalar-input-2/fixed-midpoint-1"
     private val initialized by lazy {
         Config.DISABLE_JMX = true
         Config.MAX_INPUT_LEAVES = 512
@@ -58,8 +58,9 @@ internal object CoreRuntime {
         }) { "Invalid function arity" }
         for (i in 1 until ast.size()) validate(ast.get(i), variable, depth + 1, extended)
     }
-    fun guardExactPowers(node: IExpr, allowInexact: Boolean = false) {
+    fun guardExactPowers(node: IExpr, allowInexact: Boolean = false, engine: org.matheclipse.core.eval.EvalEngine? = null) {
         if (node is IAST) {
+            for (i in 1 until node.size()) guardExactPowers(node.get(i), allowInexact, engine)
             if (node.head() == S.Surd) {
                 val index = node.get(2)
                 require(index is IInteger && index.toBigNumerator().signum() > 0 && index.toBigNumerator().bitLength() <= 9) { "Root index exceeds exact budget" }
@@ -70,9 +71,11 @@ internal object CoreRuntime {
                 smallRootArg(node.get(1))
             }
             if (node.head() == S.Power) {
-                val exponent = node.get(2)
+                val exponent = engine?.evaluate(node.get(2)) ?: node.get(2)
+                val approximateExponent = if (allowInexact && engine != null) runCatching { engine.evalDouble(exponent) }.getOrNull() else null
                 require((exponent is IRational && exponent.toBigNumerator().abs().bitLength() <= 9 && exponent.toBigDenominator().bitLength() <= 9) ||
-                    (allowInexact && exponent is IReal && exponent.isInexactNumber && exponent.doubleValue().isFinite() && kotlin.math.abs(exponent.doubleValue()) <= 511)) { "Power exceeds exact budget" }
+                    (allowInexact && exponent is IReal && exponent.isInexactNumber && exponent.doubleValue().isFinite() && kotlin.math.abs(exponent.doubleValue()) <= 511) ||
+                    (exponent !is IRational && approximateExponent != null && approximateExponent.isFinite() && kotlin.math.abs(approximateExponent) <= 511)) { "Power exceeds exact budget" }
                 if (!exponent.isInteger) {
                     fun smallRootArg(arg: IExpr) {
                         if (arg is IInteger) require(arg.toBigNumerator().abs().toString().length <= 12) { "Root argument exceeds exact budget" }
@@ -81,7 +84,6 @@ internal object CoreRuntime {
                     smallRootArg(node.get(1))
                 }
             }
-            for (i in 1 until node.size()) guardExactPowers(node.get(i), allowInexact)
         }
     }
 }
