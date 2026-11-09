@@ -34,7 +34,7 @@ StudioProjects/
 - 用户在 P2 明确插件不必负责渲染；改为宿主原生输入/绘图 + 独立 APK 数学计算，不再使用远程 Surface UI。
 - 三个仓库已建立最小 Gradle/AIDL/计算 APK 与宿主 Debug 测试入口；完整既有数学功能和正式数据迁移仍待后续阶段。
 - 当前三个模块 minSdk 为 24，compileSdk/targetSdk 为 37。P1 曾升级到 30，历史测试事实保留；P2 验收以恢复到 24 后的新产物为准。
-- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4完成历史合成事务检查点，现已识别只计算职责偏差；P5-A/B已完成API24验收，P5-C进行中（C1已完成，C2-1已验收，C2-2/C2-3与C3待执行），P6–P8待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
+- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4完成历史合成事务检查点，现已识别只计算职责偏差；P5-A/B已完成API24验收，P5-C进行中（C1已完成，C2-1已验收，C2-2部分完成，C2-3与C3待执行），P6–P8待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
 
 ## 后续平台维护范围
 
@@ -73,3 +73,7 @@ StudioProjects/
 [P5-A](validation/phase-05a/README.md)和[P5-B](validation/phase-05b/README.md)验收记录保留。[C2-1原始常量批量输入与正式main连接基础已验收](validation/phase-05c-c2-1/README.md)：math2/2 / math制品0.6.0-poc.1，基础api0.5.0-poc.1/wire3/0不变。宿主三个变体均含API客户端，peer/权限按变体配置，计算原文解释与结果仍只在插件；188项定向JVM及API24的20项唯一设备用例通过。当前生产编辑/采样仍依赖exp4j；下一步执行C2-2/C2-3消费者切换与删除runtime依赖，再验收C3交互/生命周期。P5-C整体未完成，P6不能提前开始。
 
 2026-11-09：[C2-2数值输入已验收](validation/phase-05c-c2-numeric/README.md)，创建表单及点/圆数值输入使用异步Core结果，宿主源v9保留原文/精确缓存与v7/v8原件。191项JVM、API24的41项唯一设备用例通过。API契约不变，插件修复指数子式检查并使用scalar-input-2标识。函数/几何、统一几何缓存/导出和exp4j删除仍待完成，C2与P5-C保持进行中。
+
+2026-11-09 / C2-2函数输入：已实现math2/3的函数解释/16384点批量采样契约及宿主异步创建/设置验证。生产函数几何、数学构造/约束、依赖重建、统一绘图/命中/冷导出和exp4j删除仍未完成；C2与P5-C保持进行中。详见[执行计划](phase-05c-production-migration.md)。
+
+函数输入阶段已通过212项JVM及45项API24定向验收，范围与剩余出口见[记录](validation/phase-05c-c2-functions/README.md)。

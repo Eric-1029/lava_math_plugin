@@ -1,0 +1,15 @@
+{
+  "jvmTests": 212,
+  "api24UniqueTests": 45,
+  "allSelectedChecksPassed": true,
+  "baseWire": "3/0",
+  "mathCapability": "2/3",
+  "mathArtifact": "0.7.0-poc.1",
+  "sourceFormat": 9,
+  "functionEditorCoreValidation": true,
+  "fullProductionFunctionGeometryMigrated": false,
+  "hostExp4jStillPresent": true,
+  "wholeC2Complete": false,
+  "wholeP5CComplete": false,
+  "p6Started": false
+}

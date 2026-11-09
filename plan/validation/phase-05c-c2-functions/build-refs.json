@@ -1,0 +1,8 @@
+{
+  "sourceCommits": {
+    "lava_note": "126d9a215c7f63aaab7e085595a5eb7902e0d0bd",
+    "lava_plugin_api": "03dbf441bf9ce6605b00d5b21684a2a1ed1e4cba",
+    "lava_math_plugin": "b245bb974ccf4862beccfbab08524a217686921e"
+  },
+  "note": "APKs were built and tested from these source trees before local commits; embedded VCS metadata can still name precommit HEAD. Later documentation/evidence commits do not change executable sources."
+}

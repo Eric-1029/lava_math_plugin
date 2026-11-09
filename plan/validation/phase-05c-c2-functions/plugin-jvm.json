@@ -1,0 +1,32 @@
+{
+  "tests": 15,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "com.lavacrafter.math.plugin.MathExactEvaluatorTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-09T16:28:11.226Z"
+    },
+    {
+      "name": "com.lavacrafter.math.plugin.MathGraphEvaluatorTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-09T16:28:12.131Z"
+    },
+    {
+      "name": "com.lavacrafter.math.plugin.MathScalarEvaluatorTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-09T16:28:12.278Z"
+    }
+  ]
+}

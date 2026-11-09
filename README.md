@@ -1,6 +1,6 @@
 # lava_math_plugin
 
-P5-C C2-1 adds raw scalar batch computation and variant-specific host configuration. Math capability2/2 / artifact0.6.0-poc.1 reuse the exact lane; the host's main client binds asynchronously and owns all output files. C2-2 now routes numeric creation and point/radius input through the host client. Function/geometry/plotting consumers still await migration and exp4j removal in C2-2/C2-3. See [C2 execution](plan/phase-05c-production-migration.md).
+P5-C C2-1 adds raw scalar batch computation and variant-specific host configuration. Math capability2/2 / artifact0.6.0-poc.1 reuse the exact lane; the host's main client binds asynchronously and owns all output files. C2-2 now routes numeric creation and point/radius input through the host client. C2-2 function input adds math2/3 / artifact0.7.0-poc.1, GraphResult1 (up to16384 samples) and asynchronous Core validation in creation/settings. Production geometry/plotting consumers still await migration and exp4j removal in C2-2/C2-3. See [C2 execution](plan/phase-05c-production-migration.md).
 
 P5-B adds a bounded exact computation lane to the computation-only service: lava_note owns all workspace/embed UI, document IDs/codecs and storage. The old plugin document/save path was removed. Fractions, radicals, constants and big integers travel as structured exact values; the existing production workspace migration remains P5-C. See [the plan](plan/phase-05-feature-migration.md).
 
