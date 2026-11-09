@@ -77,3 +77,5 @@ StudioProjects/
 2026-11-09 / C2-2函数输入：已实现math2/3的函数解释/16384点批量采样契约及宿主异步创建/设置验证。生产函数几何、数学构造/约束、依赖重建、统一绘图/命中/冷导出和exp4j删除仍未完成；C2与P5-C保持进行中。详见[执行计划](phase-05c-production-migration.md)。
 
 函数输入阶段已通过212项JVM及45项API24定向验收，范围与剩余出口见[记录](validation/phase-05c-c2-functions/README.md)。
+
+2026-11-09：按用户要求，剩余C2分为[C2-R1统一函数几何](phase-05c-r1-function-geometry.md)与[C2-R2构造/约束及切换收尾](phase-05c-r2-constructions-and-cutover.md)。R1进行中、R2待执行；两项通过后才结束C2，C3仍独立验收。

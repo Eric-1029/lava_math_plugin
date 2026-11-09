@@ -91,3 +91,5 @@ P5-C C2-1已完成原始常量批量输入与正式main连接基础（[记录](v
 2026-11-09 / C2-2函数输入：math2/3追加evaluateGraph/GraphResult1，Core负责x/y方向与原式批量采样；宿主创建/函数设置改用异步验证。统一生产函数几何和数学构造/约束仍待接入，exp4j尚未删除；C2/P5-C出口尚未通过。
 
 函数输入阶段已通过212项JVM及45项API24定向验收，范围与剩余出口见[记录](validation/phase-05c-c2-functions/README.md)。
+
+2026-11-09：按用户要求，剩余C2分为[C2-R1统一函数几何](phase-05c-r1-function-geometry.md)与[C2-R2构造/约束及切换收尾](phase-05c-r2-constructions-and-cutover.md)。R1进行中、R2待执行；两项通过后才结束C2，C3仍独立验收。
