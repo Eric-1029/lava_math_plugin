@@ -1,0 +1,78 @@
+{
+  "api": {
+    "publicAidl": [
+      "com/lavacrafter/plugin/api/ILavaPlugin.aidl"
+    ],
+    "sha256": "132437fe69ca695f11f327b0823a231817eaf44842a4e7b3587cfcd2c20fbdbc"
+  },
+  "math": {
+    "publicAidl": [
+      "com/lavacrafter/plugin/math/IMathPlugin.aidl",
+      "com/lavacrafter/plugin/math/IMathEvents.aidl"
+    ],
+    "sha256": "af15a2215bce34cc200f864a12df5834b9ee8eb4da32cd02a6941e16622b0db1"
+  },
+  "hostDebug": {
+    "bytes": 54844839,
+    "sha256": "7656a562df62052f787413a2b296604c55925dc89d22ef0bfcdda14325324381",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": false,
+    "legacyExp4jStillPresent": true
+  },
+  "hostProfile": {
+    "bytes": 41899271,
+    "sha256": "79bbcef9518453eaed0dd0a4e775d01372a9bb291091b9aa4dddec141ddc6bb0",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": false,
+    "legacyExp4jStillPresent": true
+  },
+  "hostRelease": {
+    "bytes": 41473071,
+    "sha256": "9930d45692eb74b8cc785c7efd8f6c702cd03ffa6b10d1199878ef0df46fce7e",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": false,
+    "legacyExp4jStillPresent": true
+  },
+  "pluginDebug": {
+    "bytes": 20813056,
+    "sha256": "08ae0bddd48a09f3f204055b9c1d521c634093c2493139f2ffd07b3e15abb66d",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": true,
+    "legacyExp4jStillPresent": false
+  },
+  "pluginProfile": {
+    "bytes": 15619020,
+    "sha256": "f63367ccbf7645907a7ac5cdb0d980e239ab51b3eb2f96cf09abd768d809d4bf",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": true,
+    "legacyExp4jStillPresent": false
+  },
+  "pluginRelease": {
+    "bytes": 15610992,
+    "sha256": "eef1b03db972dc4400fe0535c4eff17becf981fac94c37def76f68a95dfaac71",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": true,
+    "legacyExp4jStillPresent": false
+  },
+  "mathExtension": {
+    "baseWire": "3/0",
+    "mathCapability": "2/3",
+    "graphResultFormat": 1,
+    "scalarBatchFormat": 1,
+    "exactFormat": 1,
+    "existingTransactionOrderPreserved": true,
+    "hostStorageIndependent": true,
+    "hostWorkspaceSourceFormat": 9
+  },
+  "sourceOwnership": {
+    "pluginFileCreation": false,
+    "pluginSaveProtocol": false,
+    "apiPersistenceTypes": false
+  }
+}

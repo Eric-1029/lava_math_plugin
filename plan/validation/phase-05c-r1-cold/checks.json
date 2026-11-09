@@ -1,0 +1,15 @@
+{
+  "hostJvmTests": 192,
+  "api24UniqueTests": 49,
+  "allSelectedChecksPassed": true,
+  "mathCapability": "2/3",
+  "sourceFormat": 9,
+  "coldPreviewAndStreamingPdfUsePreparedCoreGeometry": true,
+  "runtimeFunctionConsumersMigrated": false,
+  "hostExp4jStillPresent": true,
+  "wholeR1Complete": false,
+  "r2Started": false,
+  "wholeC2Complete": false,
+  "p6Started": false,
+  "initialContendedTimeoutRetainedInDiagnostics": true
+}

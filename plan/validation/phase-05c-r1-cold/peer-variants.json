@@ -1,0 +1,50 @@
+{
+  "debug": {
+    "host": {
+      "package": "com.lavacrafter.notes.debug",
+      "peer": "com.lavacrafter.math.plugin.debug",
+      "permission": "com.lavacrafter.notes.debug.permission.BIND_LAVA_PLUGIN",
+      "manifestChecked": true,
+      "peerConstantChecked": true
+    },
+    "plugin": {
+      "package": "com.lavacrafter.math.plugin.debug",
+      "peer": "com.lavacrafter.notes.debug",
+      "permission": "com.lavacrafter.notes.debug.permission.BIND_LAVA_PLUGIN",
+      "manifestChecked": true,
+      "peerConstantChecked": true
+    }
+  },
+  "profile": {
+    "host": {
+      "package": "com.lavacrafter.notes.profile",
+      "peer": "com.lavacrafter.math.plugin.profile",
+      "permission": "com.lavacrafter.notes.profile.permission.BIND_LAVA_PLUGIN",
+      "manifestChecked": true,
+      "peerConstantChecked": true
+    },
+    "plugin": {
+      "package": "com.lavacrafter.math.plugin.profile",
+      "peer": "com.lavacrafter.notes.profile",
+      "permission": "com.lavacrafter.notes.profile.permission.BIND_LAVA_PLUGIN",
+      "manifestChecked": true,
+      "peerConstantChecked": true
+    }
+  },
+  "release": {
+    "host": {
+      "package": "com.lavacrafter.notes",
+      "peer": "com.lavacrafter.math.plugin",
+      "permission": "com.lavacrafter.notes.permission.BIND_LAVA_PLUGIN",
+      "manifestChecked": true,
+      "peerConstantChecked": true
+    },
+    "plugin": {
+      "package": "com.lavacrafter.math.plugin",
+      "peer": "com.lavacrafter.notes",
+      "permission": "com.lavacrafter.notes.permission.BIND_LAVA_PLUGIN",
+      "manifestChecked": true,
+      "peerConstantChecked": true
+    }
+  }
+}

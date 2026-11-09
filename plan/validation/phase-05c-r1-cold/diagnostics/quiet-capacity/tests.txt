@@ -1,0 +1,8 @@
+
+com.lavacrafter.notes.math.MathFunctionInputDeviceTest:.
+
+Time: 2.254
+
+OK (1 test)
+
+

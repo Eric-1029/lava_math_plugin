@@ -1,0 +1,8 @@
+{
+  "sourceTrees": {
+    "lava_note": "0d0718e768bbb4f70b3936dbd501e33791de392a",
+    "lava_plugin_api": "03dbf441bf9ce6605b00d5b21684a2a1ed1e4cba",
+    "lava_math_plugin": "ef31072a9989849964f452a996eb43c221254bc5"
+  },
+  "note": "Source changes were captured by the existing Stage commits. Executable sources have not changed since the final successful build. APK VCS metadata can name the pre-checkpoint HEAD. The following commits contain documentation/evidence only."
+}

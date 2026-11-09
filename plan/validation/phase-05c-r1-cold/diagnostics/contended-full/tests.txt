@@ -1,0 +1,54 @@
+
+com.lavacrafter.notes.math.MathFunctionInputDeviceTest:.
+Error in mainClientSamplesFullBudgetDomainHolesAndIndependentLanes(com.lavacrafter.notes.math.MathFunctionInputDeviceTest):
+java.lang.AssertionError: expected:<READY> but was:<TIMEOUT>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.lavacrafter.notes.math.MathFunctionInputDeviceTest$mainClientSamplesFullBudgetDomainHolesAndIndependentLanes$1.invokeSuspend(MathFunctionInputDeviceTest.kt:90)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+	at com.lavacrafter.notes.math.MathFunctionInputDeviceTest.mainClientSamplesFullBudgetDomainHolesAndIndependentLanes(MathFunctionInputDeviceTest.kt:87)
+.
+com.lavacrafter.notes.math.MathNumericEditorDeviceTest:...
+com.lavacrafter.notes.math.MathInputClientDeviceTest:.....
+com.lavacrafter.notes.pluginpoc.MathPluginExactDeviceTest:.....
+com.lavacrafter.notes.pluginpoc.MathPluginComputeDeviceTest:....
+com.lavacrafter.notes.pluginpoc.MathPluginPocDeviceTest:.....
+com.lavacrafter.notes.pluginpoc.MathPluginRenderingDeviceTest:..
+com.lavacrafter.notes.math.MathPaperDeviceIntegrationTest:.........
+com.lavacrafter.notes.math.MathPageNavigationDeviceTest:..
+com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest:..
+com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest:..
+com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest:...
+
+Time: 182.985
+There was 1 failure:
+1) mainClientSamplesFullBudgetDomainHolesAndIndependentLanes(com.lavacrafter.notes.math.MathFunctionInputDeviceTest)
+java.lang.AssertionError: expected:<READY> but was:<TIMEOUT>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.lavacrafter.notes.math.MathFunctionInputDeviceTest$mainClientSamplesFullBudgetDomainHolesAndIndependentLanes$1.invokeSuspend(MathFunctionInputDeviceTest.kt:90)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+	at com.lavacrafter.notes.math.MathFunctionInputDeviceTest.mainClientSamplesFullBudgetDomainHolesAndIndependentLanes(MathFunctionInputDeviceTest.kt:87)
+
+FAILURES!!!
+Tests run: 45,  Failures: 1
+
+
