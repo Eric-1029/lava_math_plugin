@@ -1,0 +1,38 @@
+{
+  "tests": 17,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "com.lavacrafter.math.plugin.MathExactEvaluatorTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:15.198Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.694"
+    },
+    {
+      "name": "com.lavacrafter.math.plugin.MathGraphEvaluatorTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:15.895Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.112"
+    },
+    {
+      "name": "com.lavacrafter.math.plugin.MathScalarEvaluatorTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:16.010Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.047"
+    }
+  ]
+}

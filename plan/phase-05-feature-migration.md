@@ -92,6 +92,6 @@ P5-C C2-1已完成原始常量批量输入与正式main连接基础（[记录](v
 
 函数输入阶段已通过212项JVM及45项API24定向验收，范围与剩余出口见[记录](validation/phase-05c-c2-functions/README.md)。
 
-2026-11-09：按用户要求，剩余C2分为[C2-R1统一函数几何](phase-05c-r1-function-geometry.md)与[C2-R2构造/约束及切换收尾](phase-05c-r2-constructions-and-cutover.md)。R1进行中、R2待执行；两项通过后才结束C2，C3仍独立验收。
+2026-11-09：按用户要求，剩余C2分为[C2-R1统一函数几何](phase-05c-r1-function-geometry.md)与[C2-R2构造/约束及切换收尾](phase-05c-r2-constructions-and-cutover.md)。R1已完成、R2待执行；两项通过后才结束C2，C3仍独立验收。
 
-C2-R1已通过[后台快照与冷输出检查点](validation/phase-05c-r1-cold/README.md)，192项宿主JVM、49项API24用例通过。R1实时消费者仍待接入，R2未开始；C2/P5-C保持进行中。
+C2-R1已通过[实时消费者与联合验收](validation/phase-05c-r1-live/README.md)：198项宿主JVM、17项插件JVM、54项唯一API24用例通过。函数工作区/embed/缩略图、绘图/命中/标签和冷预览/PDF已切Core几何，API2/3及源v9不变。R2负责正式源精确结果、构造/约束、依赖重算及exp4j删除，尚未开始；C2/P5-C保持进行中。

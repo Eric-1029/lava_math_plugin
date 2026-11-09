@@ -1,0 +1,33 @@
+
+com.lavacrafter.notes.math.MathFunctionInputDeviceTest:...
+com.lavacrafter.notes.math.MathNumericEditorDeviceTest:...
+com.lavacrafter.notes.math.MathInputClientDeviceTest:.....
+com.lavacrafter.notes.pluginpoc.MathPluginExactDeviceTest:.....
+com.lavacrafter.notes.pluginpoc.MathPluginComputeDeviceTest:....
+com.lavacrafter.notes.pluginpoc.MathPluginPocDeviceTest:.....
+com.lavacrafter.notes.pluginpoc.MathPluginRenderingDeviceTest:..
+com.lavacrafter.notes.math.MathPaperDeviceIntegrationTest:.........
+com.lavacrafter.notes.math.MathPageNavigationDeviceTest:
+Error in closingAndReopeningRestoresPageAndViewportWhileEmbedOpenFocusesItsSource(com.lavacrafter.notes.math.MathPageNavigationDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	at com.lavacrafter.notes.math.MathPageNavigationDeviceTest.closingAndReopeningRestoresPageAndViewportWhileEmbedOpenFocusesItsSource(MathPageNavigationDeviceTest.kt:126)
+.
+com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest:..
+com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest:..
+com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest:...
+com.lavacrafter.notes.math.MathLiveFunctionDeviceTest:.....
+
+Time: 156.193
+There was 1 failure:
+1) closingAndReopeningRestoresPageAndViewportWhileEmbedOpenFocusesItsSource(com.lavacrafter.notes.math.MathPageNavigationDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+	at com.lavacrafter.notes.math.MathPageNavigationDeviceTest.closingAndReopeningRestoresPageAndViewportWhileEmbedOpenFocusesItsSource(MathPageNavigationDeviceTest.kt:126)
+
+FAILURES!!!
+Tests run: 50,  Failures: 1
+
+

@@ -1,0 +1,9 @@
+{
+  "api": 24,
+  "raw": "x=\\sqrt[3]{y}",
+  "positiveDomain": false,
+  "coldPreviewAndPdfPixels": true,
+  "streamedPageUsed": true,
+  "sourceUnchanged": true,
+  "editorOpened": false
+}

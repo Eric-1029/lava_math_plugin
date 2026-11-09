@@ -4,6 +4,8 @@
 
 ## 执行顺序
 
+R1接续代码核查：MathRendering、MathOverlayView、MathModels和MathTouchRouter已消费宿主准备几何；旧MathSampling仍被MathGeometry的构造辅助路径使用，MathConstruction的旧函数重建分支也仍解析表达式。这些遗留调用属于本文件的构造/约束与依赖重算，删除exp4j前必须逐项切换。现有交互吸附为宿主网格/整数及点线锚点；函数投影/约束求解按本文件迁移，不新增假设中的函数吸附功能。
+
 1. 对照MathConstruction、MathGeometry与MathIntersections的实际操作定义有界数学请求：点/线/圆、方向、角度、搜索范围、约束与变换；API不传widget、样式、文档、Undo或源文件DTO。先math契约，再插件Core，再宿主。
 2. 插件负责交点/零点/极值、几何构造及约束求解；新精确输入保留数学来源，旧Double只表示近似数据，不能猜测分数。需要精确结构时显式协商格式，不把新节点发给旧消费者。
 3. 宿主创建、设置、拖动约束和依赖重建异步等待匹配结果，再把数学输出映射回稳定对象；原文草稿、显式提交、Undo/Redo及共享源由宿主独立管理。新结果不能覆盖较新输入或反向制造编辑。

@@ -1,0 +1,8 @@
+
+com.lavacrafter.notes.math.MathPageNavigationDeviceTest:.
+
+Time: 4.277
+
+OK (1 test)
+
+

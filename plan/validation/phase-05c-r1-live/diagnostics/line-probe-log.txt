@@ -1,0 +1,38 @@
+--------- beginning of main
+--------- beginning of system
+11-09 22:48:16.559  2777  2777 D DEBUG-r1thumb: demand count=0 viewport=RectF(0.0, -999.99994, 999.99994, 0.0) zoom=0.001
+11-09 22:48:16.579  2777  2777 D DEBUG-r1thumb: demand count=1 viewport=RectF(-3.4375, -5.8125, 13.4375, 19.8125) zoom=64.0
+11-09 22:48:16.603  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:16.634  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:16.701  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:17.007  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:17.029  2777  2777 D DEBUG-r1thumb: draw page=1 graphs=0 prepared=0 pending=false failed=false
+11-09 22:48:17.030  2777  2777 D DEBUG-r1thumb: draw page=2 graphs=1 prepared=0 pending=false failed=false
+11-09 22:48:17.030  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-5.9070125, -8.280107, 15.907012, 22.280107) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:17.072  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:17.088  2777  2777 D DEBUG-r1thumb: demand count=0 viewport=RectF(0.0, 0.0, 0.0, 0.0) zoom=32.0
+11-09 22:48:17.089  2777  2777 D DEBUG-r1thumb: demand count=0 viewport=RectF(5.0, 7.0, 5.0, 7.0) zoom=0.05925926
+11-09 22:48:17.097  2777  2777 D DEBUG-r1thumb: demand count=1 viewport=RectF(-3.4375002, -5.8105946, 13.4375, 19.810595) zoom=19.437037
+11-09 22:48:17.287  2777  2777 D DEBUG-r1thumb: draw page=1 graphs=0 prepared=0 pending=false failed=false
+11-09 22:48:17.287  2777  2777 D DEBUG-r1thumb: draw page=2 graphs=1 prepared=0 pending=true failed=false
+11-09 22:48:17.287  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-5.9070125, -8.280107, 15.907012, 22.280107) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:17.859  2777  2816 D DEBUG-r1thumb: result count=626 finite=626 connected=625 range=-4.373048782348633..14.57682991027832/-6.802520751953125..20.893455505371094 first=MathFunctionSample(axis=-4.373048782348633, value=7.0, connected=false)
+11-09 22:48:17.891  2777  2816 D DEBUG-r1thumb: result count=226 finite=226 connected=225 range=-6.783751487731934..16.959379196166992/-8.479689598083496..23.74312973022461 first=MathFunctionSample(axis=-6.783751487731934, value=7.0, connected=false)
+11-09 22:48:17.930  2777  2777 D DEBUG-r1thumb: prepared count=1
+11-09 22:48:17.931  2777  2777 D DEBUG-r1thumb: prepared count=1
+11-09 22:48:17.938  2777  2777 D DEBUG-r1thumb: curve match=true count=626 viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:17.938  2777  2777 D DEBUG-r1thumb: path bounds=RectF(-4.373049, 7.0, 14.57683, 7.0) empty=false hardware=true alpha=255 width=0.0625 clip=Rect(-3, -6 - 13, 20)
+11-09 22:48:17.945  2777  2777 D DEBUG-r1thumb: draw page=2 graphs=1 prepared=1 pending=false failed=false
+11-09 22:48:17.946  2777  2777 D DEBUG-r1thumb: curve match=true count=226 viewport=RectF(-5.9070125, -8.280107, 15.907012, 22.280107) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:17.946  2777  2777 D DEBUG-r1thumb: path bounds=RectF(-6.7837515, 7.0, 16.95938, 7.0) empty=false hardware=true alpha=255 width=0.2057927 clip=Rect(-3, -6 - 13, 20)
+11-09 22:48:17.970  2777  2777 D DEBUG-r1thumb: curve match=true count=626 viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:17.970  2777  2777 D DEBUG-r1thumb: path bounds=RectF(-4.373049, 7.0, 14.57683, 7.0) empty=false hardware=true alpha=255 width=0.0625 clip=Rect(-3, -6 - 13, 20)
+11-09 22:48:18.249  2777  2777 D DEBUG-r1thumb: draw page=2 graphs=1 prepared=1 pending=false failed=false
+11-09 22:48:18.249  2777  2777 D DEBUG-r1thumb: curve match=true count=226 viewport=RectF(-5.9070125, -8.280107, 15.907012, 22.280107) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:18.249  2777  2777 D DEBUG-r1thumb: path bounds=RectF(-6.7837515, 7.0, 16.95938, 7.0) empty=false hardware=true alpha=255 width=0.2057927 clip=Rect(-3, -6 - 13, 20)
+11-09 22:48:18.455  2777  2777 D DEBUG-r1thumb: demand count=0 viewport=RectF(0.0, -999.99994, 999.99994, 0.0) zoom=0.001
+11-09 22:48:18.497  2777  2777 D DEBUG-r1thumb: demand count=1 viewport=RectF(-3.4375, -5.8125, 13.4375, 19.8125) zoom=64.0
+11-09 22:48:18.512  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:18.517  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:18.533  2777  2777 D DEBUG-r1thumb: curve match=false count=null viewport=RectF(-4.1875, -6.5625, 14.1875, 20.5625) color=-16776961 bounds=RectF(-55.0, -53.0, 65.0, 67.0)
+11-09 22:48:18.698  2777  2777 D DEBUG-r1thumb: demand count=0 viewport=RectF(0.0, -999.99994, 999.99994, 0.0) zoom=0.001

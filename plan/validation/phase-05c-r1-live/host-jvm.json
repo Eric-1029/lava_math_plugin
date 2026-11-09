@@ -1,0 +1,368 @@
+{
+  "tests": 198,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "com.lavacrafter.notes.canvas.CanvasDocumentMathSaveTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:43.504Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.066"
+    },
+    {
+      "name": "com.lavacrafter.notes.canvas.scene.CanvasDocumentContentViewTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:43.579Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.352"
+    },
+    {
+      "name": "com.lavacrafter.notes.canvas.scene.CanvasSceneCoordinatorTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:43.936Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.023"
+    },
+    {
+      "name": "com.lavacrafter.notes.canvas.selection.CanvasMathSelectionTransformTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:43.971Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.15"
+    },
+    {
+      "name": "com.lavacrafter.notes.ComputedMathPreviewTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:34.808Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "5.059"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.AppPreferencesMathTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:44.131Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.196"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.backup.NoteLibraryBackupServiceTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:47.367Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.442"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathContentModelsCompatibilityTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:44.335Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.137"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathPageStatePersistenceTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:44.485Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.777"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathPreciseSnapshotTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:45.273Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.049"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathSourceMigrationTest",
+      "tests": "13",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:45.339Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.56"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathWorkspaceRepositoryTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:45.902Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "1.05"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.NotePreviewGeneratorTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:46.974Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.387"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.plugins.DocumentEnvelopeTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:55.004Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.001"
+    },
+    {
+      "name": "com.lavacrafter.notes.data.plugins.PluginDocumentStoreTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:47.824Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.436"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathComputedGeometryTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:48.271Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.075"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathEmbedRenderingTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:48.348Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.069"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathEmbedSupportTest",
+      "tests": "13",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:48.419Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.008"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathFunctionInputsTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:48.438Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "1.174"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathFunctionPreparerTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:49.616Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.181"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathInputIdentityTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:49.799Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.009"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathLatexPreviewTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:49.809Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.006"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathLiveFunctionTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:49.825Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.192"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathNumericInputsTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:50.576Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.175"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathNumericInputTest",
+      "tests": "24",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:50.040Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.532"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathOverlayGeometryTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:50.752Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.005"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathPageNavigationTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:50.769Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "3.076"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathSamplingTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:53.847Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.063"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathTouchRouterTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:53.922Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.217"
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathWorkspaceEditorSessionTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:54.141Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.07"
+    },
+    {
+      "name": "com.lavacrafter.notes.NotePdfPagePainterTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:39.876Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "3.617"
+    },
+    {
+      "name": "com.lavacrafter.notes.pluginpoc.MathCalculationTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:54.221Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.163"
+    },
+    {
+      "name": "com.lavacrafter.notes.pluginpoc.PocCurvePipelineTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:54.387Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.156"
+    },
+    {
+      "name": "com.lavacrafter.notes.pluginpoc.PocDocumentProtocolTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:54.553Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.122"
+    },
+    {
+      "name": "com.lavacrafter.notes.pluginpoc.PocHostStorageTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:54.678Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.255"
+    },
+    {
+      "name": "com.lavacrafter.notes.workspace.MathNavigationPersistenceTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-09T22:55:54.943Z",
+      "hostname": "DESKTOP-0OT3I41",
+      "time": "0.06"
+    }
+  ]
+}

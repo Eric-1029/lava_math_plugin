@@ -1,0 +1,22 @@
+
+com.lavacrafter.notes.math.MathPageNavigationDeviceTest:.
+com.lavacrafter.notes.math.MathLiveFunctionDeviceTest:....
+Error in liveWorkspaceAndCanvasShareCoreGeometryAndPickNegativeRealRoots(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest):
+java.lang.AssertionError: The API24 screen must show the Core curve
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.lavacrafter.notes.math.MathLiveFunctionDeviceTest.liveWorkspaceAndCanvasShareCoreGeometryAndPickNegativeRealRoots(MathLiveFunctionDeviceTest.kt:104)
+
+
+Time: 8.295
+There was 1 failure:
+1) liveWorkspaceAndCanvasShareCoreGeometryAndPickNegativeRealRoots(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+java.lang.AssertionError: The API24 screen must show the Core curve
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.lavacrafter.notes.math.MathLiveFunctionDeviceTest.liveWorkspaceAndCanvasShareCoreGeometryAndPickNegativeRealRoots(MathLiveFunctionDeviceTest.kt:104)
+
+FAILURES!!!
+Tests run: 6,  Failures: 1
+
+

@@ -1,0 +1,19 @@
+{
+  "hostJvmTests": 198,
+  "pluginJvmTests": 17,
+  "api24UniqueTests": 54,
+  "allSelectedChecksPassed": true,
+  "mathCapability": "2/3",
+  "sourceFormat": 9,
+  "engine": "symja-core-3.2.0/scalar-input-2/graph-input-2",
+  "runtimeFunctionConsumersMigrated": true,
+  "drawHitLabelsHaveNoEvaluatorOrIpc": true,
+  "coldPreviewAndStreamingPdfUsePreparedCoreGeometry": true,
+  "wholeOutputEngineGuard": true,
+  "api24HardwareScreenPixelsVerified": true,
+  "hostExp4jStillPresent": true,
+  "wholeR1Complete": true,
+  "r2Started": false,
+  "wholeC2Complete": false,
+  "p6Started": false
+}

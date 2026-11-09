@@ -1,0 +1,7 @@
+{
+  "api": 24,
+  "classes": "com.lavacrafter.notes.math.MathPageNavigationDeviceTest#closingAndReopeningRestoresPageAndViewportWhileEmbedOpenFocusesItsSource",
+  "passed": false,
+  "expectedTests": 1,
+  "settingsRestored": true
+}

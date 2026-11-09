@@ -1,0 +1,8 @@
+{
+  "testedSourceTrees": {
+    "lava_plugin_api": "514781e4da8a41e7b058fe53c411ebecb6ef2b21",
+    "lava_math_plugin": "67f2cd60e53aebea5d59c193bd334f196bbe2a95",
+    "lava_note": "93e20bc9ecbef124e53fe04f6b245192ed4c71c8"
+  },
+  "note": "Executable sources match these commits. APK VCS metadata may name the earlier build HEAD. Later plan/evidence commits do not change executable sources."
+}

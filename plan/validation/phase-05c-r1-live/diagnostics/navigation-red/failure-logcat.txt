@@ -1,0 +1,138 @@
+--------- beginning of main
+--------- beginning of system
+11-09 22:34:29.092  3332  3348 W System.err: 2026-11-09T22:34:29.090Z pool-1-thread-1 ERROR Log4j API could not find a logging provider.
+11-09 22:34:29.537  3332  3348 W System.err: SLF4J(W): No SLF4J providers were found.
+11-09 22:34:29.537  3332  3348 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+11-09 22:34:29.537  3332  3348 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+11-09 22:35:33.070  3459  3474 W System.err: 2026-11-09T22:35:33.067Z pool-1-thread-1 ERROR Log4j API could not find a logging provider.
+11-09 22:35:33.535  3459  3474 W System.err: SLF4J(W): No SLF4J providers were found.
+11-09 22:35:33.535  3459  3474 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+11-09 22:35:33.535  3459  3474 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+11-09 22:35:34.368  3488  3503 W System.err: 2026-11-09T22:35:34.365Z pool-1-thread-1 ERROR Log4j API could not find a logging provider.
+11-09 22:35:34.745  3488  3503 W System.err: SLF4J(W): No SLF4J providers were found.
+11-09 22:35:34.745  3488  3503 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+11-09 22:35:34.745  3488  3503 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+11-09 22:35:39.669  3522  3537 W System.err: 2026-11-09T22:35:39.667Z pool-1-thread-1 ERROR Log4j API could not find a logging provider.
+11-09 22:35:40.125  3522  3537 W System.err: SLF4J(W): No SLF4J providers were found.
+11-09 22:35:40.125  3522  3537 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+11-09 22:35:40.125  3522  3537 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+11-09 22:36:02.387  3552  3567 W System.err: 2026-11-09T22:36:02.384Z pool-1-thread-1 ERROR Log4j API could not find a logging provider.
+11-09 22:36:02.884  3552  3567 W System.err: SLF4J(W): No SLF4J providers were found.
+11-09 22:36:02.885  3552  3567 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+11-09 22:36:02.885  3552  3567 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+11-09 22:36:11.898  3592  3607 W System.err: 2026-11-09T22:36:11.896Z pool-1-thread-1 ERROR Log4j API could not find a logging provider.
+11-09 22:36:12.363  3592  3607 W System.err: SLF4J(W): No SLF4J providers were found.
+11-09 22:36:12.363  3592  3607 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+11-09 22:36:12.363  3592  3607 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+11-09 22:36:21.976  3621  3636 W System.err: 2026-11-09T22:36:21.973Z pool-1-thread-1 ERROR Log4j API could not find a logging provider.
+11-09 22:36:22.398  3621  3636 W System.err: SLF4J(W): No SLF4J providers were found.
+11-09 22:36:22.398  3621  3636 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+11-09 22:36:22.398  3621  3636 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+11-09 22:36:58.617  3299  3314 I TestRunner: finished: newPaperCanBeEditedAndSwitchedThroughPreview(com.lavacrafter.notes.math.MathPageNavigationDeviceTest)
+11-09 22:36:58.622  3299  3314 I TestRunner: started: actualArchivedV7FixtureRetainsOriginalBytesAndStableIdsOnFirstSave(com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest)
+11-09 22:36:58.689  3299  3314 I TestRunner: finished: actualArchivedV7FixtureRetainsOriginalBytesAndStableIdsOnFirstSave(com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest)
+11-09 22:36:58.690  3299  3314 I TestRunner: started: sourceAndBranchPlacementsRestoreAndExportWithoutEditor(com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest)
+11-09 22:36:59.193  3299  3314 I TestRunner: finished: sourceAndBranchPlacementsRestoreAndExportWithoutEditor(com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest)
+11-09 22:36:59.194  3299  3314 I TestRunner: started: realQuotaAndCorruptInputPreserveSource(com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest)
+11-09 22:36:59.228  3299  3314 I TestRunner: finished: realQuotaAndCorruptInputPreserveSource(com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest)
+11-09 22:36:59.229  3299  3314 I TestRunner: started: competingWriterAndRevokedLeaseCannotPublish(com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest)
+11-09 22:36:59.260  3299  3314 I TestRunner: finished: competingWriterAndRevokedLeaseCannotPublish(com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest)
+11-09 22:36:59.261  3299  3314 I TestRunner: started: explicitDomainIsRetainedInColdPdf(com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest)
+11-09 22:36:59.344  3299  3314 I TestRunner: finished: explicitDomainIsRetainedInColdPdf(com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest)
+11-09 22:36:59.345  3299  3314 I TestRunner: started: sourceReopenColdPreviewAndStreamingPdfUseCoreForXOfY(com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest)
+11-09 22:36:59.451  3299  3314 I TestRunner: finished: sourceReopenColdPreviewAndStreamingPdfUseCoreForXOfY(com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest)
+11-09 22:36:59.452  3299  3314 I TestRunner: started: sourceReopenColdPreviewAndStreamingPdfUseCoreForYOfX(com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest)
+11-09 22:36:59.560  3299  3314 I TestRunner: finished: sourceReopenColdPreviewAndStreamingPdfUseCoreForYOfX(com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest)
+11-09 22:36:59.562  3299  3314 I TestRunner: started: functionGeometryOutsideTheStoredFrameRemainsDrawableAndPickable(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:00.011  3299  3314 I TestRunner: finished: functionGeometryOutsideTheStoredFrameRemainsDrawableAndPickable(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:00.012  3299  3314 I TestRunner: started: failuresAndRapidEditsCannotReplaceTheLastRequestedCurve(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:00.771  3299  3314 I TestRunner: finished: failuresAndRapidEditsCannotReplaceTheLastRequestedCurve(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:00.772  3299  3314 I TestRunner: started: repeatedEmbedsKeepTheirOwnPlacementWhenOneMoves(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:01.712  3299  3314 I TestRunner: finished: repeatedEmbedsKeepTheirOwnPlacementWhenOneMoves(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:01.713  3299  3314 I TestRunner: started: unsampledHolesDoNotHitAndRotatedVerticalEmbedsRenderCurrentGeometry(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:02.475  3299  3314 I TestRunner: finished: unsampledHolesDoNotHitAndRotatedVerticalEmbedsRenderCurrentGeometry(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:02.476  3299  3314 I TestRunner: started: liveWorkspaceAndCanvasShareCoreGeometryAndPickNegativeRealRoots(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:02.872  3299  3314 I TestRunner: finished: liveWorkspaceAndCanvasShareCoreGeometryAndPickNegativeRealRoots(com.lavacrafter.notes.math.MathLiveFunctionDeviceTest)
+11-09 22:37:02.873  3299  3314 I TestRunner: run finished: 50 tests, 1 failed, 0 ignored
+11-09 22:38:05.992  4135  4150 I TestRunner: run started: 1 tests
+11-09 22:38:05.992  4135  4150 I TestRunner: started: closingAndReopeningRestoresPageAndViewportWhileEmbedOpenFocusesItsSource(com.lavacrafter.notes.math.MathPageNavigationDeviceTest)
+11-09 22:38:08.506  4171  4187 W System.err: 2026-11-09T22:38:08.503Z pool-1-thread-1 ERROR Log4j API could not find a logging provider.
+11-09 22:38:08.996  4171  4187 W System.err: SLF4J(W): No SLF4J providers were found.
+11-09 22:38:08.996  4171  4187 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+11-09 22:38:08.996  4171  4187 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+11-09 22:38:33.991  4135  4150 E TestRunner: failed: closingAndReopeningRestoresPageAndViewportWhileEmbedOpenFocusesItsSource(com.lavacrafter.notes.math.MathPageNavigationDeviceTest)
+11-09 22:38:33.991  4135  4150 E TestRunner: ----- begin exception -----
+11-09 22:38:33.991  4135  4150 E TestRunner: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 25000 ms
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:901)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:500)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at com.lavacrafter.notes.math.MathPageNavigationDeviceTest.closingAndReopeningRestoresPageAndViewportWhileEmbedOpenFocusesItsSource(MathPageNavigationDeviceTest.kt:126)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.EspressoLink.withStrategy(EspressoLink.android.kt:69)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:318)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:99)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:327)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:310)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(Unknown Source)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:168)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(Unknown Source)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+11-09 22:38:33.991  4135  4150 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:1932)
+11-09 22:38:33.991  4135  4150 E TestRunner: ----- end exception -----
+11-09 22:38:33.992  4135  4150 I TestRunner: finished: closingAndReopeningRestoresPageAndViewportWhileEmbedOpenFocusesItsSource(com.lavacrafter.notes.math.MathPageNavigationDeviceTest)
+11-09 22:38:33.993  4135  4150 I TestRunner: run finished: 1 tests, 1 failed, 0 ignored

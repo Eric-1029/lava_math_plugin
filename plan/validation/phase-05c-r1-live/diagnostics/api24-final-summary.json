@@ -1,0 +1,7 @@
+{
+  "api": 24,
+  "classes": "com.lavacrafter.notes.math.MathFunctionInputDeviceTest,com.lavacrafter.notes.math.MathNumericEditorDeviceTest,com.lavacrafter.notes.math.MathInputClientDeviceTest,com.lavacrafter.notes.pluginpoc.MathPluginExactDeviceTest,com.lavacrafter.notes.pluginpoc.MathPluginComputeDeviceTest,com.lavacrafter.notes.pluginpoc.MathPluginPocDeviceTest,com.lavacrafter.notes.pluginpoc.MathPluginRenderingDeviceTest,com.lavacrafter.notes.math.MathPaperDeviceIntegrationTest,com.lavacrafter.notes.math.MathPageNavigationDeviceTest,com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest,com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest#realQuotaAndCorruptInputPreserveSource,com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest#competingWriterAndRevokedLeaseCannotPublish,com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest,com.lavacrafter.notes.math.MathLiveFunctionDeviceTest",
+  "passed": false,
+  "expectedTests": 50,
+  "settingsRestored": true
+}
