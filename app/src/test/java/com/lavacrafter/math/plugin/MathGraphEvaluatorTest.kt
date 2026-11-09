@@ -6,6 +6,21 @@ import org.junit.Test
 import java.util.concurrent.CancellationException
 
 class MathGraphEvaluatorTest {
+    @Test fun constantFunctionsProduceFiniteConnectedContours() {
+        val result = graph("y=7")
+        assertEquals(GraphResult.READY, result.status)
+        assertTrue(result.points.all { it.y == 7.0 })
+        assertTrue(result.points.drop(1).all { it.connected })
+    }
+    @Test fun unsampledRationalHolesAndFactoredDenominatorsDoNotJoinContours() {
+        listOf("(9*x^2-1)/(3*x-1)", "(3*x-1)^2/(3*x-1)^2").forEach { input ->
+            val result = graph(input, min = 0.0, max = 1.0, count = 5)
+            assertEquals(GraphResult.READY, result.status)
+            assertTrue(result.points.all { it.y.isFinite() })
+            assertFalse(input, result.points[2].connected)
+            assertTrue(input, result.points.last().connected)
+        }
+    }
     private fun graph(input: String, variable: String = "x", min: Double = -2.0, max: Double = 2.0, count: Int = 5,
         domainMin: Double = Double.NaN, domainMax: Double = Double.NaN, budget: Int = 2000) =
         MathGraphEvaluator.evaluate(input, variable, 7, min, max, -10.0, 10.0, domainMin, domainMax, count, budget) { false }

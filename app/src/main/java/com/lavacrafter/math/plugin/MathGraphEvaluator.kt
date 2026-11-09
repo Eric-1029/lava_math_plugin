@@ -65,6 +65,27 @@ internal object MathGraphEvaluator {
             checkBudget()
             // Keep the unevaluated tree: simplifying first would erase removable domain holes.
             val evaluator = UnaryNumerical(parsed, variable, false, false, engine)
+            val denominatorBases = linkedSetOf<IExpr>()
+            fun containsVariable(node: IExpr): Boolean = node == variable ||
+                (node is IAST && (1 until node.size()).any { containsVariable(node.get(it)) })
+            fun denominatorFactors(node: IExpr) {
+                if (!containsVariable(node)) return
+                if (node is IAST && node.head() == org.matheclipse.core.expression.S.Times) {
+                    for (i in 1 until node.size()) denominatorFactors(node.get(i))
+                } else if (node is IAST && node.head() == org.matheclipse.core.expression.S.Power && !containsVariable(node.get(2))) {
+                    denominatorFactors(node.get(1))
+                } else denominatorBases += node
+            }
+            fun collectDenominators(node: IExpr) {
+                if (node !is IAST) return
+                if (node.head() == org.matheclipse.core.expression.S.Power && !containsVariable(node.get(2)) &&
+                    runCatching { engine.evalDouble(node.get(2)) < 0 }.getOrDefault(false)) denominatorFactors(node.get(1))
+                for (i in 1 until node.size()) collectDenominators(node.get(i))
+            }
+            collectDenominators(parsed)
+            require(denominatorBases.size <= 16) { "Domain check budget exceeded" }
+            val denominators = denominatorBases.map { UnaryNumerical(it, variable, false, false, engine) }
+            fun domainValues(axis: Double): List<Double> = denominators.map { checkBudget(); it.value(axis) }
             fun value(axis: Double): Double {
                 checkBudget()
                 if ((!domainMin.isNaN() && axis < domainMin) || (!domainMax.isNaN() && axis > domainMax)) return Double.NaN
@@ -72,17 +93,24 @@ internal object MathGraphEvaluator {
             }
             val points = ArrayList<CurveBatch.Point>(count)
             val span = maxValue - minValue
+            var previousDomain = emptyList<Double>()
             repeat(count) { index ->
                 val axis = if (index == count - 1) maxAxis else minAxis + (maxAxis - minAxis) * index / (count - 1)
                 val dependent = value(axis)
+                val domain = domainValues(axis)
                 val previous = points.lastOrNull()
                 var connected = previous != null && previous.y.isFinite() && dependent.isFinite()
+                if (connected) connected = domain.indices.all { i ->
+                    val before = previousDomain[i]; val after = domain[i]
+                    before.isFinite() && after.isFinite() && before != 0.0 && after != 0.0 && ((before < 0) == (after < 0))
+                }
                 if (connected) {
                     val midpoint = value(previous!!.x + (axis - previous.x) * .5)
                     connected = midpoint.isFinite() && abs(dependent - previous.y) <= span * 1.5 &&
                         abs(midpoint - (previous.y * .5 + dependent * .5)) <= span * .5
                 }
                 points += CurveBatch.Point(axis, dependent, connected)
+                previousDomain = domain
             }
             checkBudget()
             return result(GraphResult.READY, points)
