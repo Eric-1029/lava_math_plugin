@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <queries><package android:name="com.lavacrafter.notes.debug" /></queries>
-    <uses-permission android:name="com.lavacrafter.notes.debug.permission.BIND_LAVA_PLUGIN" />
-    <application android:label="Lava Math PoC" android:allowBackup="false"
+    <queries><package android:name="${hostPackage}" /></queries>
+    <uses-permission android:name="${hostPackage}.permission.BIND_LAVA_PLUGIN" />
+    <application android:label="Lava Math" android:allowBackup="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar" android:supportsRtl="true">
         <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -10,6 +10,6 @@
             </intent-filter>
         </activity>
         <service android:name=".MathPluginService" android:exported="true"
-            android:permission="com.lavacrafter.notes.debug.permission.BIND_LAVA_PLUGIN" />
+            android:permission="${hostPackage}.permission.BIND_LAVA_PLUGIN" />
     </application>
 </manifest>

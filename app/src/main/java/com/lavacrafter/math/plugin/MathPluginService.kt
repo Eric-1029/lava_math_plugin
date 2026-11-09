@@ -30,7 +30,7 @@ class MathPluginService : Service() {
     }
     private data class Plot(val minX: Double, val maxX: Double, val minY: Double, val maxY: Double, val count: Int)
     private data class Request(val generation: Long, val revision: Long, val expression: String,
-        val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0)
+        val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0, val inputs: Array<String>? = null)
 
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
@@ -73,6 +73,14 @@ class MathPluginService : Service() {
             enqueue(session, session.exact, Request(generation, sourceRevision, expression, output, budgetMillis = budgetMillis))
         }
         override fun cancel(id: String, generation: Long) { caller(); sessions[id]?.plot?.let { cancel(it, generation) } }
+        override fun evaluateInputs(id: String, generation: Long, sourceRevision: Long, inputs: Array<String>,
+            budgetMillis: Int, output: ParcelFileDescriptor) {
+            caller()
+            val session = sessions[id]
+            if (session == null) { output.close(); return }
+            enqueue(session, session.exact, Request(generation, sourceRevision, "", output,
+                budgetMillis = budgetMillis, inputs = inputs.copyOf()))
+        }
         override fun cancelExact(id: String, generation: Long) { caller(); sessions[id]?.exact?.let { cancel(it, generation) } }
         override fun closeSession(id: String) { caller(); close(id) }
     }
@@ -110,6 +118,7 @@ class MathPluginService : Service() {
                     val plot = request.plot
                     if (plot != null) MathCurveSampler.sample(request.expression, request.revision, plot.minX,
                         plot.maxX, plot.minY, plot.maxY, plot.count, canceled).write(output)
+                    else if (request.inputs != null) MathScalarEvaluator.evaluate(request.inputs, request.revision, request.budgetMillis, canceled).write(output)
                     else MathExactEvaluator.evaluate(request.expression, request.revision, request.budgetMillis, canceled).write(output)
                 }
             } catch (_: CancellationException) { error = "CANCELED"
@@ -133,6 +142,10 @@ class MathPluginService : Service() {
         }
     }
     override fun onBind(intent: Intent): IBinder = binder
+    override fun onCreate() {
+        super.onCreate()
+        io.execute { CoreRuntime.initialize() }
+    }
     override fun onDestroy() {
         synchronized(sessions) { destroyed = true; sessions.keys.toList().forEach(::close) }
         io.shutdown()

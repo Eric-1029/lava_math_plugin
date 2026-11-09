@@ -2,5 +2,5 @@
 package com.lavacrafter.math.plugin
 
 internal object HostConfig {
-    const val HOST_PACKAGE = "com.lavacrafter.notes.debug"
+    const val HOST_PACKAGE = BuildConfig.HOST_PACKAGE
 }
