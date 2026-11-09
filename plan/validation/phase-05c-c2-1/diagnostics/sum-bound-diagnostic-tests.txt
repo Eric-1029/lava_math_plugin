@@ -1,0 +1,39 @@
+
+com.lavacrafter.notes.math.MathInputClientDeviceTest:
+Error in badFieldAndDecimalStatusDoNotDiscardValidCoordinateNeighbour(com.lavacrafter.notes.math.MathInputClientDeviceTest):
+java.lang.AssertionError: {"format":1,"revision":9,"inputHash":"f0abb921bd9e575ae0063551068a7c51cc132df72e437507b201709bf8740e16","engine":"symja-core-3.2.0\/scalar-input-1\/fixed-midpoint-1","status":"UNSUPPORTED","domain":"real","conditions":[],"message":"Syntax error in line: 1 - unexpected (named unicode) character: '\\[RawBackslash]'\n\\sum_*(i=1)^(3)*(i^2)\n ^","value":null,"approximation":null,"precisionBits":0} expected:<MathValueNode(kind=INTEGER, text=14, denominator=, operator=null, arguments=[])> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.lavacrafter.notes.math.MathInputClientDeviceTest$badFieldAndDecimalStatusDoNotDiscardValidCoordinateNeighbour$1.invokeSuspend(MathInputClientDeviceTest.kt:42)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+	at com.lavacrafter.notes.math.MathInputClientDeviceTest.badFieldAndDecimalStatusDoNotDiscardValidCoordinateNeighbour(MathInputClientDeviceTest.kt:36)
+
+
+Time: 0.783
+There was 1 failure:
+1) badFieldAndDecimalStatusDoNotDiscardValidCoordinateNeighbour(com.lavacrafter.notes.math.MathInputClientDeviceTest)
+java.lang.AssertionError: {"format":1,"revision":9,"inputHash":"f0abb921bd9e575ae0063551068a7c51cc132df72e437507b201709bf8740e16","engine":"symja-core-3.2.0\/scalar-input-1\/fixed-midpoint-1","status":"UNSUPPORTED","domain":"real","conditions":[],"message":"Syntax error in line: 1 - unexpected (named unicode) character: '\\[RawBackslash]'\n\\sum_*(i=1)^(3)*(i^2)\n ^","value":null,"approximation":null,"precisionBits":0} expected:<MathValueNode(kind=INTEGER, text=14, denominator=, operator=null, arguments=[])> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.lavacrafter.notes.math.MathInputClientDeviceTest$badFieldAndDecimalStatusDoNotDiscardValidCoordinateNeighbour$1.invokeSuspend(MathInputClientDeviceTest.kt:42)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+	at com.lavacrafter.notes.math.MathInputClientDeviceTest.badFieldAndDecimalStatusDoNotDiscardValidCoordinateNeighbour(MathInputClientDeviceTest.kt:36)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1

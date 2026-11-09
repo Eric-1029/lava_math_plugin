@@ -1,0 +1,7 @@
+{
+  "api": 24,
+  "classes": "com.lavacrafter.notes.math.MathInputClientDeviceTest#productionClientReturnsOrderedExactRawResultsWithoutPocActivityOrStorage",
+  "passed": true,
+  "expectedTests": 1,
+  "settingsRestored": true
+}

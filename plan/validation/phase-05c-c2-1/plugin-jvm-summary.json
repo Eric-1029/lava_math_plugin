@@ -1,0 +1,24 @@
+{
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "com.lavacrafter.math.plugin.MathExactEvaluatorTest",
+      "module": "app",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.math.plugin.MathScalarEvaluatorTest",
+      "module": "app",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "device": "api24-c2-1-final",
+  "api": 24,
+  "minSdk": 24,
+  "engine": "Symja Core 3.2.0",
+  "passed": true,
+  "tests": 19,
+  "settingsRestored": true
+}

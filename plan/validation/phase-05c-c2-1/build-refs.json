@@ -1,0 +1,26 @@
+{
+  "host": {
+    "branch": "feat/math-plugin-migration",
+    "sourceCommit": "63cdc5f76b700c7aed654a70d75cd83d0cffdcea"
+  },
+  "api": {
+    "branch": "main",
+    "sourceCommit": "7956eab56bb185c587926bdd91744b47a17a0fee"
+  },
+  "plugin": {
+    "branch": "main",
+    "sourceCommit": "263dd503ff7153c17b2c9eb71e5788a67550ea4b"
+  },
+  "baseArtifact": "0.5.0-poc.1",
+  "mathArtifact": "0.6.0-poc.1",
+  "baseWire": "3/0",
+  "mathCapability": "2/2",
+  "mathResultFormat": 1,
+  "curveBatchFormat": 2,
+  "scalarBatchFormat": 1,
+  "productionMathSource": 8,
+  "maintainedRuntimeApi": 24,
+  "buildsRanBeforeSourceCommits": true,
+  "note": "Source commits record validated working-tree code. APK VCS metadata may still name pre-commit HEAD; binaries are identified by archived SHA256. Plan/evidence commits follow separately.",
+  "acceptanceRunnerCommit": "5ea6abaaa60d40c3beade1de985b7be506e13b8f"
+}

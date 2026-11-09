@@ -82,3 +82,6 @@ P5-C出口：
 [实施与验收](validation/phase-05b/README.md)：宿主153项定向JVM、基础API2项、数学API2项、插件Core2项，共159项通过；API24常规30项、实际卸载插件1项、独立进程恢复2项，共33项唯一用例通过，另有冷启动精确请求1项复测通过。六个例子均检查精确结构、实际Binder、宿主正式源重开、共享workspace/embed渲染、PNG/PDF。目视发现并修正数学坐标导致文字翻转/字距压缩，新增大整数字距断言后最终全组通过。
 
 P5-B收尾时P5-C未开始；现P5-C进行中，当前子步骤及未完成出口见[P5-C实施计划](phase-05c-production-migration.md)。P5-B最小链路仍是Debug集成门槛，不是完整产品迁移。
+
+
+P5-C C2-1已完成原始常量批量输入与正式main连接基础（[记录](validation/phase-05c-c2-1/README.md)）：math2/2 / math0.6.0-poc.1，base0.5.0-poc.1/wire3/0、MathResult1/CurveBatch2不变。C2-2/C2-3消费者切换和exp4j删除仍未完成；这不勾选P5-C出口。

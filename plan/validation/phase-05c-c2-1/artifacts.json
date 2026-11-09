@@ -1,0 +1,38 @@
+{
+  "lava_note/app/build/outputs/apk/debug/app-debug.apk": {
+    "bytes": 53959559,
+    "sha256": "7d11b6d9554be23d52c4a65a6df4c1d966087c62ff589e0bc588a343d59142d1"
+  },
+  "lava_note/app/build/outputs/apk/profile/app-profile.apk": {
+    "bytes": 41844975,
+    "sha256": "296e83f0b4d4d4925dfa9111382a30b28831ff025cb80634c1f68361948149c8"
+  },
+  "lava_note/app/build/outputs/apk/release/app-release.apk": {
+    "bytes": 41418771,
+    "sha256": "a9c7a385e3342dc8f95757c8b3daddc82aca9769a0adab4454251e821eb1ad45"
+  },
+  "lava_note/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": {
+    "bytes": 3078264,
+    "sha256": "645dc7887c5f7904296cd26095c9f7aca3ce2c44642f302fec43e29ba22baeb7"
+  },
+  "lava_math_plugin/app/build/outputs/apk/debug/app-debug.apk": {
+    "bytes": 20795368,
+    "sha256": "ee93981b4f45a1e999644f12e5223de0111e904ded540e15a8a5b5a14690df68"
+  },
+  "lava_math_plugin/app/build/outputs/apk/profile/app-profile.apk": {
+    "bytes": 15589004,
+    "sha256": "af43861d5d71b3501153d67cd4948a21a059d5716c9aeade55c4809cd22e3d4b"
+  },
+  "lava_math_plugin/app/build/outputs/apk/release/app-release-unsigned.apk": {
+    "bytes": 15580876,
+    "sha256": "bd8f95f97c23bcf79a3377d516b8083b762cdda251697336eda19c32d7ebfba3"
+  },
+  "lava_plugin_api/api/build/outputs/aar/api-release.aar": {
+    "bytes": 6677,
+    "sha256": "132437fe69ca695f11f327b0823a231817eaf44842a4e7b3587cfcd2c20fbdbc"
+  },
+  "lava_plugin_api/math/build/outputs/aar/math-release.aar": {
+    "bytes": 28958,
+    "sha256": "af15a2215bce34cc200f864a12df5834b9ee8eb4da32cd02a6941e16622b0db1"
+  }
+}

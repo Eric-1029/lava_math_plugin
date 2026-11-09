@@ -1,0 +1,264 @@
+{
+  "tests": 170,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "com.lavacrafter.notes.canvas.CanvasDocumentMathSaveTest",
+      "module": "app",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.canvas.scene.CanvasDocumentContentViewTest",
+      "module": "app",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.canvas.scene.CanvasSceneCoordinatorTest",
+      "module": "app",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.canvas.selection.CanvasMathSelectionTransformTest",
+      "module": "app",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.ComputedMathPreviewTest",
+      "module": "app",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.AppPreferencesMathTest",
+      "module": "app",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.backup.NoteLibraryBackupServiceTest",
+      "module": "app",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathContentModelsCompatibilityTest",
+      "module": "app",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathPageStatePersistenceTest",
+      "module": "app",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathPreciseSnapshotTest",
+      "module": "app",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathSourceMigrationTest",
+      "module": "app",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.MathWorkspaceRepositoryTest",
+      "module": "app",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.NotePreviewGeneratorTest",
+      "module": "app",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.plugins.DocumentEnvelopeTest",
+      "module": "app",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.data.plugins.PluginDocumentStoreTest",
+      "module": "app",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathComputedGeometryTest",
+      "module": "app",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathEmbedRenderingTest",
+      "module": "app",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathEmbedSupportTest",
+      "module": "app",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathInputIdentityTest",
+      "module": "app",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathLatexPreviewTest",
+      "module": "app",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathNumericInputTest",
+      "module": "app",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathOverlayGeometryTest",
+      "module": "app",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathPageNavigationTest",
+      "module": "app",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathSamplingTest",
+      "module": "app",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathTouchRouterTest",
+      "module": "app",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.math.MathWorkspaceEditorSessionTest",
+      "module": "app",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.NotePdfPagePainterTest",
+      "module": "app",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.pluginpoc.MathCalculationTest",
+      "module": "app",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.pluginpoc.PocCurvePipelineTest",
+      "module": "app",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.pluginpoc.PocDocumentProtocolTest",
+      "module": "app",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.pluginpoc.PocHostStorageTest",
+      "module": "app",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.lavacrafter.notes.workspace.MathNavigationPersistenceTest",
+      "module": "app",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}
