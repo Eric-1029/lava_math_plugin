@@ -1,0 +1,29 @@
+{
+  "host": {
+    "branch": "feat/math-plugin-migration",
+    "commit": "d6d0b7bd53b8ca00292041511acf66b4e9dbc795"
+  },
+  "api": {
+    "branch": "main",
+    "commit": "68c57dce9bec664d44ec3f961a95d9cde4e4c608"
+  },
+  "plugin": {
+    "branch": "main",
+    "commit": "aaa9db4c25b5cfc0bf15d61da71ebf6f60d11bca"
+  },
+  "apiCodeCommit": "7956eab56bb185c587926bdd91744b47a17a0fee",
+  "apiChangesThisTurn": "documentation only",
+  "baseArtifact": "0.5.0-poc.1",
+  "mathArtifact": "0.6.0-poc.1",
+  "baseWire": "3/0",
+  "mathCapability": "2/2",
+  "mathResult": 1,
+  "sourceSchema": 9,
+  "placementSchema": 7,
+  "pocPayload": 3,
+  "maintainedRuntimeApi": 24,
+  "engine": "symja-core-3.2.0/scalar-input-2/fixed-midpoint-1",
+  "builtBeforeSourceCommits": true,
+  "note": "Commits capture tested working-tree code; APK VCS metadata may point to previous HEAD. Artifact SHA256 identifies exact tested binaries. Plan/evidence commits follow separately.",
+  "c2Complete": false
+}

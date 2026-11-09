@@ -85,3 +85,5 @@ P5-B收尾时P5-C未开始；现P5-C进行中，当前子步骤及未完成出�
 
 
 P5-C C2-1已完成原始常量批量输入与正式main连接基础（[记录](validation/phase-05c-c2-1/README.md)）：math2/2 / math0.6.0-poc.1，base0.5.0-poc.1/wire3/0、MathResult1/CurveBatch2不变。C2-2/C2-3消费者切换和exp4j删除仍未完成；这不勾选P5-C出口。
+
+2026-11-09：C2-2数值表单/点圆设置已接Core并验收，宿主源v9保存原始参数及精确缓存，API保持math2/2。下一步为函数与几何消费者迁移，P5-C出口尚未通过。[记录](validation/phase-05c-c2-numeric/README.md)。

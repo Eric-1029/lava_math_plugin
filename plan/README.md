@@ -68,6 +68,8 @@ StudioProjects/
 
 2026-11-07 已完成 P0–P2。P1 曾将 SDK 升到 30（`b05619354cc923e6929f58ea6d14970e02db35c7`）；P2 按用户新决策恢复 24，并交付独立计算 APK 与宿主原生 UI PoC。三个仓库的实际构建 SHA/API 版本见 P2 验收记录。P3 于 2026-11-08 按用户要求收尾，未通过的缩略图断言及尚未执行的验收已转入 P4-A。P4-A 随后先于 P4-B 完成；P4-B 也已验收，真实数学工作区迁移仍在 P5。
 
-当前交接：[P5-C / C2-2编辑与数学构造](phase-05c-production-migration.md)。[C1真实数据基础已完成](validation/phase-05c-c1/README.md)：168项定向JVM、API24的34项唯一设备/恢复用例通过。v7原件保留、v8对象ID/近似来源/精确缓存、并发保存与备份已接入宿主；真实源继续复用既有原子快照，撤销强制迁入PoC SQLite的旧设想。
+当前交接：[P5-C / C2-2函数与数学构造剩余项](phase-05c-production-migration.md)。[C1真实数据基础已完成](validation/phase-05c-c1/README.md)：168项定向JVM、API24的34项唯一设备/恢复用例通过。v7原件保留、v8对象ID/近似来源/精确缓存、并发保存与备份已接入宿主；真实源继续复用既有原子快照，撤销强制迁入PoC SQLite的旧设想。
 
 [P5-A](validation/phase-05a/README.md)和[P5-B](validation/phase-05b/README.md)验收记录保留。[C2-1原始常量批量输入与正式main连接基础已验收](validation/phase-05c-c2-1/README.md)：math2/2 / math制品0.6.0-poc.1，基础api0.5.0-poc.1/wire3/0不变。宿主三个变体均含API客户端，peer/权限按变体配置，计算原文解释与结果仍只在插件；188项定向JVM及API24的20项唯一设备用例通过。当前生产编辑/采样仍依赖exp4j；下一步执行C2-2/C2-3消费者切换与删除runtime依赖，再验收C3交互/生命周期。P5-C整体未完成，P6不能提前开始。
+
+2026-11-09：[C2-2数值输入已验收](validation/phase-05c-c2-numeric/README.md)，创建表单及点/圆数值输入使用异步Core结果，宿主源v9保留原文/精确缓存与v7/v8原件。191项JVM、API24的41项唯一设备用例通过。API契约不变，插件修复指数子式检查并使用scalar-input-2标识。函数/几何、统一几何缓存/导出和exp4j删除仍待完成，C2与P5-C保持进行中。
