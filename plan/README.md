@@ -83,3 +83,5 @@ StudioProjects/
 C2-R1已通过[实时消费者与联合验收](validation/phase-05c-r1-live/README.md)：198项宿主JVM、17项插件JVM、54项唯一API24用例通过。函数工作区/embed/缩略图、绘图/命中/标签和冷预览/PDF已切Core几何，API2/3及源v9不变。R2负责正式源精确结果、构造/约束、依赖重算及exp4j删除，尚未开始；C2/P5-C保持进行中。
 
 2026-11-11：迁移到Linux后，[真机复验](validation/phase-05c-r1-linux-device/README.md)R1联合组50/50（API37实机，非API24验收）、卸载插件4/4及进程死亡恢复通过；修复宿主API24 Canvas兼容调用和两项过期设备测试。R1状态不变，R2仍未开始。
+
+2026-11-11：R2开始。[R2-1函数求解迁移与exp4j删除](validation/phase-05c-r2-1/README.md)：math能力2/4、制品0.8.0-poc.1追加solveGraphs；函数零点/极值/交点构造与依赖重算改由插件求解，宿主runtime exp4j已删除。真机52项联合组、卸载插件5项通过，按用户要求不做API24专项。纯坐标构造精确结果与六个精确例子进入正式源仍待完成，R2/C2/P5-C保持进行中。

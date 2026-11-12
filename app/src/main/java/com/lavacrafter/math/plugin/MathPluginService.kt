@@ -33,7 +33,7 @@ class MathPluginService : Service() {
         val maxValue: Double, val domainMin: Double, val domainMax: Double, val count: Int)
     private data class Request(val generation: Long, val revision: Long, val expression: String,
         val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0, val inputs: Array<String>? = null,
-        val graph: Graph? = null)
+        val graph: Graph? = null, val solve: ByteArray? = null)
 
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
@@ -94,6 +94,15 @@ class MathPluginService : Service() {
             enqueue(session, session.plot, Request(generation, sourceRevision, input, output, budgetMillis = budgetMillis,
                 graph = Graph(defaultVariable, minAxis, maxAxis, minValue, maxValue, domainMin, domainMax, sampleCount)))
         }
+        override fun solveGraphs(id: String, generation: Long, sourceRevision: Long, request: ByteArray,
+            budgetMillis: Int, output: ParcelFileDescriptor) {
+            caller()
+            val session = sessions[id]
+            if (session == null) { output.close(); return }
+            // Decoded on the worker so a malformed batch reports a transport error through onEvaluated.
+            enqueue(session, session.plot, Request(generation, sourceRevision, "", output, budgetMillis = budgetMillis,
+                solve = request.copyOf()))
+        }
         override fun closeSession(id: String) { caller(); close(id) }
     }
     private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
@@ -129,7 +138,11 @@ class MathPluginService : Service() {
                 ParcelFileDescriptor.AutoCloseOutputStream(request.output).use { output ->
                     val plot = request.plot
                     val graph = request.graph
-                    if (graph != null) MathGraphEvaluator.evaluate(request.expression, graph.variable, request.revision,
+                    val solve = request.solve
+                    if (solve != null) {
+                        require(solve.size <= GraphSolve.MAX_REQUEST_BYTES && request.budgetMillis in 0..2000) { "Invalid solve request" }
+                        MathGraphSolver.solve(GraphSolve.Request.decode(solve), request.revision, request.budgetMillis, canceled).write(output)
+                    } else if (graph != null) MathGraphEvaluator.evaluate(request.expression, graph.variable, request.revision,
                         graph.minAxis, graph.maxAxis, graph.minValue, graph.maxValue, graph.domainMin, graph.domainMax,
                         graph.count, request.budgetMillis, canceled).write(output)
                     else if (plot != null) MathCurveSampler.sample(request.expression, request.revision, plot.minX,
@@ -141,7 +154,7 @@ class MathPluginService : Service() {
             } catch (failure: Exception) { error = failure.message ?: failure.javaClass.simpleName
             } finally { runCatching { request.output.close() } }
             if (!session.closed && lane.generation == request.generation) runCatching {
-                if (request.plot == null && request.graph == null) session.events.onExactEvaluated(session.id, request.generation, error)
+                if (request.plot == null && request.graph == null && request.solve == null) session.events.onExactEvaluated(session.id, request.generation, error)
                 else session.events.onEvaluated(session.id, request.generation, error)
             }
         }

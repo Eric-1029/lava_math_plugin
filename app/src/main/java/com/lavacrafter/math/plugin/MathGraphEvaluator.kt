@@ -8,6 +8,7 @@ import org.matheclipse.core.expression.F
 import org.matheclipse.core.generic.UnaryNumerical
 import org.matheclipse.core.interfaces.IAST
 import org.matheclipse.core.interfaces.IExpr
+import org.matheclipse.core.interfaces.ISymbol
 import java.util.concurrent.CancellationException
 import java.util.concurrent.TimeoutException
 import kotlin.math.abs
@@ -39,32 +40,12 @@ internal object MathGraphEvaluator {
         try {
             engine.setIterationLimit(10_000); engine.setRecursionLimit(128); engine.setOutputSizeLimit(16_384)
             engine.setTimeConstrainedMillis(System.currentTimeMillis() + budgetMillis)
-            body = stripDelimiters(input)
-            require(body.isNotBlank())
-            // A finite sum has an '=' in its lower bound; only split a supported leading equation.
-            val equation = Regex("^(y|x|f\\(x\\)|y\\(x\\)|f\\(y\\)|x\\(y\\))=", RegexOption.IGNORE_CASE)
-                .find(body.replace(Regex("\\s+"), ""))
-            if (equation != null) {
-                val left = body.substringBefore('=').replace(Regex("\\s+"), "").lowercase()
-                body = body.substringAfter('=').trim()
-                if (left in setOf("x", "f(y)", "x(y)")) {
-                    variableName = "y"; orientation = GraphResult.X_OF_Y
-                } else variableName = "x"
-            }
-            require(body.isNotBlank())
-            val variable = F.symbol(variableName, engine)
-            val parsed = engine.parse(ScalarInput(engine).normalizeMathExpression(body, variableName))
-            CoreRuntime.validate(parsed, variable, extended = true)
-            fun guardConstants(node: IExpr): Boolean {
-                val children = if (node is IAST) (1 until node.size()).map { guardConstants(node.get(it)) } else emptyList()
-                val hasVariable = node == variable || children.any { it }
-                if (!hasVariable) CoreRuntime.guardExactPowers(node, allowInexact = true, engine = engine)
-                return hasVariable
-            }
-            guardConstants(parsed)
+            val function = parseFunction(input, defaultVariable, engine)
+            body = function.body; variableName = function.variableName; orientation = function.orientation
+            val variable = function.variable
+            val parsed = function.parsed
             checkBudget()
-            // Keep the unevaluated tree: simplifying first would erase removable domain holes.
-            val evaluator = UnaryNumerical(parsed, variable, false, false, engine)
+            val evaluator = function.evaluator
             val denominatorBases = linkedSetOf<IExpr>()
             fun containsVariable(node: IExpr): Boolean = node == variable ||
                 (node is IAST && (1 until node.size()).any { containsVariable(node.get(it)) })
@@ -121,6 +102,40 @@ internal object MathGraphEvaluator {
             if (canceled()) throw CancellationException("Superseded graph")
             return result(if (System.nanoTime() >= deadline) GraphResult.TIMEOUT else GraphResult.UNSUPPORTED)
         } finally { EvalEngine.remove() }
+    }
+
+    internal class ParsedFunction(val body: String, val variableName: String, val orientation: Int,
+        val variable: ISymbol, val parsed: IExpr, val evaluator: UnaryNumerical)
+
+    /** Shared by sampling and solving so both accept exactly the same raw function dialect. */
+    internal fun parseFunction(input: String, defaultVariable: String, engine: EvalEngine): ParsedFunction {
+        var body = stripDelimiters(input)
+        var variableName = defaultVariable
+        var orientation = GraphResult.Y_OF_X
+        require(body.isNotBlank())
+        // A finite sum has an '=' in its lower bound; only split a supported leading equation.
+        val equation = Regex("^(y|x|f\\(x\\)|y\\(x\\)|f\\(y\\)|x\\(y\\))=", RegexOption.IGNORE_CASE)
+            .find(body.replace(Regex("\\s+"), ""))
+        if (equation != null) {
+            val left = body.substringBefore('=').replace(Regex("\\s+"), "").lowercase()
+            body = body.substringAfter('=').trim()
+            if (left in setOf("x", "f(y)", "x(y)")) {
+                variableName = "y"; orientation = GraphResult.X_OF_Y
+            } else variableName = "x"
+        }
+        require(body.isNotBlank())
+        val variable = F.symbol(variableName, engine)
+        val parsed = engine.parse(ScalarInput(engine).normalizeMathExpression(body, variableName))
+        CoreRuntime.validate(parsed, variable, extended = true)
+        fun guardConstants(node: IExpr): Boolean {
+            val children = if (node is IAST) (1 until node.size()).map { guardConstants(node.get(it)) } else emptyList()
+            val hasVariable = node == variable || children.any { it }
+            if (!hasVariable) CoreRuntime.guardExactPowers(node, allowInexact = true, engine = engine)
+            return hasVariable
+        }
+        guardConstants(parsed)
+        // Keep the unevaluated tree: simplifying first would erase removable domain holes.
+        return ParsedFunction(body, variableName, orientation, variable, parsed, UnaryNumerical(parsed, variable, false, false, engine))
     }
 
     private fun stripDelimiters(input: String): String {
