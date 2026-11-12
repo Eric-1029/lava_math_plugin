@@ -75,7 +75,7 @@ internal object MathExactEvaluator {
             return result(MathResult.Status.UNSUPPORTED, message = failure.message ?: failure.javaClass.simpleName)
         }
     }
-    private fun convert(expr: IExpr): MathValue {
+    internal fun convert(expr: IExpr): MathValue {
         if (expr is IInteger) return MathValue.integer(expr.toBigNumerator().toString())
         if (expr is IRational) return MathValue.rational(expr.toBigNumerator().toString(), expr.toBigDenominator().toString())
         if (expr.isInexactNumber && expr is IReal) return MathValue.decimalValue(expr.doubleValue().toString())

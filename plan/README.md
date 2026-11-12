@@ -85,3 +85,5 @@ C2-R1已通过[实时消费者与联合验收](validation/phase-05c-r1-live/READ
 2026-11-11：迁移到Linux后，[真机复验](validation/phase-05c-r1-linux-device/README.md)R1联合组50/50（API37实机，非API24验收）、卸载插件4/4及进程死亡恢复通过；修复宿主API24 Canvas兼容调用和两项过期设备测试。R1状态不变，R2仍未开始。
 
 2026-11-11：R2开始。[R2-1函数求解迁移与exp4j删除](validation/phase-05c-r2-1/README.md)：math能力2/4、制品0.8.0-poc.1追加solveGraphs；函数零点/极值/交点构造与依赖重算改由插件求解，宿主runtime exp4j已删除。真机52项联合组、卸载插件5项通过，按用户要求不做API24专项。纯坐标构造精确结果与六个精确例子进入正式源仍待完成，R2/C2/P5-C保持进行中。
+
+2026-11-11：按最终目标复核后细化R2剩余步骤。[R2-2精确几何值与工作区显示](validation/phase-05c-r2-2/README.md)：math能力2/5、制品0.9.0-poc.1追加evaluateGeometry；构造对象与测量值由插件Core精确计算，工作区标签显示1/2、π、2√2、8π等精确值，保存重开保持。真机54项联合组、卸载插件5项通过。约束/依赖链的真实交互验收（R2-4）与联合回归（R2-5）待完成，R2/C2/P5-C保持进行中。

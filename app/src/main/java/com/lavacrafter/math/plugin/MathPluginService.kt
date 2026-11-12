@@ -33,7 +33,7 @@ class MathPluginService : Service() {
         val maxValue: Double, val domainMin: Double, val domainMax: Double, val count: Int)
     private data class Request(val generation: Long, val revision: Long, val expression: String,
         val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0, val inputs: Array<String>? = null,
-        val graph: Graph? = null, val solve: ByteArray? = null)
+        val graph: Graph? = null, val solve: ByteArray? = null, val geometry: ByteArray? = null)
 
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
@@ -103,6 +103,15 @@ class MathPluginService : Service() {
             enqueue(session, session.plot, Request(generation, sourceRevision, "", output, budgetMillis = budgetMillis,
                 solve = request.copyOf()))
         }
+        override fun evaluateGeometry(id: String, generation: Long, sourceRevision: Long, request: ByteArray,
+            budgetMillis: Int, output: ParcelFileDescriptor) {
+            caller()
+            val session = sessions[id]
+            if (session == null) { output.close(); return }
+            // Exact lane: shares generations and cancelExact with evaluateExact/evaluateInputs.
+            enqueue(session, session.exact, Request(generation, sourceRevision, "", output, budgetMillis = budgetMillis,
+                geometry = request.copyOf()))
+        }
         override fun closeSession(id: String) { caller(); close(id) }
     }
     private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
@@ -139,7 +148,11 @@ class MathPluginService : Service() {
                     val plot = request.plot
                     val graph = request.graph
                     val solve = request.solve
-                    if (solve != null) {
+                    val geometry = request.geometry
+                    if (geometry != null) {
+                        require(geometry.size <= GeometryEval.MAX_REQUEST_BYTES && request.budgetMillis in 0..2000) { "Invalid geometry request" }
+                        MathGeometryEvaluator.evaluate(GeometryEval.Request.decode(geometry), request.revision, request.budgetMillis, canceled).write(output)
+                    } else if (solve != null) {
                         require(solve.size <= GraphSolve.MAX_REQUEST_BYTES && request.budgetMillis in 0..2000) { "Invalid solve request" }
                         MathGraphSolver.solve(GraphSolve.Request.decode(solve), request.revision, request.budgetMillis, canceled).write(output)
                     } else if (graph != null) MathGraphEvaluator.evaluate(request.expression, graph.variable, request.revision,
