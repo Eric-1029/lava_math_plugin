@@ -81,3 +81,5 @@ StudioProjects/
 2026-11-09：按用户要求，剩余C2分为[C2-R1统一函数几何](phase-05c-r1-function-geometry.md)与[C2-R2构造/约束及切换收尾](phase-05c-r2-constructions-and-cutover.md)。R1已完成、R2待执行；两项通过后才结束C2，C3仍独立验收。
 
 C2-R1已通过[实时消费者与联合验收](validation/phase-05c-r1-live/README.md)：198项宿主JVM、17项插件JVM、54项唯一API24用例通过。函数工作区/embed/缩略图、绘图/命中/标签和冷预览/PDF已切Core几何，API2/3及源v9不变。R2负责正式源精确结果、构造/约束、依赖重算及exp4j删除，尚未开始；C2/P5-C保持进行中。
+
+2026-11-11：迁移到Linux后，[真机复验](validation/phase-05c-r1-linux-device/README.md)R1联合组50/50（API37实机，非API24验收）、卸载插件4/4及进程死亡恢复通过；修复宿主API24 Canvas兼容调用和两项过期设备测试。R1状态不变，R2仍未开始。
