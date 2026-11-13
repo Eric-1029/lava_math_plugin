@@ -101,3 +101,5 @@ C2-R1已通过[实时消费者与联合验收](validation/phase-05c-r1-live/READ
 2026-11-13：[C4收尾](validation/phase-05c-c4/README.md)（[计划](phase-05c-c4-closure.md)）：修复迁移引入的硬编码中文渲染文字与写入正式源的构造默认名（依赖重建保留已存名称），数学字段请求ASCII键盘并由插件归一全角字符（engine `scalar-input-3/graph-input-3`，契约不变），分屏下编辑面板避让键盘。JVM 18/30/2254、边界脚本、真机联合组41步两轮通过。P5-C出口第1–4项按证据勾选；第5项"仅API24运行验收"与C3两项API24出口待用户决定，P6不能开始。
 
 2026-11-13：用户接受API37真机结果代替API24出口，P5-C完成，P6开始。[P6计划](phase-06-math-kernel.md)按代码与Core探测重写为P6-1实数域正确性、P6-2精确结果规范形式、P6-3函数定义域/空洞/条件（需新能力）、P6-4回归与性能。[P6-1](validation/phase-06-1/README.md)：符号复数及含无实数值子式的输入改为Undefined（`(-8)^(1/3)`此前被标为精确复数），engine `scalar-input-4`；插件33项JVM、真机`:math`29步通过。
+
+2026-11-13：[P6-2精确结果规范形式](validation/phase-06-2/README.md)：插件把由有理数与平方根构成的精确值写成常见最简形（`√2/2`、`√2 − 1`、`(√2 + √6)/4`、`√(10 − 2√5)/4`），保值并以double核对，其他因子不变；engine `scalar-input-5`，API契约与宿主排版不变。插件37项JVM、真机`:math`29步通过。下一步P6-3（函数条件与空洞，需新可选能力）。

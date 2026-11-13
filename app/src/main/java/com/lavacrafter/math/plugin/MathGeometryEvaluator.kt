@@ -128,7 +128,8 @@ internal object MathGeometryEvaluator {
                 // Exact but outside the closed result format 1 node set (e.g. ArcTan): approximate, never a new node.
                 return make(MathResult.Status.APPROXIMATE, MathValue.decimalValue(decimal), decimal)
             }
-            return make(if (tree.hasDecimal()) MathResult.Status.APPROXIMATE else MathResult.Status.EXACT, tree, decimal)
+            return if (tree.hasDecimal()) make(MathResult.Status.APPROXIMATE, tree, decimal)
+                else make(MathResult.Status.EXACT, ExactNormalForm.normalize(tree), decimal)
         }
 
         private fun expression(value: MathValue): IExpr = when (value.kind) {

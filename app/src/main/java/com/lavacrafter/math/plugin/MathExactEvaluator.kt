@@ -71,7 +71,8 @@ internal object MathExactEvaluator {
                         "Core approximation; exact structure is outside result format 1")
                 }
                 checkBudget()
-                return result(if (approximateInput || tree.hasDecimal()) MathResult.Status.APPROXIMATE else MathResult.Status.EXACT, tree, approx)
+                if (approximateInput || tree.hasDecimal()) return result(MathResult.Status.APPROXIMATE, tree, approx)
+                return result(MathResult.Status.EXACT, ExactNormalForm.normalize(tree), approx)
             } finally { EvalEngine.remove() }
         } catch (failure: CancellationException) { throw failure
         } catch (_: TimeoutException) { return result(MathResult.Status.TIMEOUT, message = "Computation budget exceeded")

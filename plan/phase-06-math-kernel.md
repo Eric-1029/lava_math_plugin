@@ -1,6 +1,6 @@
 # P6：扩展精确语义、条件与Core能力
 
-状态：进行中（2026-11-13开始）；[P6-1](validation/phase-06-1/README.md)已完成。前置[P5-A/B/C](phase-05-feature-migration.md)已完成（2026-11-13）。下一阶段[P7](phase-07-sampling-solver.md)。本阶段不是第一次实现精确结果。
+状态：进行中（2026-11-13开始）；[P6-1](validation/phase-06-1/README.md)、[P6-2](validation/phase-06-2/README.md)已完成。前置[P5-A/B/C](phase-05-feature-migration.md)已完成（2026-11-13）。下一阶段[P7](phase-07-sampling-solver.md)。本阶段不是第一次实现精确结果。
 
 目标：在已可输出/显示/保存精确结果的Core链路上扩展覆盖和严谨语义，保持绘图数值性能；所有存储/迁移/交互归宿主。
 
