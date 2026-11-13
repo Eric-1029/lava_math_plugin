@@ -12,7 +12,7 @@ import org.matheclipse.core.interfaces.IRational
 import org.matheclipse.core.interfaces.IReal
 
 internal object CoreRuntime {
-    const val ENGINE = "symja-core-3.2.0/scalar-input-3/graph-input-3"
+    const val ENGINE = "symja-core-3.2.0/scalar-input-4/graph-input-3"
 
     /**
      * Full-width ASCII (U+FF01..U+FF5E, as a Chinese-mode keyboard or pasted text gives brackets,

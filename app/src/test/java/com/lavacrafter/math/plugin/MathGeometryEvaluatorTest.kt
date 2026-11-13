@@ -26,6 +26,13 @@ class MathGeometryEvaluatorTest {
     private fun sqrt(n: String) = MathValue.apply(MathValue.Operator.SQRT, listOf(MathValue.integer(n)))
     private fun times(vararg values: MathValue) = MathValue.apply(MathValue.Operator.TIMES, values.toList())
 
+    @Test fun aTypedOperandWithoutARealValueGivesNoExactAnswer() {
+        // P6-1: sqrt(-2)*sqrt(-2) is -2 only through complex intermediates.
+        val solution = solve(GeometryEval.Item(Kind.MIDPOINT, raw("sqrt(-2)*sqrt(-2)", "0", "0", "0"))).single()
+        // No candidate (or an Undefined one): never an exact -1.
+        assertTrue(solution.candidates.all { candidate -> candidate[0].status == MathResult.Status.UNDEFINED })
+    }
+
     @Test fun fractionsRootsConstantsAndBigIntegersStayExact() {
         val mid = one(Kind.MIDPOINT, raw("1/3", "0", "1", "0")).candidates.single()
         assertEquals(MathResult.Status.EXACT, mid[0].status)

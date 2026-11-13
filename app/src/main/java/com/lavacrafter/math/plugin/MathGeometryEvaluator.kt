@@ -90,7 +90,8 @@ internal object MathGeometryEvaluator {
                 fun inexact(node: IExpr): Boolean = node.isInexactNumber ||
                     (node is org.matheclipse.core.interfaces.IAST && (1 until node.size()).any { inexact(node.get(it)) })
                 if (normalizer.approximateInput || inexact(parsed)) approximate = true
-                ev(parsed)
+                // Same real-domain rule as a typed scalar input (P6-1).
+                if (!MathExactEvaluator.hasRealSubterms(engine, parsed)) S.Indeterminate else ev(parsed)
             }
             GeometryEval.Operand.VALUE -> ev(expression(operand.value))
             else -> { approximate = true; F.num(operand.approximate) }

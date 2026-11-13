@@ -37,7 +37,7 @@ class MathScalarEvaluatorTest {
         assertEquals(results[1].message, MathResult.Status.EXACT, results[1].status)
         assertEquals(MathValue.integer("6"), results[2].value)
         inputs.forEachIndexed { i, input -> assertEquals(CurveBatch.hashExpression(input), results[i].inputHash) }
-        assertEquals("symja-core-3.2.0/scalar-input-3/graph-input-3", results[0].engine)
+        assertEquals(CoreRuntime.ENGINE, results[0].engine)
     }
 
     @Test fun boundsAndBodiesOfFiniteSumsAreComputedByCore() {

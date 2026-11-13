@@ -52,11 +52,18 @@ internal object MathExactEvaluator {
                 inspect(input); checkBudget()
                 if (hasVariable) return result(MathResult.Status.UNEVALUATED, convert(input), message = "Variables retained without conditional simplification")
                 CoreRuntime.guardExactPowers(input, allowInexact = scalarInput, engine = if (scalarInput) engine else null)
+                // Real domain throughout, as the sampled graph path: a root of a negative number inside the
+                // input has no value even when complex arithmetic would make the whole result real.
+                if (!hasRealSubterms(engine, input)) return result(MathResult.Status.UNDEFINED, message = "No real value")
+                checkBudget()
                 val value = engine.evaluate(input)
                 checkBudget()
                 if (value.isIndeterminate || value.isInfinity || value.isNegativeInfinity || value.isComplexInfinity || value.isComplex || value.isComplexNumeric)
                     return result(MathResult.Status.UNDEFINED, message = "No finite real value")
                 val approx = runCatching { engine.evalDouble(value).takeIf { it.isFinite() }?.toString() }.getOrNull()
+                // A symbolic complex value (a principal root of a negative number, I*Pi) is not caught
+                // above and has no real approximation; in the real domain it has no value.
+                if (approx == null && !hasZeroImaginaryPart(engine, value)) return result(MathResult.Status.UNDEFINED, message = "No real value")
                 val tree = try { convert(value) } catch (failure: IllegalArgumentException) {
                     if (!scalarInput || approx == null) throw failure
                     checkBudget()
@@ -75,6 +82,27 @@ internal object MathExactEvaluator {
             return result(MathResult.Status.UNSUPPORTED, message = failure.message ?: failure.javaClass.simpleName)
         }
     }
+    private val partialHeads = setOf(S.Log, S.ArcSin, S.ArcCos)
+
+    /** Every root, logarithm and inverse sine/cosine in [input] has a real value. */
+    internal fun hasRealSubterms(engine: EvalEngine, input: IExpr): Boolean {
+        if (input !is IAST) return true
+        for (i in 1 until input.size()) if (!hasRealSubterms(engine, input.get(i))) return false
+        val partial = input.head() in partialHeads || (input.head() == S.Power && !input.get(2).isInteger)
+        if (!partial) return true
+        val value = engine.evaluate(input)
+        if (value.isIndeterminate || value.isComplexInfinity || value.isComplex || value.isComplexNumeric) return false
+        if (runCatching { engine.evalDouble(value).isFinite() }.getOrDefault(false)) return true
+        return value.isInfinity || value.isNegativeInfinity || hasZeroImaginaryPart(engine, value)
+    }
+
+    /** Exactly when Core can tell, otherwise numerically; an unknown sign of the imaginary part is not real. */
+    internal fun hasZeroImaginaryPart(engine: EvalEngine, value: IExpr): Boolean {
+        val imaginary = runCatching { engine.evaluate(F.Im(value)) }.getOrNull() ?: return false
+        if (imaginary.isZero) return true
+        return runCatching { engine.evalDouble(imaginary) == 0.0 }.getOrDefault(false)
+    }
+
     internal fun convert(expr: IExpr): MathValue {
         if (expr is IInteger) return MathValue.integer(expr.toBigNumerator().toString())
         if (expr is IRational) return MathValue.rational(expr.toBigNumerator().toString(), expr.toBigDenominator().toString())
