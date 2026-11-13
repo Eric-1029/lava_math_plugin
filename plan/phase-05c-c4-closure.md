@@ -1,6 +1,6 @@
 # C4：P5-C收尾（C3发现与出口核对）
 
-状态：C4-1至C4-4完成（2026-11-13，[验收记录](validation/phase-05c-c4/README.md)）；P5-C出口第5项与C3两项API24出口待用户决定。依赖已完成的C1–C3。原计划只有C1–C3；C3验收留下了迁移引入的缺陷与未对齐的出口清单，C4在不降低出口的前提下处理它们。[P5-C出口](phase-05-feature-migration.md#p5-c完整既有功能与v7迁移)、[C3记录](validation/phase-05c-c3/README.md)。
+状态：C4-1至C4-4完成（2026-11-13，[验收记录](validation/phase-05c-c4/README.md)）；P5-C出口第5项与C3两项API24出口由用户2026-11-13决定接受API37真机结果代替，P5-C完成。依赖已完成的C1–C3。原计划只有C1–C3；C3验收留下了迁移引入的缺陷与未对齐的出口清单，C4在不降低出口的前提下处理它们。[P5-C出口](phase-05-feature-migration.md#p5-c完整既有功能与v7迁移)、[C3记录](validation/phase-05c-c3/README.md)。
 
 ## 计划审查（2026-11-13）
 

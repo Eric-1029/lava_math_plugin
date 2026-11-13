@@ -34,7 +34,7 @@ StudioProjects/
 - 用户在 P2 明确插件不必负责渲染；改为宿主原生输入/绘图 + 独立 APK 数学计算，不再使用远程 Surface UI。
 - 三个仓库已建立最小 Gradle/AIDL/计算 APK 与宿主 Debug 测试入口；完整既有数学功能和正式数据迁移仍待后续阶段。
 - 当前三个模块 minSdk 为 24，compileSdk/targetSdk 为 37。P1 曾升级到 30，历史测试事实保留；P2 验收以恢复到 24 后的新产物为准。
-- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4完成历史合成事务检查点，现已识别只计算职责偏差；P5-A/B已完成API24验收，P5-C进行中（C1–C4已完成，仅余API24相关出口待用户决定），P6–P8待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
+- P0、P1、P2 已完成，P3 已按用户要求收尾（部分完成，技术验收未通过），P4完成历史合成事务检查点，现已识别只计算职责偏差；P5-A/B已完成API24验收，P5-C已完成（C1–C4；2026-11-13用户接受API37真机结果代替API24出口），P6进行中，P7–P8待执行。[P2 验收记录](validation/phase-02-2026-11-07/README.md)：94 项 JVM、API 24/30/37 合计 36 项设备测试通过；三个模块最低版本与 APK/AAR 均为 24。历史记录见 [P0](baselines/2026-11-07/README.md)与 [P1](validation/phase-01-2026-11-07/README.md)。
 
 ## 后续平台维护范围
 
@@ -68,7 +68,7 @@ StudioProjects/
 
 2026-11-07 已完成 P0–P2。P1 曾将 SDK 升到 30（`b05619354cc923e6929f58ea6d14970e02db35c7`）；P2 按用户新决策恢复 24，并交付独立计算 APK 与宿主原生 UI PoC。三个仓库的实际构建 SHA/API 版本见 P2 验收记录。P3 于 2026-11-08 按用户要求收尾，未通过的缩略图断言及尚未执行的验收已转入 P4-A。P4-A 随后先于 P4-B 完成；P4-B 也已验收，真实数学工作区迁移仍在 P5。
 
-当前状态：[C4验收记录](validation/phase-05c-c4/README.md)（[C4计划](phase-05c-c4-closure.md)）、[C3验收记录](validation/phase-05c-c3/README.md)；C1、C2（R1/R2）于2026-11-12完成，C3、C4于2026-11-13在真机完成。P5-C出口第1–4项已勾选；第5项"仅API24运行验收"及C3出口"真正API24生产入口""API24物理笔体验"未执行、待用户决定，P5-C出口暂不整体通过，P6不能开始。以下为各检查点历史。[C1真实数据基础已完成](validation/phase-05c-c1/README.md)：168项定向JVM、API24的34项唯一设备/恢复用例通过。v7原件保留、v8对象ID/近似来源/精确缓存、并发保存与备份已接入宿主；真实源继续复用既有原子快照，撤销强制迁入PoC SQLite的旧设想。
+当前状态：[C4验收记录](validation/phase-05c-c4/README.md)（[C4计划](phase-05c-c4-closure.md)）、[C3验收记录](validation/phase-05c-c3/README.md)；C1、C2（R1/R2）于2026-11-12完成，C3、C4于2026-11-13在真机完成。2026-11-13用户接受API37真机结果代替P5-C出口第5项及C3的"真正API24生产入口""API24物理笔体验"（API24设备与物理笔均未运行），P5-C完成，P6开始。以下为各检查点历史。[C1真实数据基础已完成](validation/phase-05c-c1/README.md)：168项定向JVM、API24的34项唯一设备/恢复用例通过。v7原件保留、v8对象ID/近似来源/精确缓存、并发保存与备份已接入宿主；真实源继续复用既有原子快照，撤销强制迁入PoC SQLite的旧设想。
 
 [P5-A](validation/phase-05a/README.md)和[P5-B](validation/phase-05b/README.md)验收记录保留。[C2-1原始常量批量输入与正式main连接基础已验收](validation/phase-05c-c2-1/README.md)：math2/2 / math制品0.6.0-poc.1，基础api0.5.0-poc.1/wire3/0不变。宿主三个变体均含API客户端，peer/权限按变体配置，计算原文解释与结果仍只在插件；188项定向JVM及API24的20项唯一设备用例通过。当前生产编辑/采样仍依赖exp4j；下一步执行C2-2/C2-3消费者切换与删除runtime依赖，再验收C3交互/生命周期。P5-C整体未完成，P6不能提前开始。
 

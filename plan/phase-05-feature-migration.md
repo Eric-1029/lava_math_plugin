@@ -1,6 +1,6 @@
 # P5：职责纠偏、精确结果最小链路与既有功能迁移
 
-状态：P5-A已完成（API24验收）；P5-B已完成（API24验收）；P5-C进行中（2026-11-08）。前置为[P4历史检查点](phase-04-document-save.md)，其保存架构存在已识别的职责偏差，必须先完成P5-A。依据：[目标一致性审查](reviews/2026-11-08-goal-alignment.md)、[宿主架构](../../lava_note/docs/ARCHITECTURE_AND_MIGRATION_PLAN.md)。下一阶段[P6](phase-06-math-kernel.md)。
+状态：P5-A已完成（API24验收）；P5-B已完成（API24验收）；P5-C已完成（2026-11-13；C3/C4在API37真机，用户接受代替API24出口）。前置为[P4历史检查点](phase-04-document-save.md)，其保存架构存在已识别的职责偏差，必须先完成P5-A。依据：[目标一致性审查](reviews/2026-11-08-goal-alignment.md)、[宿主架构](../../lava_note/docs/ARCHITECTURE_AND_MIGRATION_PLAN.md)。下一阶段[P6](phase-06-math-kernel.md)。
 
 目标：lava_note负责数学工作区/embed全部UI与全部存储；插件只用Symja Core计算；API只传输计算输入/结果；精确结果是本阶段先行门槛，不等到全量迁移后再补。
 
@@ -69,7 +69,7 @@ P5-C出口：
 - [x] 数学源跨分支共享、placement属于branch，复制页面ID正确重映射；多嵌入更新、其他笔迹/图片/PDF不受损。（[C1](validation/phase-05c-c1/README.md)、[C3-4](validation/phase-05c-c3/README.md)；分屏多embed更新C3-1）
 - [x] 多页/分支、复制/删除/回收站/恢复/备份与PNG/PDF均有实际结果；精确数据重开保持，v7只读原件可恢复。（[C1](validation/phase-05c-c1/README.md)、[R2-3](validation/phase-05c-r2-3/README.md)、[C3-4](validation/phase-05c-c3/README.md)）
 - [x] 宿主生产代码与运行依赖无exp4j，插件使用Core；渲染/命中无本地公式求值，绘制线程无IPC/CAS。（[R2-1](validation/phase-05c-r2-1/README.md)、[R2-5](validation/phase-05c-r2-5/README.md)；C4边界脚本复核6个APK）
-- [ ] 仅API24运行验收；准确记录模拟器/物理笔覆盖，局部通过不称为全仓/完整产品验收。（C1–C2-R1在API24；R1真机复验起按用户2026-11-11决定只用API37真机，物理笔未验收。与C3两项API24出口一起待用户决定）
+- [x] 仅API24运行验收；准确记录模拟器/物理笔覆盖，局部通过不称为全仓/完整产品验收。（C1–C2-R1在API24；R1真机复验起按用户2026-11-11决定只用API37真机，物理笔未验收。2026-11-13用户决定：接受API37真机结果代替；未在API24设备上运行）
 
 平台：minSdk24；现有compileSdk/targetSdk37构建与目标设置保留，不维护API37专项。P6只在上述最小精确链路和生产迁移已通过后扩展能力。
 
