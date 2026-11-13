@@ -30,6 +30,16 @@ class MathScalarEvaluatorTest {
         }
     }
 
+    @Test fun fullWidthPunctuationAndDigitsReadAsAsciiAndKeepTheRawHash() {
+        val inputs = listOf("（１／３）＋1/6", "\\sqrt｛８｝", "2\u3000*\u30003")
+        val results = evaluate(*inputs.toTypedArray())
+        assertEquals(results[0].message, MathValue.rational("1", "2"), results[0].value)
+        assertEquals(results[1].message, MathResult.Status.EXACT, results[1].status)
+        assertEquals(MathValue.integer("6"), results[2].value)
+        inputs.forEachIndexed { i, input -> assertEquals(CurveBatch.hashExpression(input), results[i].inputHash) }
+        assertEquals("symja-core-3.2.0/scalar-input-3/graph-input-3", results[0].engine)
+    }
+
     @Test fun boundsAndBodiesOfFiniteSumsAreComputedByCore() {
         val results = evaluate("\\sum_{i=1}^{3}{i^2}", "\\sum_{k=\\sqrt{4}}^{4}{\\frac{1}{k}}", "\\sum_{i=4}^{2}{i}")
         results.forEach { assertEquals(it.message, MathResult.Status.EXACT, it.status) }

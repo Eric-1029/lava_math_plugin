@@ -109,7 +109,7 @@ internal object MathGraphEvaluator {
 
     /** Shared by sampling and solving so both accept exactly the same raw function dialect. */
     internal fun parseFunction(input: String, defaultVariable: String, engine: EvalEngine): ParsedFunction {
-        var body = stripDelimiters(input)
+        var body = stripDelimiters(CoreRuntime.foldFullWidth(input))
         var variableName = defaultVariable
         var orientation = GraphResult.Y_OF_X
         require(body.isNotBlank())

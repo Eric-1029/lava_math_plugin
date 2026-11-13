@@ -35,7 +35,7 @@ internal class ScalarInput(private val engine: EvalEngine) {
     fun normalizeMathExpression(rawInput: String, variableName: String = "__constant__"): String {
         require(++normalizations <= 64) { "Input nesting exceeds budget" }
         require(rawInput.length <= 16384) { "Expanded input exceeds budget" }
-        var expression = stripMathDelimiters(rawInput.trim())
+        var expression = stripMathDelimiters(CoreRuntime.foldFullWidth(rawInput).trim())
         var nesting = 0
         for (character in expression) {
             when (character) {

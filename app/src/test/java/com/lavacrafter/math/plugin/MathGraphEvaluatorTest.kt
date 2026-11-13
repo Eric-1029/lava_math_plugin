@@ -25,6 +25,15 @@ class MathGraphEvaluatorTest {
         domainMin: Double = Double.NaN, domainMax: Double = Double.NaN, budget: Int = 2000) =
         MathGraphEvaluator.evaluate(input, variable, 7, min, max, -10.0, 10.0, domainMin, domainMax, count, budget) { false }
 
+    @Test fun fullWidthEquationsAreTheSameFunctionAsTheirAsciiForm() {
+        val raw = "ｙ＝（ｘ＋１）＊２"
+        val result = graph(raw)
+        assertEquals(GraphResult.READY, result.status)
+        assertEquals(GraphResult.Y_OF_X, result.orientation)
+        assertEquals(listOf(-2.0, 0.0, 2.0, 4.0, 6.0), result.points.map { it.y })
+        assertEquals(GraphResult.hashInput(raw, "x"), result.inputHash)
+    }
+
     @Test fun equationDirectionsRawBodiesAndDefaultVariablesArePreserved() {
         listOf("x=y^2", "f(y)=y^2", "x(y)=y^2", "X ( y ) = y^2").forEach { raw ->
             val result = graph(raw)

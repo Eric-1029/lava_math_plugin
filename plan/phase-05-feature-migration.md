@@ -52,7 +52,7 @@ P5-A出口：
 
 ## P5-C：完整既有功能与v7迁移
 
-分步执行与代码审查见[P5-C实施计划](phase-05c-production-migration.md)。本阶段尚未完成，不以C1存储迁移代替生产计算切换。
+分步执行与代码审查见[P5-C实施计划](phase-05c-production-migration.md)，收尾见[C4](phase-05c-c4-closure.md)。本阶段尚未完成，不以C1存储迁移代替生产计算切换。
 
 先审查宿主实际计算消费者、真实v7模型和现有placement存储，再按api → plugin → note串行实现。P5-B的MathDocument仍是单表达式/自由点合成门槛，不能直接充当完整多页生产模型；P5-C必须保留原工作区/嵌入交互和既有数据语义，按实际需要扩展数学输入/结果，不建立插件文档格式或通用API保存框架。MathResult格式/节点集与宿主缓存格式独立演进；新数学类型不能静默返回给只协商2/1的消费者。生产入口接入还需多表达式/对象的结果归属、变量依赖、Undo/Redo与异步时效验证。
 
@@ -65,11 +65,11 @@ P5-A出口：
 
 P5-C出口：
 
-- [ ] 既有工作区/embed功能和交互通过，新链路没有独立插件编辑器/renderer。
-- [ ] 数学源跨分支共享、placement属于branch，复制页面ID正确重映射；多嵌入更新、其他笔迹/图片/PDF不受损。
-- [ ] 多页/分支、复制/删除/回收站/恢复/备份与PNG/PDF均有实际结果；精确数据重开保持，v7只读原件可恢复。
-- [ ] 宿主生产代码与运行依赖无exp4j，插件使用Core；渲染/命中无本地公式求值，绘制线程无IPC/CAS。
-- [ ] 仅API24运行验收；准确记录模拟器/物理笔覆盖，局部通过不称为全仓/完整产品验收。
+- [x] 既有工作区/embed功能和交互通过，新链路没有独立插件编辑器/renderer。（[C3](validation/phase-05c-c3/README.md)真机生产路径；[C4](validation/phase-05c-c4/README.md)修复迁移引入的界面文字、数学输入与分屏键盘并真机复验，API37）
+- [x] 数学源跨分支共享、placement属于branch，复制页面ID正确重映射；多嵌入更新、其他笔迹/图片/PDF不受损。（[C1](validation/phase-05c-c1/README.md)、[C3-4](validation/phase-05c-c3/README.md)；分屏多embed更新C3-1）
+- [x] 多页/分支、复制/删除/回收站/恢复/备份与PNG/PDF均有实际结果；精确数据重开保持，v7只读原件可恢复。（[C1](validation/phase-05c-c1/README.md)、[R2-3](validation/phase-05c-r2-3/README.md)、[C3-4](validation/phase-05c-c3/README.md)）
+- [x] 宿主生产代码与运行依赖无exp4j，插件使用Core；渲染/命中无本地公式求值，绘制线程无IPC/CAS。（[R2-1](validation/phase-05c-r2-1/README.md)、[R2-5](validation/phase-05c-r2-5/README.md)；C4边界脚本复核6个APK）
+- [ ] 仅API24运行验收；准确记录模拟器/物理笔覆盖，局部通过不称为全仓/完整产品验收。（C1–C2-R1在API24；R1真机复验起按用户2026-11-11决定只用API37真机，物理笔未验收。与C3两项API24出口一起待用户决定）
 
 平台：minSdk24；现有compileSdk/targetSdk37构建与目标设置保留，不维护API37专项。P6只在上述最小精确链路和生产迁移已通过后扩展能力。
 

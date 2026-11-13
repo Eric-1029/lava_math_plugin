@@ -12,7 +12,21 @@ import org.matheclipse.core.interfaces.IRational
 import org.matheclipse.core.interfaces.IReal
 
 internal object CoreRuntime {
-    const val ENGINE = "symja-core-3.2.0/scalar-input-2/graph-input-2"
+    const val ENGINE = "symja-core-3.2.0/scalar-input-3/graph-input-3"
+
+    /**
+     * Full-width ASCII (U+FF01..U+FF5E, as a Chinese-mode keyboard or pasted text gives brackets,
+     * commas and digits) and the ideographic space read as their ASCII forms. Only the interpretation
+     * changes: the raw input, and the hash results are matched by, stay as typed.
+     */
+    fun foldFullWidth(input: String): String {
+        if (input.none { it in '\uFF01'..'\uFF5E' || it == '\u3000' }) return input
+        return buildString(input.length) {
+            input.forEach { c ->
+                append(when (c) { in '\uFF01'..'\uFF5E' -> c - 0xFEE0; '\u3000' -> ' '; else -> c })
+            }
+        }
+    }
     private val initialized by lazy {
         Config.DISABLE_JMX = true
         Config.MAX_INPUT_LEAVES = 512
