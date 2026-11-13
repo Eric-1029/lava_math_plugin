@@ -33,7 +33,8 @@ class MathPluginService : Service() {
         val maxValue: Double, val domainMin: Double, val domainMax: Double, val count: Int)
     private data class Request(val generation: Long, val revision: Long, val expression: String,
         val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0, val inputs: Array<String>? = null,
-        val graph: Graph? = null, val solve: ByteArray? = null, val geometry: ByteArray? = null)
+        val graph: Graph? = null, val solve: ByteArray? = null, val geometry: ByteArray? = null,
+        val analyzeVariable: String? = null)
 
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
@@ -112,6 +113,15 @@ class MathPluginService : Service() {
             enqueue(session, session.exact, Request(generation, sourceRevision, "", output, budgetMillis = budgetMillis,
                 geometry = request.copyOf()))
         }
+        override fun analyzeGraph(id: String, generation: Long, sourceRevision: Long, input: String, defaultVariable: String,
+            budgetMillis: Int, output: ParcelFileDescriptor) {
+            caller()
+            val session = sessions[id]
+            if (session == null) { output.close(); return }
+            // Exact lane: exact conditions and holes, reported through onExactEvaluated.
+            enqueue(session, session.exact, Request(generation, sourceRevision, input, output, budgetMillis = budgetMillis,
+                analyzeVariable = defaultVariable))
+        }
         override fun closeSession(id: String) { caller(); close(id) }
     }
     private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
@@ -142,14 +152,17 @@ class MathPluginService : Service() {
             var error = ""
             try {
                 require(OsConstants.S_ISREG(Os.fstat(request.output.fileDescriptor).st_mode)) { "Output must be a regular host file" }
-                require(request.expression.length <= (if (request.graph != null) MathProtocol.MAX_INPUT_CHARS else MathProtocol.MAX_EXPRESSION_CHARS) && request.revision >= 0)
+                require(request.expression.length <= (if (request.graph != null || request.analyzeVariable != null) MathProtocol.MAX_INPUT_CHARS else MathProtocol.MAX_EXPRESSION_CHARS) && request.revision >= 0)
                 val canceled = { session.closed || lane.generation != request.generation }
                 ParcelFileDescriptor.AutoCloseOutputStream(request.output).use { output ->
                     val plot = request.plot
                     val graph = request.graph
                     val solve = request.solve
                     val geometry = request.geometry
-                    if (geometry != null) {
+                    val analyzeVariable = request.analyzeVariable
+                    if (analyzeVariable != null) {
+                        MathGraphAnalyzer.analyze(request.expression, analyzeVariable, request.revision, request.budgetMillis, canceled).write(output)
+                    } else if (geometry != null) {
                         require(geometry.size <= GeometryEval.MAX_REQUEST_BYTES && request.budgetMillis in 0..2000) { "Invalid geometry request" }
                         MathGeometryEvaluator.evaluate(GeometryEval.Request.decode(geometry), request.revision, request.budgetMillis, canceled).write(output)
                     } else if (solve != null) {

@@ -12,7 +12,7 @@ import org.matheclipse.core.interfaces.IRational
 import org.matheclipse.core.interfaces.IReal
 
 internal object CoreRuntime {
-    const val ENGINE = "symja-core-3.2.0/scalar-input-5/graph-input-3"
+    const val ENGINE = "symja-core-3.2.0/scalar-input-5/graph-input-3/analysis-1"
 
     /**
      * Full-width ASCII (U+FF01..U+FF5E, as a Chinese-mode keyboard or pasted text gives brackets,
@@ -37,6 +37,8 @@ internal object CoreRuntime {
             Arithmetic.initialize(); PredicateQ.initialize(); AttributeFunctions.initialize()
             ConstantDefinitions.initialize(); ExpTrigsFunctions.initialize()
             IntegerFunctions.initialize(); BooleanFunctions.initialize()
+            // P6-3 function analysis: Together/Cancel/Numerator, PolynomialQ/Exponent/CoefficientList, Roots.
+            Algebra.initialize(); PolynomialFunctions.initialize(); RootsFunctions.initialize()
             org.matheclipse.core.reflection.system.rules.AbsRules.RULES
             org.matheclipse.core.reflection.system.rules.PowerRules.RULES
             org.matheclipse.core.reflection.system.rules.LogRules.RULES
