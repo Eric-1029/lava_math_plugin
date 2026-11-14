@@ -109,6 +109,8 @@ internal object MathGraphAnalyzer {
                         else if (e < 0) excluded += realRoots(base) ?: run { complete = false; emptyList() }
                     }
                     S.Sqrt -> positive(node.get(1), strict = false)
+                    // An odd-order real root (\\sqrt[3]{x}) is defined everywhere; an even one needs a non-negative radicand.
+                    S.Surd -> if ((num(node.get(2))?.toInt() ?: 0) % 2 == 0) positive(node.get(1), strict = false)
                     S.Log -> if (node.size() == 2) positive(node.get(1), strict = true) else {
                         if (depends(node.get(1))) complete = false
                         positive(node.get(2), strict = true)

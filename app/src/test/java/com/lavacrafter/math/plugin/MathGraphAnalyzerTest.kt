@@ -64,6 +64,7 @@ class MathGraphAnalyzerTest {
         assertFalse(analyze("1/sin(x)").complete)
         assertFalse(analyze("sqrt(x^2-1)").complete)
         // Everywhere defined.
+        assertTrue(analyze("y=\\sqrt[3]{x}").let { it.complete && it.conditions.isEmpty() })
         assertTrue(analyze("x^2+sin(x)").let { it.complete && it.conditions.isEmpty() && it.holes.isEmpty() })
     }
 }
