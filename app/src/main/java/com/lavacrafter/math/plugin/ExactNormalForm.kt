@@ -17,6 +17,20 @@ internal object ExactNormalForm {
     private const val MAX_TERMS = 16
     private const val MAX_POWER = 16
     private val TRIAL_LIMIT = BigInteger.valueOf(1_000_000)
+    // BigInteger's TWO constant and sqrt() are API 33; the plugin runs from API 24.
+    private val TWO = BigInteger.valueOf(2)
+
+    /** ⌊√n⌋ for n ≥ 0 by Newton's method. */
+    internal fun isqrt(n: BigInteger): BigInteger {
+        require(n.signum() >= 0)
+        if (n.signum() == 0) return n
+        var x = BigInteger.ONE.shiftLeft((n.bitLength() + 1) / 2)
+        while (true) {
+            val next = (x + n / x).shiftRight(1)
+            if (next >= x) return x
+            x = next
+        }
+    }
 
     fun normalize(value: MathValue): MathValue {
         val normalized = runCatching { rewrite(value) }.getOrNull() ?: return value
@@ -166,7 +180,7 @@ internal object ExactNormalForm {
                 val d = a * a + -(b * b * Q(c, BigInteger.ONE))
                 val root = rationalSqrt(d)
                 if (root != null && a.signum() > 0) {
-                    val half = Q(BigInteger.ONE, BigInteger.TWO)
+                    val half = Q(BigInteger.ONE, TWO)
                     val x = rational((a + root) * half).sqrt()
                     val y = rational((a + -root) * half).sqrt()
                     if (x != null && y != null) return x.plus(if (b.signum() < 0) y.times(rational(-Q.ONE))!! else y)
@@ -229,21 +243,21 @@ internal object ExactNormalForm {
     private fun squareFree(n: BigInteger): Pair<BigInteger, BigInteger>? {
         if (n.signum() <= 0 || n.toString().length > MAX_DIGITS) return null
         var rest = n; var outside = BigInteger.ONE; var inside = BigInteger.ONE
-        var p = BigInteger.TWO
+        var p = TWO
         while (p <= TRIAL_LIMIT && p * p <= rest) {
             var count = 0
             while (rest.mod(p).signum() == 0) { rest /= p; count++ }
             outside *= p.pow(count / 2); if (count % 2 == 1) inside *= p
-            p = if (p == BigInteger.TWO) BigInteger.valueOf(3) else p + BigInteger.TWO
+            p = if (p == TWO) BigInteger.valueOf(3) else p + TWO
         }
-        val root = rest.sqrt()
+        val root = isqrt(rest)
         if (root * root == rest) outside *= root else inside *= rest
         return outside to inside
     }
 
     private fun rationalSqrt(q: Q): Q? {
         if (q.signum() < 0) return null
-        val n = q.num.sqrt(); val d = q.den.sqrt()
+        val n = isqrt(q.num); val d = isqrt(q.den)
         return if (n * n == q.num && d * d == q.den) Q(n, d) else null
     }
 }

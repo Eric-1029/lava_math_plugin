@@ -5,6 +5,7 @@ import com.lavacrafter.plugin.math.GraphResult
 import com.lavacrafter.plugin.math.MathValue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
@@ -19,6 +20,30 @@ class MathGraphAnalyzerTest {
     }
     private fun GraphAnalysis.text() = conditions.map { "${it.relation}:${it.bound}" }
     private fun int(n: String) = MathValue.integer(n)
+
+    /** P6-4: the analysis keeps to its budget and stops when superseded, without partial results. */
+    @Test fun budgetAndCancellationAreHonoured() {
+        val none = MathGraphAnalyzer.analyze("y=(x^2-1)/(x-1)", "x", 1, 0) { false }
+        assertEquals(GraphAnalysis.TIMEOUT, none.status)
+        assertTrue(none.conditions.isEmpty() && none.holes.isEmpty() && !none.complete)
+        assertThrows(java.util.concurrent.CancellationException::class.java) {
+            MathGraphAnalyzer.analyze("y=(x^2-1)/(x-1)", "x", 1, 2000) { true }
+        }
+        // Superseded part-way: the first budget check passes, a later one sees the cancellation.
+        var checks = 0
+        assertThrows(java.util.concurrent.CancellationException::class.java) {
+            MathGraphAnalyzer.analyze("y=\\frac{x+2}{x^2-4}", "x", 1, 2000) { ++checks > 3 }
+        }
+        // A tight budget ends as TIMEOUT (or finishes in time), never past the budget by much
+        // (Core is initialized first: initialization is outside the budget).
+        CoreRuntime.initialize()
+        val started = System.nanoTime()
+        val tight = MathGraphAnalyzer.analyze("y=\\frac{1}{x^4-10x^2+1}+\\frac{x^2-1}{x-1}", "x", 1, 1) { false }
+        assertTrue(tight.status == GraphAnalysis.TIMEOUT || tight.status == GraphAnalysis.READY)
+        assertTrue((System.nanoTime() - started) / 1_000_000 < 1000)
+        // The analyzer is usable afterwards.
+        assertEquals(GraphAnalysis.READY, analyze("y=(x^2-1)/(x-1)").status)
+    }
 
     @Test fun aRemovableHoleHasItsExactPointAndCondition() {
         val a = analyze("y=(x^2-1)/(x-1)")

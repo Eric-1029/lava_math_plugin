@@ -202,7 +202,10 @@ class MathPluginService : Service() {
         io.execute { CoreRuntime.initialize() }
     }
     override fun onDestroy() {
-        synchronized(sessions) { destroyed = true; sessions.keys.toList().forEach(::close) }
+        // closeSession and binder death remove sessions on other threads without this lock. Kotlin's
+        // toList() reads size() and then iterates, so a removal in between threw NoSuchElementException
+        // and crashed the process while the system stopped the service; ArrayList copies via toArray().
+        synchronized(sessions) { destroyed = true; ArrayList(sessions.keys).forEach(::close) }
         io.shutdown()
         super.onDestroy()
     }

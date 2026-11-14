@@ -1,0 +1,62 @@
+[
+ {
+  "test": "@install-plugin=/tmp/claude-1000/-home-eric-lava-StudioProjects/7d65b25d-10c6-4d97-81df-c38cf5403368/scratchpad/base/lava_math_plugin/app/build/outputs/apk/debug/app-debug.apk",
+  "passed": true,
+  "seconds": 0.7
+ },
+ {
+  "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+  "passed": true,
+  "seconds": 82.7
+ },
+ {
+  "test": "@install-plugin",
+  "passed": true,
+  "seconds": 0.7
+ },
+ {
+  "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+  "passed": true,
+  "seconds": 84.3
+ },
+ {
+  "test": "@install-plugin=/tmp/claude-1000/-home-eric-lava-StudioProjects/7d65b25d-10c6-4d97-81df-c38cf5403368/scratchpad/base/lava_math_plugin/app/build/outputs/apk/debug/app-debug.apk",
+  "passed": true,
+  "seconds": 0.7
+ },
+ {
+  "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+  "passed": true,
+  "seconds": 83.4
+ },
+ {
+  "test": "@install-plugin",
+  "passed": true,
+  "seconds": 0.6
+ },
+ {
+  "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+  "passed": true,
+  "seconds": 88.3
+ },
+ {
+  "test": "@install-plugin=/tmp/claude-1000/-home-eric-lava-StudioProjects/7d65b25d-10c6-4d97-81df-c38cf5403368/scratchpad/base/lava_math_plugin/app/build/outputs/apk/debug/app-debug.apk",
+  "passed": true,
+  "seconds": 0.7
+ },
+ {
+  "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+  "passed": true,
+  "seconds": 93.5
+ },
+ {
+  "test": "@install-plugin",
+  "passed": true,
+  "seconds": 0.7
+ },
+ {
+  "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+  "passed": true,
+  "seconds": 101.0
+ }
+]

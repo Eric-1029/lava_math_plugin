@@ -19,6 +19,15 @@ class ExactNormalFormTest {
         assertEquals(it.message, MathResult.Status.EXACT, it.status)
     }
 
+    /** P6-4: the integer square root used in place of BigInteger.sqrt() (API 33; the plugin runs from API 24). */
+    @Test fun integerSquareRootMatchesTheJdkOnLargeValues() {
+        val random = java.util.Random(7)
+        val values = (0L..300L).map(java.math.BigInteger::valueOf) +
+            List(300) { java.math.BigInteger(1 + random.nextInt(660), random) } +
+            listOf(java.math.BigInteger.TEN.pow(199), java.math.BigInteger.TEN.pow(200) - java.math.BigInteger.ONE)
+        for (n in values) assertEquals(n.toString(), n.sqrt(), ExactNormalForm.isqrt(n))
+    }
+
     @Test fun denominatorsAreRationalized() {
         val r = exact("1/sqrt(2)", "\\frac{1}{1+\\sqrt{2}}", "\\frac{3}{\\sqrt{12}}", "\\frac{1}{\\sqrt{2}+\\sqrt{3}}")
         assertEquals(times(rat(1, 2), sqrt(2)), r[0].value)                 // √2/2
