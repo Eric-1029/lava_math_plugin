@@ -107,3 +107,5 @@ C2-R1已通过[实时消费者与联合验收](validation/phase-05c-r1-live/READ
 2026-11-13：[P6-3函数定义域、空洞与条件](validation/phase-06-3/README.md)：math能力2/6、制品0.10.0-poc.1追加`analyzeGraph`/`GraphAnalysis1`；插件用Core求实数域条件与可去空洞的精确坐标，宿主在数学页、画布embed与导出上画空心圆和条件，数学页悬停预览空洞坐标，函数设置列出定义域与空洞；源格式v9不变，无2/6插件时不显示。JVM 20/43/2260、边界脚本、真机44步通过。下一步P6-4回归与性能。
 
 2026-11-13：[P6-4回归与性能](validation/phase-06-4/README.md)：三仓库clean构建，JVM 20/45/2261、lint（插件0错误，宿主仍4个既有错误）、边界脚本、真机联合组44步（83项+3次预期进程死亡）通过。R2-5/C4没有性能数字，改为同机A/B（P6前插件对当前插件）：采样吞吐与内存在噪声内，冷启动+3–4%，精确lane约+1ms/项，APK +14KB/+18KB。修正插件服务停止时崩溃（`onDestroy`并发复制会话）、P6-2在API24–32上因API33专有`BigInteger`方法静默失效、P6-3分析串行拖慢首帧（冷缓存8个函数+98ms→+15ms）。P6完成，下一阶段[P7](phase-07-sampling-solver.md)。
+
+2026-11-13：P7开始。[P7计划](phase-07-sampling-solver.md)按代码与采样探测重写为P7-A自适应采样与piecewise、P7-B参数/极坐标/隐式曲线（需新能力与宿主新对象，开始前需用户确认入口与源表示）、P7-C求导/方程组/依赖（依赖失去定义时当前被删除）。[P7-A](validation/phase-07-a/README.md)：插件在请求点数内自适应放点，跳跃/极点断开（`floor(x)`无竖线）、端点准确、振荡画带；`\begin{cases}`输入；engine `scalar-input-6/graph-input-4/analysis-2`，契约不变，宿主只改预览。JVM 51/2262、边界脚本、真机46步（85项+3次预期死亡）通过；采样代价+8–12%。

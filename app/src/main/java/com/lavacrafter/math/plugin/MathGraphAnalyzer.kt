@@ -97,6 +97,8 @@ internal object MathGraphAnalyzer {
 
             fun visit(node: IExpr) {
                 if (node !is IAST) return
+                // A piece's restrictions hold only where its condition does: not expressed (P7-A).
+                if (node.head() == S.Piecewise) { complete = false; return }
                 for (i in 1 until node.size()) visit(node.get(i))
                 if (!depends(node)) return
                 when (node.head()) {

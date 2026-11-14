@@ -47,6 +47,7 @@ internal class ScalarInput(private val engine: EvalEngine) {
         if (expression.isEmpty()) {
             return "0"
         }
+        piecewise(expression, variableName)?.let { return it }
 
         expression = replaceLatexOperatorNames(expression)
         expression = replaceLatexAbsoluteValue(expression)
@@ -86,6 +87,58 @@ internal class ScalarInput(private val engine: EvalEngine) {
         expression = Regex("[A-Za-z_][A-Za-z0-9_]*").replace(expression) { aliases[it.value] ?: it.value }
         require(expression.length <= 16384) { "Expanded input exceeds budget" }
         return expression.ifBlank { "0" }
+    }
+
+    /**
+     * P7-A: a whole-input `\begin{cases} value & condition \\ … \end{cases}` as Core
+     * `Piecewise({{value, condition}, …}, default)`. Conditions are comparisons (`<`, `\le`, `≥`, …),
+     * possibly chained (`0 \le x < 1`) or joined by `\land`/`and`/`,`; a last row `otherwise`/`else`
+     * is the default. Without one the function is undefined where no condition holds (not 0).
+     */
+    private fun piecewise(expression: String, variableName: String): String? {
+        val match = Regex("^\\\\begin\\{cases\\}(.*)\\\\end\\{cases\\}$", RegexOption.DOT_MATCHES_ALL).find(expression) ?: return null
+        val rows = match.groupValues[1].split("\\\\").map { it.trim() }.filter { it.isNotEmpty() }
+        require(rows.size in 1..16) { "Piecewise row budget exceeded" }
+        val cases = mutableListOf<String>()
+        var default = "Indeterminate"
+        rows.forEachIndexed { index, row ->
+            val amp = row.indexOf('&')
+            require(amp > 0) { "Piecewise row needs a condition" }
+            val value = normalizeMathExpression(row.substring(0, amp), variableName)
+            val condition = Regex("\\\\(text|mathrm|textrm)\\{([^{}]*)\\}").replace(row.substring(amp + 1)) { it.groupValues[2] }
+                .trim().removePrefix("if").removePrefix("for").trim()
+            if (condition.lowercase() in setOf("otherwise", "else", "sonst")) {
+                require(index == rows.lastIndex) { "Only the last piecewise row may be otherwise" }
+                default = value
+            } else cases += "{$value,${condition(condition, variableName)}}"
+        }
+        require(cases.isNotEmpty()) { "Piecewise needs a condition" }
+        return "Piecewise({${cases.joinToString(",")}},$default)"
+    }
+
+    private fun condition(text: String, variableName: String): String {
+        var normalized = text.replace("≤", "<=").replace("≥", ">=")
+        // Whole macro names only: \le must not match inside \left.
+        for ((macro, to) in listOf("leqslant" to "<=", "geqslant" to ">=", "leq" to "<=", "geq" to ">=", "le" to "<=", "ge" to ">=",
+            "lt" to "<", "gt" to ">", "land" to ",", "wedge" to ","))
+            normalized = Regex("\\\\$macro(?![A-Za-z])").replace(normalized, to)
+        normalized = Regex("(?i)\\band\\b").replace(normalized, ",")
+        // Conditions are joined by top-level commas only (\min(x,1) keeps its own).
+        val parts = mutableListOf<String>(); var depth = 0; var start = 0
+        normalized.forEachIndexed { i, ch ->
+            when (ch) { '(', '{', '[' -> depth++; ')', '}', ']' -> depth--; ',' -> if (depth == 0) { parts += normalized.substring(start, i); start = i + 1 } }
+        }
+        parts += normalized.substring(start)
+        parts.replaceAll { it.trim() }; parts.removeAll { it.isEmpty() }
+        require(parts.size in 1..4) { "Piecewise condition budget exceeded" }
+        val comparisons = parts.flatMap { part ->
+            val pieces = Regex("<=|>=|<|>").split(part)
+            val operators = Regex("<=|>=|<|>").findAll(part).map { it.value }.toList()
+            require(operators.size in 1..2 && pieces.size == operators.size + 1) { "Unsupported piecewise condition" }
+            val operands = pieces.map { normalizeMathExpression(it, variableName) }
+            operators.indices.map { "(${operands[it]})${operators[it]}(${operands[it + 1]})" }
+        }
+        return if (comparisons.size == 1) comparisons.single() else "And(${comparisons.joinToString(",")})"
     }
 
     private fun stripMathDelimiters(input: String): String {

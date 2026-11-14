@@ -12,7 +12,7 @@ import org.matheclipse.core.interfaces.IRational
 import org.matheclipse.core.interfaces.IReal
 
 internal object CoreRuntime {
-    const val ENGINE = "symja-core-3.2.0/scalar-input-5/graph-input-3/analysis-1"
+    const val ENGINE = "symja-core-3.2.0/scalar-input-6/graph-input-4/analysis-2"
 
     /**
      * Full-width ASCII (U+FF01..U+FF5E, as a Chinese-mode keyboard or pasted text gives brackets,
@@ -39,6 +39,8 @@ internal object CoreRuntime {
             IntegerFunctions.initialize(); BooleanFunctions.initialize()
             // P6-3 function analysis: Together/Cancel/Numerator, PolynomialQ/Exponent/CoefficientList, Roots.
             Algebra.initialize(); PolynomialFunctions.initialize(); RootsFunctions.initialize()
+            // P7-A piecewise functions.
+            PiecewiseFunctions.initialize()
             org.matheclipse.core.reflection.system.rules.AbsRules.RULES
             org.matheclipse.core.reflection.system.rules.PowerRules.RULES
             org.matheclipse.core.reflection.system.rules.LogRules.RULES
@@ -53,11 +55,26 @@ internal object CoreRuntime {
         F.initSymja()
     }
     fun initialize() { initialized }
+    /** Heads of a piecewise function: rows are {value, condition} lists of comparisons joined by And. */
+    private val PIECEWISE = setOf(S.Piecewise, S.List, S.Less, S.LessEqual, S.Greater, S.GreaterEqual, S.And)
     fun validate(expr: IExpr, variable: IExpr, depth: Int = 0, extended: Boolean = false) {
         require(depth <= 32) { "Expression too deep" }
         if (expr.isNumber || expr == variable || expr == S.Pi || expr == S.E) return
+        // P7-A piecewise functions: the default value and an always-true condition.
+        if (extended && (expr == S.True || expr == S.Indeterminate)) return
         require(expr.isAST) { "Unsupported symbol: $expr" }
         val ast = expr as IAST
+        if (extended && ast.head() in PIECEWISE) {
+            val n = ast.size() - 1
+            require(when (ast.head()) {
+                S.Piecewise -> n in 1..2
+                S.List -> n in 1..16
+                S.And -> n in 2..8
+                else -> n == 2
+            }) { "Invalid piecewise arity" }
+            for (i in 1 until ast.size()) validate(ast.get(i), variable, depth + 1, extended)
+            return
+        }
         val basic = setOf(S.Plus, S.Times, S.Power, S.Sin, S.Cos, S.Tan, S.Exp, S.Log, S.Abs, S.Sqrt)
         val scalar = setOf(S.ArcSin, S.ArcCos, S.ArcTan, S.Sinh, S.Cosh, S.Tanh, S.Sec, S.Csc, S.Cot,
             S.Floor, S.Ceiling, S.Round, S.Min, S.Max, S.Surd)

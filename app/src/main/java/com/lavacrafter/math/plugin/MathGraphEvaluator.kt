@@ -11,7 +11,6 @@ import org.matheclipse.core.interfaces.IExpr
 import org.matheclipse.core.interfaces.ISymbol
 import java.util.concurrent.CancellationException
 import java.util.concurrent.TimeoutException
-import kotlin.math.abs
 
 internal object MathGraphEvaluator {
     fun evaluate(input: String, defaultVariable: String, revision: Long, minAxis: Double, maxAxis: Double,
@@ -59,6 +58,9 @@ internal object MathGraphEvaluator {
             }
             fun collectDenominators(node: IExpr) {
                 if (node !is IAST) return
+                // A denominator inside one piece applies only where that piece is chosen; the sampler's
+                // continuity check finds its poles.
+                if (node.head() == org.matheclipse.core.expression.S.Piecewise) return
                 if (node.head() == org.matheclipse.core.expression.S.Power && !containsVariable(node.get(2)) &&
                     runCatching { engine.evalDouble(node.get(2)) < 0 }.getOrDefault(false)) denominatorFactors(node.get(1))
                 for (i in 1 until node.size()) collectDenominators(node.get(i))
@@ -72,25 +74,19 @@ internal object MathGraphEvaluator {
                 if ((!domainMin.isNaN() && axis < domainMin) || (!domainMax.isNaN() && axis > domainMax)) return Double.NaN
                 return evaluator.value(axis).takeIf(Double::isFinite) ?: Double.NaN
             }
+            // P7-A: positions chosen where they matter on screen (same count as requested); the
+            // denominator guard still breaks a connection where a denominator is zero or changes sign.
+            val forced = listOf(domainMin, domainMax).filter { !it.isNaN() }
+            val sampled = AdaptiveSampler(::value, minAxis, maxAxis, minValue, maxValue, count, forced).sample()
             val points = ArrayList<CurveBatch.Point>(count)
-            val span = maxValue - minValue
             var previousDomain = emptyList<Double>()
-            repeat(count) { index ->
-                val axis = if (index == count - 1) maxAxis else minAxis + (maxAxis - minAxis) * index / (count - 1)
-                val dependent = value(axis)
-                val domain = domainValues(axis)
-                val previous = points.lastOrNull()
-                var connected = previous != null && previous.y.isFinite() && dependent.isFinite()
-                if (connected) connected = domain.indices.all { i ->
+            for (point in sampled) {
+                val domain = domainValues(point.x)
+                val connected = point.connected && domain.indices.all { i ->
                     val before = previousDomain[i]; val after = domain[i]
                     before.isFinite() && after.isFinite() && before != 0.0 && after != 0.0 && ((before < 0) == (after < 0))
                 }
-                if (connected) {
-                    val midpoint = value(previous!!.x + (axis - previous.x) * .5)
-                    connected = midpoint.isFinite() && abs(dependent - previous.y) <= span * 1.5 &&
-                        abs(midpoint - (previous.y * .5 + dependent * .5)) <= span * .5
-                }
-                points += CurveBatch.Point(axis, dependent, connected)
+                points += CurveBatch.Point(point.x, point.y, connected)
                 previousDomain = domain
             }
             checkBudget()
@@ -104,8 +100,26 @@ internal object MathGraphEvaluator {
         } finally { EvalEngine.remove() }
     }
 
+    internal fun interface RealFunction { fun value(x: Double): Double }
+
     internal class ParsedFunction(val body: String, val variableName: String, val orientation: Int,
-        val variable: ISymbol, val parsed: IExpr, val evaluator: UnaryNumerical)
+        val variable: ISymbol, val parsed: IExpr, val evaluator: RealFunction)
+
+    private fun hasPiecewise(node: IExpr): Boolean =
+        node is IAST && (node.head() == org.matheclipse.core.expression.S.Piecewise || (1 until node.size()).any { hasPiecewise(node.get(it)) })
+
+    /**
+     * UnaryNumerical, except for piecewise functions: this Core does not decide a comparison of
+     * machine reals (`-2.0<1` stays unevaluated), so Piecewise would never choose a row. The engine's
+     * double evaluator decides them; where no row holds (the Indeterminate default) the value is NaN.
+     */
+    private fun evaluatorFor(parsed: IExpr, variable: ISymbol, engine: EvalEngine): RealFunction {
+        if (!hasPiecewise(parsed)) return UnaryNumerical(parsed, variable, false, false, engine).let { u -> RealFunction { u.value(it) } }
+        return RealFunction { x ->
+            try { engine.evalDouble(parsed.replaceAll(F.Rule(variable, F.num(x))).orElse(parsed)) }
+            catch (_: org.matheclipse.core.eval.exception.ArgumentTypeException) { Double.NaN }
+        }
+    }
 
     /** Shared by sampling and solving so both accept exactly the same raw function dialect. */
     internal fun parseFunction(input: String, defaultVariable: String, engine: EvalEngine): ParsedFunction {
@@ -135,7 +149,7 @@ internal object MathGraphEvaluator {
         }
         guardConstants(parsed)
         // Keep the unevaluated tree: simplifying first would erase removable domain holes.
-        return ParsedFunction(body, variableName, orientation, variable, parsed, UnaryNumerical(parsed, variable, false, false, engine))
+        return ParsedFunction(body, variableName, orientation, variable, parsed, evaluatorFor(parsed, variable, engine))
     }
 
     private fun stripDelimiters(input: String): String {
