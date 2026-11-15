@@ -12,7 +12,7 @@ import org.matheclipse.core.interfaces.IRational
 import org.matheclipse.core.interfaces.IReal
 
 internal object CoreRuntime {
-    const val ENGINE = "symja-core-3.2.0/scalar-input-6/graph-input-4/analysis-2"
+    const val ENGINE = "symja-core-3.2.0/scalar-input-6/graph-input-4/analysis-2/curve-1"
 
     /**
      * Full-width ASCII (U+FF01..U+FF5E, as a Chinese-mode keyboard or pasted text gives brackets,
@@ -57,9 +57,10 @@ internal object CoreRuntime {
     fun initialize() { initialized }
     /** Heads of a piecewise function: rows are {value, condition} lists of comparisons joined by And. */
     private val PIECEWISE = setOf(S.Piecewise, S.List, S.Less, S.LessEqual, S.Greater, S.GreaterEqual, S.And)
-    fun validate(expr: IExpr, variable: IExpr, depth: Int = 0, extended: Boolean = false) {
+    /** [others]: further variables (P7-B3 implicit curves have x and y). */
+    fun validate(expr: IExpr, variable: IExpr, depth: Int = 0, extended: Boolean = false, others: Set<IExpr> = emptySet()) {
         require(depth <= 32) { "Expression too deep" }
-        if (expr.isNumber || expr == variable || expr == S.Pi || expr == S.E) return
+        if (expr.isNumber || expr == variable || expr in others || expr == S.Pi || expr == S.E) return
         // P7-A piecewise functions: the default value and an always-true condition.
         if (extended && (expr == S.True || expr == S.Indeterminate)) return
         require(expr.isAST) { "Unsupported symbol: $expr" }
@@ -72,7 +73,7 @@ internal object CoreRuntime {
                 S.And -> n in 2..8
                 else -> n == 2
             }) { "Invalid piecewise arity" }
-            for (i in 1 until ast.size()) validate(ast.get(i), variable, depth + 1, extended)
+            for (i in 1 until ast.size()) validate(ast.get(i), variable, depth + 1, extended, others)
             return
         }
         val basic = setOf(S.Plus, S.Times, S.Power, S.Sin, S.Cos, S.Tan, S.Exp, S.Log, S.Abs, S.Sqrt)
@@ -89,7 +90,7 @@ internal object CoreRuntime {
             S.Log -> n in 1..2
             else -> n == 1
         }) { "Invalid function arity" }
-        for (i in 1 until ast.size()) validate(ast.get(i), variable, depth + 1, extended)
+        for (i in 1 until ast.size()) validate(ast.get(i), variable, depth + 1, extended, others)
     }
     fun guardExactPowers(node: IExpr, allowInexact: Boolean = false, engine: org.matheclipse.core.eval.EvalEngine? = null) {
         if (node is IAST) {

@@ -1,0 +1,10 @@
+(\cos(t), \sin(t))	uncovered=0.14px	overdraw=0.01px	points=256	14ms
+(3\sin(3t), 3\sin(4t))	uncovered=0.43px	overdraw=0.41px	points=256	13ms
+r = 1 + \cos(\theta)	uncovered=0.24px	overdraw=0.02px	points=256	5ms
+r=3\cos(4\theta)	uncovered=0.41px	overdraw=0.39px	points=256	4ms
+r(\theta)=\frac{\theta}{4}	uncovered=0.34px	overdraw=0.31px	points=264	4ms
+x^2+y^2=4	uncovered=0.24px	overdraw=0.04px	points=269	120ms
+x^2-y^2=1	uncovered=0.25px	overdraw=0.05px	points=465	85ms
+x^3+y^3=3xy	uncovered=0.36px	overdraw=0.26px	points=348	92ms
+y=\frac{1}{x}	uncovered=0.23px	overdraw=0.09px	points=256	55ms
+(\tan(t), t)	uncovered=0.13px	overdraw=0.04px	points=310	3ms

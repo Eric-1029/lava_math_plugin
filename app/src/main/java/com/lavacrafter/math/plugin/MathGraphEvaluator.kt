@@ -105,7 +105,7 @@ internal object MathGraphEvaluator {
     internal class ParsedFunction(val body: String, val variableName: String, val orientation: Int,
         val variable: ISymbol, val parsed: IExpr, val evaluator: RealFunction)
 
-    private fun hasPiecewise(node: IExpr): Boolean =
+    internal fun hasPiecewise(node: IExpr): Boolean =
         node is IAST && (node.head() == org.matheclipse.core.expression.S.Piecewise || (1 until node.size()).any { hasPiecewise(node.get(it)) })
 
     /**
@@ -113,7 +113,7 @@ internal object MathGraphEvaluator {
      * machine reals (`-2.0<1` stays unevaluated), so Piecewise would never choose a row. The engine's
      * double evaluator decides them; where no row holds (the Indeterminate default) the value is NaN.
      */
-    private fun evaluatorFor(parsed: IExpr, variable: ISymbol, engine: EvalEngine): RealFunction {
+    internal fun evaluatorFor(parsed: IExpr, variable: ISymbol, engine: EvalEngine): RealFunction {
         if (!hasPiecewise(parsed)) return UnaryNumerical(parsed, variable, false, false, engine).let { u -> RealFunction { u.value(it) } }
         return RealFunction { x ->
             try { engine.evalDouble(parsed.replaceAll(F.Rule(variable, F.num(x))).orElse(parsed)) }

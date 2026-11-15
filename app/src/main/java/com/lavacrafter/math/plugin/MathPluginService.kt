@@ -31,10 +31,12 @@ class MathPluginService : Service() {
     private data class Plot(val minX: Double, val maxX: Double, val minY: Double, val maxY: Double, val count: Int)
     private data class Graph(val variable: String, val minAxis: Double, val maxAxis: Double, val minValue: Double,
         val maxValue: Double, val domainMin: Double, val domainMax: Double, val count: Int)
+    private data class Curve(val parameterMin: Double, val parameterMax: Double, val minX: Double, val maxX: Double,
+        val minY: Double, val maxY: Double, val unitsPerPixelX: Double, val unitsPerPixelY: Double, val maxPoints: Int)
     private data class Request(val generation: Long, val revision: Long, val expression: String,
         val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0, val inputs: Array<String>? = null,
         val graph: Graph? = null, val solve: ByteArray? = null, val geometry: ByteArray? = null,
-        val analyzeVariable: String? = null)
+        val analyzeVariable: String? = null, val curve: Curve? = null)
 
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
@@ -122,6 +124,16 @@ class MathPluginService : Service() {
             enqueue(session, session.exact, Request(generation, sourceRevision, input, output, budgetMillis = budgetMillis,
                 analyzeVariable = defaultVariable))
         }
+        override fun evaluateCurve(id: String, generation: Long, sourceRevision: Long, input: String,
+            parameterMin: Double, parameterMax: Double, minX: Double, maxX: Double, minY: Double, maxY: Double,
+            unitsPerPixelX: Double, unitsPerPixelY: Double, maxPoints: Int, budgetMillis: Int, output: ParcelFileDescriptor) {
+            caller()
+            val session = sessions[id]
+            if (session == null) { output.close(); return }
+            // Plot lane, like evaluateGraph: reported through onEvaluated, cancelled with cancel.
+            enqueue(session, session.plot, Request(generation, sourceRevision, input, output, budgetMillis = budgetMillis,
+                curve = Curve(parameterMin, parameterMax, minX, maxX, minY, maxY, unitsPerPixelX, unitsPerPixelY, maxPoints)))
+        }
         override fun closeSession(id: String) { caller(); close(id) }
     }
     private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
@@ -152,7 +164,7 @@ class MathPluginService : Service() {
             var error = ""
             try {
                 require(OsConstants.S_ISREG(Os.fstat(request.output.fileDescriptor).st_mode)) { "Output must be a regular host file" }
-                require(request.expression.length <= (if (request.graph != null || request.analyzeVariable != null) MathProtocol.MAX_INPUT_CHARS else MathProtocol.MAX_EXPRESSION_CHARS) && request.revision >= 0)
+                require(request.expression.length <= (if (request.graph != null || request.analyzeVariable != null || request.curve != null) MathProtocol.MAX_INPUT_CHARS else MathProtocol.MAX_EXPRESSION_CHARS) && request.revision >= 0)
                 val canceled = { session.closed || lane.generation != request.generation }
                 ParcelFileDescriptor.AutoCloseOutputStream(request.output).use { output ->
                     val plot = request.plot
@@ -160,7 +172,12 @@ class MathPluginService : Service() {
                     val solve = request.solve
                     val geometry = request.geometry
                     val analyzeVariable = request.analyzeVariable
-                    if (analyzeVariable != null) {
+                    val curve = request.curve
+                    if (curve != null) {
+                        MathCurveEvaluator.evaluate(request.expression, request.revision, curve.parameterMin, curve.parameterMax,
+                            curve.minX, curve.maxX, curve.minY, curve.maxY, curve.unitsPerPixelX, curve.unitsPerPixelY,
+                            curve.maxPoints, request.budgetMillis, canceled).write(output)
+                    } else if (analyzeVariable != null) {
                         MathGraphAnalyzer.analyze(request.expression, analyzeVariable, request.revision, request.budgetMillis, canceled).write(output)
                     } else if (geometry != null) {
                         require(geometry.size <= GeometryEval.MAX_REQUEST_BYTES && request.budgetMillis in 0..2000) { "Invalid geometry request" }
@@ -180,7 +197,7 @@ class MathPluginService : Service() {
             } catch (failure: Exception) { error = failure.message ?: failure.javaClass.simpleName
             } finally { runCatching { request.output.close() } }
             if (!session.closed && lane.generation == request.generation) runCatching {
-                if (request.plot == null && request.graph == null && request.solve == null) session.events.onExactEvaluated(session.id, request.generation, error)
+                if (request.plot == null && request.graph == null && request.solve == null && request.curve == null) session.events.onExactEvaluated(session.id, request.generation, error)
                 else session.events.onEvaluated(session.id, request.generation, error)
             }
         }
