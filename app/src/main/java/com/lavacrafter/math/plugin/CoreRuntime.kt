@@ -12,7 +12,7 @@ import org.matheclipse.core.interfaces.IRational
 import org.matheclipse.core.interfaces.IReal
 
 internal object CoreRuntime {
-    const val ENGINE = "symja-core-3.2.0/scalar-input-6/graph-input-4/analysis-2/curve-1"
+    const val ENGINE = "symja-core-3.2.0/scalar-input-6/graph-input-4/analysis-2/curve-1/derivative-1"
 
     /**
      * Full-width ASCII (U+FF01..U+FF5E, as a Chinese-mode keyboard or pasted text gives brackets,
@@ -41,12 +41,23 @@ internal object CoreRuntime {
             Algebra.initialize(); PolynomialFunctions.initialize(); RootsFunctions.initialize()
             // P7-A piecewise functions.
             PiecewiseFunctions.initialize()
+            // P7-C2 derivatives: D and Derivative with their rules; the rules return pure functions
+            // (Cos(#1)&), which need Function (StructureFunctions). Inputs still pass validate().
+            StructureFunctions.initialize()
+            S.D.setEvaluator(org.matheclipse.core.reflection.system.D())
+            S.Derivative.setEvaluator(org.matheclipse.core.reflection.system.Derivative())
+            org.matheclipse.core.reflection.system.rules.DRules.RULES
+            org.matheclipse.core.reflection.system.rules.DerivativeRules.RULES
             org.matheclipse.core.reflection.system.rules.AbsRules.RULES
             org.matheclipse.core.reflection.system.rules.PowerRules.RULES
             org.matheclipse.core.reflection.system.rules.LogRules.RULES
             org.matheclipse.core.reflection.system.rules.SinRules.RULES
             org.matheclipse.core.reflection.system.rules.CosRules.RULES
             org.matheclipse.core.reflection.system.rules.TanRules.RULES
+            // P7-C2: special values of sec, csc and cot (sec(π/4)² = 2 is a slope of tan).
+            org.matheclipse.core.reflection.system.rules.SecRules.RULES
+            org.matheclipse.core.reflection.system.rules.CscRules.RULES
+            org.matheclipse.core.reflection.system.rules.CotRules.RULES
             org.matheclipse.core.reflection.system.rules.ArcSinRules.RULES
             org.matheclipse.core.reflection.system.rules.ArcCosRules.RULES
             org.matheclipse.core.reflection.system.rules.ArcTanRules.RULES

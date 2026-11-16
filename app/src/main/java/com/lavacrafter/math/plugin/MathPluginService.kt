@@ -36,7 +36,7 @@ class MathPluginService : Service() {
     private data class Request(val generation: Long, val revision: Long, val expression: String,
         val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0, val inputs: Array<String>? = null,
         val graph: Graph? = null, val solve: ByteArray? = null, val geometry: ByteArray? = null,
-        val analyzeVariable: String? = null, val curve: Curve? = null)
+        val analyzeVariable: String? = null, val curve: Curve? = null, val derivative: ByteArray? = null)
 
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
@@ -134,6 +134,15 @@ class MathPluginService : Service() {
             enqueue(session, session.plot, Request(generation, sourceRevision, input, output, budgetMillis = budgetMillis,
                 curve = Curve(parameterMin, parameterMax, minX, maxX, minY, maxY, unitsPerPixelX, unitsPerPixelY, maxPoints)))
         }
+        override fun differentiate(id: String, generation: Long, sourceRevision: Long, request: ByteArray,
+            budgetMillis: Int, output: ParcelFileDescriptor) {
+            caller()
+            val session = sessions[id]
+            if (session == null) { output.close(); return }
+            // Exact lane (math2/8): decoded on the worker, reported through onExactEvaluated.
+            enqueue(session, session.exact, Request(generation, sourceRevision, "", output, budgetMillis = budgetMillis,
+                derivative = request.copyOf()))
+        }
         override fun closeSession(id: String) { caller(); close(id) }
     }
     private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
@@ -173,7 +182,11 @@ class MathPluginService : Service() {
                     val geometry = request.geometry
                     val analyzeVariable = request.analyzeVariable
                     val curve = request.curve
-                    if (curve != null) {
+                    val derivative = request.derivative
+                    if (derivative != null) {
+                        require(derivative.size <= DerivativeEval.MAX_REQUEST_BYTES && request.budgetMillis in 0..2000) { "Invalid derivative request" }
+                        MathDerivativeEvaluator.evaluate(DerivativeEval.Request.decode(derivative), request.revision, request.budgetMillis, canceled).write(output)
+                    } else if (curve != null) {
                         MathCurveEvaluator.evaluate(request.expression, request.revision, curve.parameterMin, curve.parameterMax,
                             curve.minX, curve.maxX, curve.minY, curve.maxY, curve.unitsPerPixelX, curve.unitsPerPixelY,
                             curve.maxPoints, request.budgetMillis, canceled).write(output)

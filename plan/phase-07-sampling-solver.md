@@ -1,6 +1,6 @@
 # P7：自适应采样、更多曲线与求解
 
-状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）执行中：[C1](validation/phase-07-c1/README.md)已完成；P7-D待执行。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
+状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）执行中：[C1](validation/phase-07-c1/README.md)、[C2](validation/phase-07-c2/README.md)已完成；P7-D待执行。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
 
 目标：在 Symja Core 的统一语义与数值执行器上增加绘图与求解能力，不把 CAS 放进逐点绘图路径。
 
@@ -58,7 +58,7 @@
 拆为三个子步，各自验收：
 
 1. **P7-C1 依赖与未定义**（note）：见下面“依赖”一条；含超时状态与循环。
-2. **P7-C2 求导与函数切线**（api → plugin → note）：见“求导”一条。
+2. **P7-C2 求导与函数切线**（api → plugin → note）：见“求导”一条。（完成：math2/8 `differentiate`；导函数与切线都在函数设置里创建——编辑器的工具菜单没有切线入口，切线在函数设置里按输入的x值创建。）
 3. **P7-C3 精确解集**（api → plugin → note）：见“方程组/交点”一条，含零点与极值。
 
 - 求导：插件用Core `D`给出精确导函数原文与在点处的精确斜率；宿主新增“导函数”构造，切线构造在可精确时用精确斜率。

@@ -27,7 +27,7 @@ internal object MathGeometryEvaluator {
     private const val INTERSECTION_EPSILON = 1e-12
     private const val MAX_EXACT_RADICAND_DIGITS = 24
 
-    private class Exhausted : RuntimeException()
+    internal class Exhausted : RuntimeException()
 
     fun evaluate(request: GeometryEval.Request, revision: Long, budgetMillis: Int, canceled: () -> Boolean): GeometryEval.Result {
         require(revision >= 0 && budgetMillis in 0..2000)
@@ -69,7 +69,7 @@ internal object MathGeometryEvaluator {
         } finally { EvalEngine.remove() }
     }
 
-    private class Context(val engine: EvalEngine, val deadline: Long, val canceled: () -> Boolean) {
+    internal class Context(val engine: EvalEngine, val deadline: Long, val canceled: () -> Boolean) {
         /** Set once any operand or intermediate value is approximate; every output is then Approximate. */
         var approximate = false
 
