@@ -1,6 +1,6 @@
 # P7：自适应采样、更多曲线与求解
 
-状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）执行中：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)已完成；P7-C、P7-D待执行。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
+状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C、P7-D待执行。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
 
 目标：在 Symja Core 的统一语义与数值执行器上增加绘图与求解能力，不把 CAS 放进逐点绘图路径。
 
@@ -64,6 +64,7 @@
 
 - [ ] `1/x`、`tan(x)`、`sin(x²)`、`sqrt(x)`、piecewise、极坐标/参数曲线等用例通过。（P7-A显式与piecewise，P7-B参数/极坐标/隐式）
   - P7-A部分已完成：显式与piecewise的黄金用例（`MathGraphGoldenTest`）与真机通过；参数/极坐标待P7-B。
+  - P7-B部分已完成：参数/极坐标/隐式曲线的黄金几何（`MathCurveGoldenTest`，B3）与宿主对象、绘制、导出（B4）通过。
 - [ ] 渐近线、空洞、不连续和高频曲线不产生错误连线；最大深度和采样预算有效。（P7-A，P7-B）
   - P7-A部分已完成：显式曲线错误连线0、最大深度（间距/64，边界/1024）与点数预算在用例中；极端混叠只部分覆盖带状区域（记录）。
 - [ ] 方程组/约束输出带条件与求解状态，局部数值解不标成完整精确解集。（P7-C）
