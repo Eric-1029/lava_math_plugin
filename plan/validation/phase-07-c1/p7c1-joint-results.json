@@ -1,0 +1,589 @@
+{
+  "results": [
+    {
+      "test": "@install-plugin",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 0.7,
+      "summary": "",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathConstructionSolveDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.7,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathEditorSelectionSyncDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 3.0,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathExactConstraintsDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 16.4,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathExactGeometryDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.3,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathExactLabelsScreenDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 3.9,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathExactSixExamplesDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 14.2,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathFunctionAnalysisDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.0,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathFunctionHoleExportDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.4,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-function-hole/hole.pdf",
+        "e2e/math-function-hole/pdf.png",
+        "e2e/math-function-hole/preview.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathAdaptiveSamplingDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.7,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathCurveDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 2.8,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-p7-curves/timings.json"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathCurveExportDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.5,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-p7-curve-export/checks.json",
+        "e2e/math-p7-curve-export/output.pdf",
+        "e2e/math-p7-curve-export/pdf.png",
+        "e2e/math-p7-curve-export/preview.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathFunctionColdExportDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.6,
+      "summary": "OK (3 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathFunctionInputDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 8.1,
+      "summary": "OK (3 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathInputClientDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.8,
+      "summary": "OK (5 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathLiveFunctionDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 7.6,
+      "summary": "OK (5 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathMigrationBaselineDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.4,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathNumericEditorDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 6.8,
+      "summary": "OK (3 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathPageNavigationDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 6.6,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathPaperDeviceIntegrationTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 8.3,
+      "summary": "OK (9 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.pluginpoc.MathPluginComputeDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.9,
+      "summary": "OK (4 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.pluginpoc.MathPluginExactDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 19.4,
+      "summary": "OK (5 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.pluginpoc.MathPluginPocDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 29.4,
+      "summary": "OK (5 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.pluginpoc.MathPluginRenderingDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 9.6,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathEmbedSelectionE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 7.8,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathExactCanvasE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 3.2,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathProductionEntryE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 39.0,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c3-entry/0-math-page.png",
+        "e2e/math-c3-entry/1-points.png",
+        "e2e/math-c3-entry/2-line-selected.png",
+        "e2e/math-c3-entry/3-midpoint-selected.png",
+        "e2e/math-c3-entry/3-midpoint-tool.png",
+        "e2e/math-c3-entry/4-midpoint.png",
+        "e2e/math-c3-entry/5-point-on-line.png",
+        "e2e/math-c3-entry/6-circle.png",
+        "e2e/math-c3-entry/7-intersection.png",
+        "e2e/math-c3-entry/8-function.png",
+        "e2e/math-c3-entry/9-back-to-first-paper.png",
+        "e2e/math-c3-entry/9a-second-paper.png",
+        "e2e/math-c3-entry/point-1_3--5.png",
+        "e2e/math-c3-entry/point-3--8.png",
+        "e2e/math-c3-entry/point-5-1_7.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathEmbedProductionE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 13.1,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c3-embed/1-embed-selection.png",
+        "e2e/math-c3-embed/2-embed-placed.png",
+        "e2e/math-c3-embed/3-embed-transformed.png",
+        "e2e/math-c3-embed/4-source-edited.png",
+        "e2e/math-c3-embed/5-canvas-after-edit.png",
+        "e2e/math-c3-embed/6-restored.png",
+        "e2e/math-c3-embed/tap-a.txt"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathSplitPaneE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 10.4,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c3-split/1-split.png",
+        "e2e/math-c3-split/2-bottom-focused.png",
+        "e2e/math-c3-split/3-editing.png",
+        "e2e/math-c3-split/4-edited-in-other-pane.png",
+        "e2e/math-c3-split/result.txt"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathUndoRedoE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 25.0,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c3-undo/1-placed.png",
+        "e2e/math-c3-undo/2-after-history.png",
+        "e2e/math-c3-undo/panes-undone.png",
+        "e2e/math-c3-undo/panes.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathLifecycleE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 18.0,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c3-lifecycle/1-editing.png",
+        "e2e/math-c3-lifecycle/2-back.png",
+        "e2e/math-c3-lifecycle/reconnected.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathDataLifecycleE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 13.0,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c3-data/1-two-embeds.png",
+        "e2e/math-c3-data/2-copy-edited.png",
+        "e2e/math-c3-data/3-restored.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathHighFrequencyE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 34.5,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c3-burst/function.png",
+        "e2e/math-c3-burst/point.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathInputE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 7.2,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c4-input/1-full-width.png",
+        "e2e/math-c4-input/2-saved.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathFunctionHoleE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 10.1,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-p6-hole/1-hole.png",
+        "e2e/math-p6-hole/2-hover.png",
+        "e2e/math-p6-hole/3-settings.png",
+        "e2e/math-p6-hole/4-canvas-embed.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathPiecewiseE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 8.1,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-p7-piecewise/1-preview.png",
+        "e2e/math-p7-piecewise/2-page.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityNotePageMathE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 3.8,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-p7-note-page/1-note-page.png",
+        "e2e/math-p7-note-page/2-workspace.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathCoordinatesE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 16.4,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-p7-coordinates/1-settings.png",
+        "e2e/math-p7-coordinates/2-rectangular.png",
+        "e2e/math-p7-coordinates/3-polar.png",
+        "e2e/math-p7-coordinates/4-recreated.png",
+        "e2e/math-p7-coordinates/5-embed.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathCurveE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 24.3,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-p7-curves-ui/1-parametric-field.png",
+        "e2e/math-p7-curves-ui/2-polar-field.png",
+        "e2e/math-p7-curves-ui/3-implicit-field.png",
+        "e2e/math-p7-curves-ui/4-three-curves.png",
+        "e2e/math-p7-curves-ui/5-settings.png",
+        "e2e/math-p7-curves-ui/6-recreated.png",
+        "e2e/math-p7-curves-ui/7-embed.png"
+      ]
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathUndefinedE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 14.6,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-p7-undefined/1-defined.png",
+        "e2e/math-p7-undefined/2-undefined.png",
+        "e2e/math-p7-undefined/3-list.png",
+        "e2e/math-p7-undefined/4-restored.png",
+        "e2e/math-p7-undefined/5-recreated.png",
+        "e2e/math-p7-undefined/6-deleted.png"
+      ]
+    },
+    {
+      "test": "@uninstall-plugin",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 0.2,
+      "summary": "",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.pluginpoc.MathPluginAbsentDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 2.9,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathFunctionOfflineDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 2.2,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathNumericEditorOfflineDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 2.2,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathFunctionExportOfflineDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.7,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathConstructionOfflineDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 2.4,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathPluginAbsentE2eTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 8.3,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c3-absent/1-recoloured.png",
+        "e2e/math-c3-absent/2-ink.png"
+      ]
+    },
+    {
+      "test": "@install-plugin",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 10.6,
+      "summary": "",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest#killBeforeCommit",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 0.9,
+      "summary": "app process died as expected",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest#verifyBeforeCommit",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.0,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest#killAfterCommit",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.0,
+      "summary": "app process died as expected",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.pluginpoc.PluginDocumentRecoveryDeviceTest#verifyAfterCommit",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 1.0,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathProcessDeathE2eTest#killWhileSaving",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 9.5,
+      "summary": "app process died as expected",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.automation.MainActivityMathProcessDeathE2eTest#reopenAfterProcessDeath",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 6.6,
+      "summary": "OK (1 test)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-c3-process-death/recovered-and-edited.png",
+        "e2e/math-c3-process-death/recovered.txt"
+      ]
+    }
+  ],
+  "settingsRestored": true
+}
