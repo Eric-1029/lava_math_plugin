@@ -38,7 +38,8 @@ class MathPluginService : Service() {
     private data class Request(val generation: Long, val revision: Long, val expression: String,
         val output: ParcelFileDescriptor, val plot: Plot? = null, val budgetMillis: Int = 0, val inputs: Array<String>? = null,
         val graph: Graph? = null, val solve: ByteArray? = null, val geometry: ByteArray? = null,
-        val analyzeVariable: String? = null, val curve: Curve? = null, val derivative: ByteArray? = null)
+        val analyzeVariable: String? = null, val curve: Curve? = null, val derivative: ByteArray? = null,
+        val exactSolve: ByteArray? = null)
 
     private val binder = object : ILavaPlugin.Stub() {
         override fun negotiate(major: Int, minor: Int): Int {
@@ -145,6 +146,15 @@ class MathPluginService : Service() {
             enqueue(session, session.exact, Request(generation, sourceRevision, "", output, budgetMillis = budgetMillis,
                 derivative = request.copyOf()))
         }
+        override fun solveExact(id: String, generation: Long, sourceRevision: Long, request: ByteArray,
+            budgetMillis: Int, output: ParcelFileDescriptor) {
+            caller()
+            val session = sessions[id]
+            if (session == null) { output.close(); return }
+            // Exact lane (math2/9): decoded on the worker, reported through onExactEvaluated.
+            enqueue(session, session.exact, Request(generation, sourceRevision, "", output, budgetMillis = budgetMillis,
+                exactSolve = request.copyOf()))
+        }
         override fun closeSession(id: String) { caller(); close(id) }
     }
     private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
@@ -185,7 +195,11 @@ class MathPluginService : Service() {
                     val analyzeVariable = request.analyzeVariable
                     val curve = request.curve
                     val derivative = request.derivative
-                    if (derivative != null) {
+                    val exactSolve = request.exactSolve
+                    if (exactSolve != null) {
+                        require(exactSolve.size <= SolveEval.MAX_REQUEST_BYTES && request.budgetMillis in 0..2000) { "Invalid solve request" }
+                        MathSolutionSetEvaluator.evaluate(SolveEval.Request.decode(exactSolve), request.revision, request.budgetMillis, canceled).write(output)
+                    } else if (derivative != null) {
                         require(derivative.size <= DerivativeEval.MAX_REQUEST_BYTES && request.budgetMillis in 0..2000) { "Invalid derivative request" }
                         MathDerivativeEvaluator.evaluate(DerivativeEval.Request.decode(derivative), request.revision, request.budgetMillis, canceled).write(output)
                     } else if (curve != null) {

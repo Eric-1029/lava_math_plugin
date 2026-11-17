@@ -101,6 +101,18 @@ internal object FastRealFunction {
         node(expr, variables, engine, 0)
     } catch (_: Unsupported) { null }
 
+    /**
+     * The machine value of a constant real expression (a root's closed form), computed by the same
+     * nodes instead of Core's evaluation (slow for nested radicals on a phone). NaN where it is not real
+     * (a root of a negative number, Core's principal complex value); null when it holds another head.
+     */
+    fun constant(expr: IExpr, engine: EvalEngine): Double? = try {
+        foldConstants.set(false)
+        node(expr, emptyList(), engine, 0).v(DoubleArray(0))
+    } catch (_: Unsupported) { null } finally { foldConstants.set(true) }
+
+    private val foldConstants = ThreadLocal.withInitial { true }
+
     fun compile1(expr: IExpr, variable: ISymbol, engine: EvalEngine): MathGraphEvaluator.RealFunction? =
         compile(expr, listOf(variable), engine)?.let { node ->
             val arguments = DoubleArray(1)
@@ -115,7 +127,12 @@ internal object FastRealFunction {
         if (depth > 64) throw Unsupported()
         val index = vars.indexOf(e)
         if (index >= 0) return Var(index)
-        if (!contains(e, vars)) {
+        if (!foldConstants.get()) {
+            if (e.isNumber) { if (!e.isReal) throw Unsupported(); return Const(real((e as org.matheclipse.core.interfaces.INumber).reDoubleValue())) }
+            if (e == S.Pi) return Const(PI)
+            if (e == S.E) return Const(E)
+            if (e !is IAST) throw Unsupported()
+        } else if (!contains(e, vars)) {
             // A constant part: Core's own machine value, once.
             if (e == S.Indeterminate) return Const(Double.NaN)
             if (e == S.True) return Const(1.0)

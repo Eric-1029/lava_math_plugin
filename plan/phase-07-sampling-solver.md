@@ -1,6 +1,6 @@
 # P7：自适应采样、更多曲线与求解
 
-状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）执行中：[C1](validation/phase-07-c1/README.md)、[C2](validation/phase-07-c2/README.md)已完成；C3前修正数学页低缩放绘制延迟、拖动不流畅与复杂函数崩溃（[记录](validation/phase-07-perf/README.md)）；P7-D待执行。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
+状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）：[C1](validation/phase-07-c1/README.md)、[C2](validation/phase-07-c2/README.md)、[C3](validation/phase-07-c3/README.md)已完成（P7-C完成；C3前修正数学页低缩放绘制延迟、拖动不流畅与复杂函数崩溃，[记录](validation/phase-07-perf/README.md)）；P7-D待执行。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
 
 目标：在 Symja Core 的统一语义与数值执行器上增加绘图与求解能力，不把 CAS 放进逐点绘图路径。
 
@@ -59,7 +59,7 @@
 
 1. **P7-C1 依赖与未定义**（note）：见下面“依赖”一条；含超时状态与循环。
 2. **P7-C2 求导与函数切线**（api → plugin → note）：见“求导”一条。（完成：math2/8 `differentiate`；导函数与切线都在函数设置里创建——编辑器的工具菜单没有切线入口，切线在函数设置里按输入的x值创建。）
-3. **P7-C3 精确解集**（api → plugin → note）：见“方程组/交点”一条，含零点与极值。
+3. **P7-C3 精确解集**（api → plugin → note）：见“方程组/交点”一条，含零点与极值。（完成：math2/9 `solveExact`；有理方程给出区间内完整实解集，次数≤4且有不含i的闭式时精确，其余近似但仍完整；超越函数等为数值候选并标记；精确解集是可选答案，拖动与依赖重建不等待。）
 
 - 求导：插件用Core `D`给出精确导函数原文与在点处的精确斜率；宿主新增“导函数”构造，切线构造在可精确时用精确斜率。
 - 方程组/交点：多项式、有理函数、直线、圆之间的交点用Core精确求解（`Solve`/`Roots`），结果带状态“完整精确解集”“精确但可能不完整”“数值候选”、条件（定义域）与残差；超出范围的仍走现有数值候选并明确标记。精确交点进入现有MathResult1契约，不降为Double。
@@ -77,7 +77,8 @@
   - P7-B部分已完成：参数/极坐标/隐式曲线的黄金几何（`MathCurveGoldenTest`，B3）与宿主对象、绘制、导出（B4）通过。
 - [ ] 渐近线、空洞、不连续和高频曲线不产生错误连线；最大深度和采样预算有效。（P7-A，P7-B）
   - P7-A部分已完成：显式曲线错误连线0、最大深度（间距/64，边界/1024）与点数预算在用例中；极端混叠只部分覆盖带状区域（记录）。
-- [ ] 方程组/约束输出带条件与求解状态，局部数值解不标成完整精确解集。（P7-C）
+- [x] 方程组/约束输出带条件与求解状态，局部数值解不标成完整精确解集。（P7-C）
+  - C3：交点/零点/极值的解集状态、残差与排除条件（[记录](validation/phase-07-c3/README.md)）；点在线上等约束不涉及求解，不在本步。
 - [ ] 依赖循环、未定义传播、约束冲突、超时和取消可控。（P7-C）
 - [ ] 正确性、黄金图/几何误差、真机性能和内存达到记录的门槛。（各步记录门槛，P7-C末尾联合回归）
 
