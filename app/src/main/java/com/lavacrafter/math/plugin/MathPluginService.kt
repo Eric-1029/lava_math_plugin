@@ -14,7 +14,9 @@ import java.util.concurrent.CancellationException
 import java.util.concurrent.RejectedExecutionException
 
 class MathPluginService : Service() {
-    private val io = Executors.newSingleThreadExecutor()
+    // Core's evaluation and printing recurse over the expression tree: a deep stack keeps a deeply
+    // nested input a reported error rather than a StackOverflowError on a small default stack.
+    private val io = Executors.newSingleThreadExecutor { task -> Thread(null, task, "math-worker", 16L shl 20) }
     private val sessions = ConcurrentHashMap<String, Session>()
     @Volatile private var destroyed = false
     private class Lane {
@@ -208,6 +210,8 @@ class MathPluginService : Service() {
                 }
             } catch (_: CancellationException) { error = "CANCELED"
             } catch (failure: Exception) { error = failure.message ?: failure.javaClass.simpleName
+            } catch (failure: StackOverflowError) { error = "Expression too deep"
+            } catch (failure: OutOfMemoryError) { error = "Expression too large"
             } finally { runCatching { request.output.close() } }
             if (!session.closed && lane.generation == request.generation) runCatching {
                 if (request.plot == null && request.graph == null && request.solve == null && request.curve == null) session.events.onExactEvaluated(session.id, request.generation, error)

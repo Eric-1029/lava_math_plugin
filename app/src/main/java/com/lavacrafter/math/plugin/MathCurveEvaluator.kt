@@ -156,7 +156,9 @@ internal object MathCurveEvaluator {
         val rhs = expression(split(sides[1]), x, engine, setOf(y))
         val difference = F.Subtract(lhs, rhs)
         if (!contains(difference, y) && !contains(difference, x)) return null
-        val f = if (MathGraphEvaluator.hasPiecewise(difference)) { a: Double, b: Double ->
+        val compiled = FastRealFunction.compile(difference, listOf(x, y), engine)
+        val f = if (compiled != null) { val point = DoubleArray(2); { a: Double, b: Double -> point[0] = a; point[1] = b; compiled.v(point) } }
+        else if (MathGraphEvaluator.hasPiecewise(difference)) { a: Double, b: Double ->
             try { engine.evalDouble(difference.replaceAll(F.list(F.Rule(x, F.num(a)), F.Rule(y, F.num(b)))).orElse(difference)) }
             catch (_: org.matheclipse.core.eval.exception.ArgumentTypeException) { Double.NaN }
         } else BinaryNumerical(difference, x, y, engine).let { b -> { a: Double, c: Double -> b.value(a, c) } }

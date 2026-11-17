@@ -67,7 +67,7 @@ internal object MathGraphEvaluator {
             }
             collectDenominators(parsed)
             require(denominatorBases.size <= 16) { "Domain check budget exceeded" }
-            val denominators = denominatorBases.map { UnaryNumerical(it, variable, false, false, engine) }
+            val denominators = denominatorBases.map { evaluatorFor(it, variable, engine) }
             fun domainValues(axis: Double): List<Double> = denominators.map { checkBudget(); it.value(axis) }
             fun value(axis: Double): Double {
                 checkBudget()
@@ -113,7 +113,11 @@ internal object MathGraphEvaluator {
      * machine reals (`-2.0<1` stays unevaluated), so Piecewise would never choose a row. The engine's
      * double evaluator decides them; where no row holds (the Indeterminate default) the value is NaN.
      */
-    internal fun evaluatorFor(parsed: IExpr, variable: ISymbol, engine: EvalEngine): RealFunction {
+    internal fun evaluatorFor(parsed: IExpr, variable: ISymbol, engine: EvalEngine): RealFunction =
+        FastRealFunction.compile1(parsed, variable, engine) ?: coreEvaluatorFor(parsed, variable, engine)
+
+    /** Core's own machine evaluation (the reference [FastRealFunction] matches; its fallback). */
+    internal fun coreEvaluatorFor(parsed: IExpr, variable: ISymbol, engine: EvalEngine): RealFunction {
         if (!hasPiecewise(parsed)) return UnaryNumerical(parsed, variable, false, false, engine).let { u -> RealFunction { u.value(it) } }
         return RealFunction { x ->
             try { engine.evalDouble(parsed.replaceAll(F.Rule(variable, F.num(x))).orElse(parsed)) }
