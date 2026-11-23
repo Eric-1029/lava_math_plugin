@@ -1,6 +1,6 @@
 # P7：自适应采样、更多曲线与求解
 
-状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）：[C1](validation/phase-07-c1/README.md)、[C2](validation/phase-07-c2/README.md)、[C3](validation/phase-07-c3/README.md)已完成（P7-C完成；C3前修正数学页低缩放绘制延迟、拖动不流畅与复杂函数崩溃，[记录](validation/phase-07-perf/README.md)）；P7-D（2026-11-23审查，拆为D1–D3）：[D1](validation/phase-07-d1/README.md)、[D2](validation/phase-07-d2/README.md)已完成，D3待执行。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
+状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）：[C1](validation/phase-07-c1/README.md)、[C2](validation/phase-07-c2/README.md)、[C3](validation/phase-07-c3/README.md)已完成（P7-C完成；C3前修正数学页低缩放绘制延迟、拖动不流畅与复杂函数崩溃，[记录](validation/phase-07-perf/README.md)）；P7-D（2026-11-23审查，拆为D1–D3）：[D1](validation/phase-07-d1/README.md)、[D2](validation/phase-07-d2/README.md)、[D3](validation/phase-07-d3/README.md)已完成（P7-D完成；方程标签只存在于覆盖层，导出与缩略图从不画方程，未新增）。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
 
 目标：在 Symja Core 的统一语义与数值执行器上增加绘图与求解能力，不把 CAS 放进逐点绘图路径。
 
