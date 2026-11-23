@@ -1,6 +1,6 @@
 # P7：自适应采样、更多曲线与求解
 
-状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）：[C1](validation/phase-07-c1/README.md)、[C2](validation/phase-07-c2/README.md)、[C3](validation/phase-07-c3/README.md)已完成（P7-C完成；C3前修正数学页低缩放绘制延迟、拖动不流畅与复杂函数崩溃，[记录](validation/phase-07-perf/README.md)）；P7-D待执行。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
+状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）：[C1](validation/phase-07-c1/README.md)、[C2](validation/phase-07-c2/README.md)、[C3](validation/phase-07-c3/README.md)已完成（P7-C完成；C3前修正数学页低缩放绘制延迟、拖动不流畅与复杂函数崩溃，[记录](validation/phase-07-perf/README.md)）；P7-D（2026-11-23审查，拆为D1–D3）：[D1](validation/phase-07-d1/README.md)已完成，D2待执行。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
 
 目标：在 Symja Core 的统一语义与数值执行器上增加绘图与求解能力，不把 CAS 放进逐点绘图路径。
 
@@ -69,6 +69,30 @@
 ### P7-D 原生数学输入框与toolbox（后续，用户2026-11-15提出）
 
 把函数/坐标等LaTeX文本输入换成类似Desmos的原生输入框（结构化编辑、即时排版），并用toolbox插入预制的高级函数（piecewise、求和、根式、三角/对数等模板）。产出与现有原文方言相同的文本，计算与存储不变。排期在P7-C之后、P8之前，开始前单独审查。
+
+开始前核对（2026-11-23，按代码）：
+
+| 发现 | 现状 | 影响 |
+| --- | --- | --- |
+| 输入是纯文本框 | 编辑器的函数框与函数设置都是`OutlinedTextField`（“LaTeX / 方程”），IME用ASCII＋`en`提示避开拼音与全角；上方`LatexFormulaPreview`只做预览（分数、根号、上下标、cases），没有光标与命中 | 需要新的公式模型、可编辑的排版（光标位置、点击定位）与输入方式 |
+| 其他数学框也读同一方言 | 点x/y、角度、长度、半径、画框宽高、曲线范围、切线x、坐标步进（π的倍数）共约30处用`MathInputKeyboardOptions`，都由插件按标量方言读取 | 用户决定全部换成原生输入（单行模式） |
+| 方言有非标准限制 | 函数参数必须带括号（`\sin(x)`）；`\sum`的求和体与`\log_b`的参数只能是`{…}`/`(…)`/单个记号，不能是`\left(`；`\left|…\right|`按第一个`\right|`配对，嵌套绝对值会错（`\abs{…}`可嵌套）；`\sqrt[n]`的n是1..511的常数整数；piecewise只能是整个输入（可带`y=`）；变量名、θ（`\theta`）、t按原文识别 | 序列化器必须按这些规则产出；toolbox模板都已在方言内，**不需要改API或插件** |
+| 画布标签是原文 | 数学页/embed/PDF的方程标签直接画原文（`y=\frac{1}{x}`） | 用户决定在本步用同一排版引擎绘制 |
+| 测试按标签输入文本 | 约10个数学真机/E2E类经`MathE2eDriver.type(R.string.math_latex_equation, raw)`等用`performTextInput`输入原文 | 输入框需提供SetText/InsertText语义（按原文解析），旧用例保持可用 |
+
+用户2026-11-23决定：
+
+- 键盘：应用内数学键盘（数字/函数/字母页与toolbox），数学框获得焦点时不弹系统输入法。
+- 范围：所有数学输入框（函数/曲线原文与全部数值框）。
+- 画布、embed、缩略图与PDF的方程标签用同一排版引擎绘制，作为子步。
+
+本步默认（无需用户决定）：原文仍是唯一来源；打开已有对象时不改写原文，只有编辑后才由模型序列化；模型表示不了的原文（手写的其他LaTeX）以原文模式打开，仍可编辑与保存；保留“按LaTeX编辑”切换，便于粘贴。
+
+拆为三个子步，各自验收、记录到`validation/phase-07-dX/`：
+
+1. **P7-D1 公式模型、序列化与排版**（note，JVM）：结构化模型（记号、数字、函数名、括号组、分数、上下标、根式/n次根、绝对值、求和、对数底、piecewise行与条件）与光标/编辑操作（插入、模板插入、语义退格、左右与上下跨槽移动）；序列化为方言原文；从原文解析回模型（不能表示时返回原文模式）；可编辑排版（盒子度量、光标位置、点击命中），替换`LatexFormulaPreview`的绘制。验收：原文→模型→原文往返稳定；每个模板与编辑序列的输出在插件JVM测试中被接受且求值等于期望（黄金清单两边共用）。
+2. **P7-D2 原生输入框与数学键盘**（note）：`MathField`（排版、光标、点击定位、选择、单行/多行）＋应用内键盘（页：123、函数、字母、toolbox模板；θ、t、π、e、比较符）；替换全部数学框；系统输入法不弹出；原文模式切换与粘贴；SetText/InsertText语义。真机：`:math`联合组＋新增键盘输入用例。
+3. **P7-D3 方程标签排版**（note）：数学页、embed、缩略图与PDF的方程标签用D1排版绘制，按宽度截断，不能表示的原文照旧画文本；导出与重开一致。
 
 ## 验收
 
