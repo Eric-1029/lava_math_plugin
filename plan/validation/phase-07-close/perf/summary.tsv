@@ -1,0 +1,34 @@
+metric	base(runs)	P7(runs)	base med	P7 med	delta%
+coldFirstScalar/medianMs	[828.4, 481.1, 462.1]	[485.1, 482.8, 469.5]	481.1	482.8	+0.4
+coldFirstGraph/medianMs	[1087.7, 576.1, 573.6]	[576.2, 526.1, 506.1]	576.1	526.1	-8.7
+scalarPerInputMedianSumMs	[230.5, 194.0, 189.0]	[207.2, 212.9, 211.3]	194.0	211.3	+8.9
+scalarBatch32/medianMs	[75.1, 64.7, 67.5]	[74.5, 76.8, 73.5]	67.5	74.5	+10.4
+graph/801/medianSumMs	[465.0, 387.1, 398.0]	[216.2, 209.0, 219.9]	398.0	216.2	-45.7
+graph/801/pointsPerMs	[13.8, 16.6, 16.1]	[29.6, 30.7, 29.1]	16.1	29.6	+84.1
+graph/16384/medianSumMs	[5846.9, 4736.4, 4671.9]	[2193.9, 2179.2, 2177.3]	4736.4	2179.2	-54.0
+graph/16384/pointsPerMs	[22.4, 27.7, 28.1]	[59.7, 60.1, 60.2]	27.7	60.1	+117.4
+pagePrepare8/noAnalysis/medianMs	[298.2, 269.0, 272.8]	[121.1, 127.1, 129.8]	272.8	127.1	-53.4
+pagePrepare8/coldAnalysis/medianMs	[330.7, 308.0, 314.5]	[176.2, 165.9, 172.0]	314.5	172.0	-45.3
+pagePrepare8/warmAnalysis/medianMs	[247.7, 243.9, 271.4]	[125.5, 129.7, 127.0]	247.7	127.0	-48.7
+pagePrepare8/analysesAvailable	[8, 8, 8]	[8, 8, 8]	8.0	8.0	+0.0
+pluginAfterInit/totalPssKb	[83978, 83505, 83624]	[84221, 84138, 84060]	83624.0	84138.0	+0.6
+pluginAfterInit/javaHeapKb	[16952, 16956, 16964]	[17256, 17256, 17252]	16956.0	17256.0	+1.8
+pluginAfterWorkload/totalPssKb	[110329, 113711, 108979]	[119800, 102231, 124402]	110329.0	119800.0	+8.6
+pluginAfterWorkload/javaHeapKb	[31536, 35292, 30504]	[32444, 17616, 37004]	31536.0	32444.0	+2.9
+pluginAfterWorkload/nativeHeapKb	[13132, 13108, 13168]	[22360, 19676, 22344]	13132.0	22344.0	+70.1
+host/pssAfterKb	[366071, 349104, 349809]	[360781, 352381, 350517]	349809.0	352381.0	+0.7
+host/gcCount	[10, 12, 12]	[12, 11, 12]	12.0	12.0	+0.0
+host/gcTimeMs	[122, 119, 125]	[123, 120, 121]	122.0	121.0	-0.8
+statuses [{'READY': 64}, {'READY': 64}, {'READY': 64}, {'READY': 64}, {'READY': 64}, {'READY': 64}]
+analyze {'y=x^2': 3.5, 'y=\\sin(x)': 4.8, 'y=\\frac{1}{x-1}': 9.0, 'y=\\sqrt{x}': 3.1, 'y=\\frac{x^2-1}{x-1}-6': 13.1, 'y=e^{x}': 3.1, 'y=x^3-3x': 6.3, 'y=\\frac{x+2}{x^2-4}': 21.9}
+scalar \sqrt{-4} 2.5 5.8
+scalar sqrt(12)/sqrt(3) 7.9 10.6
+scalar e^2 3.9 6.6
+scalar log(8)/log(2) 4.3 7.0
+scalar sin(x)^2+cos(x)^2 6.7 9.2
+scalar (-8)^(1/3) 19.7 22.1
+scalar (x^2-1)/(x-1) 6.5 8.0
+scalar \log_{3}{5} 7.0 8.4
+status changes {}
+cold scalarSamplesMs n 30 30 median 488.2 506.3 p25-p75 [462.9, 505.9] [488.3, 513.9]
+cold graphSamplesMs n 30 30 median 584.9 523.3 p25-p75 [566.6, 621.2] [511.0, 545.0]

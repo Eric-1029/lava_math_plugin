@@ -1,6 +1,6 @@
 # P7：自适应采样、更多曲线与求解
 
-状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）：[C1](validation/phase-07-c1/README.md)、[C2](validation/phase-07-c2/README.md)、[C3](validation/phase-07-c3/README.md)已完成（P7-C完成；C3前修正数学页低缩放绘制延迟、拖动不流畅与复杂函数崩溃，[记录](validation/phase-07-perf/README.md)）；P7-D（2026-11-23审查，拆为D1–D3）：[D1](validation/phase-07-d1/README.md)、[D2](validation/phase-07-d2/README.md)、[D3](validation/phase-07-d3/README.md)已完成（P7-D完成；方程标签只存在于覆盖层，导出与缩略图从不画方程，未新增）。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
+状态：进行中（2026-11-13开始）；[P7-A](validation/phase-07-a/README.md)已完成；P7-B（2026-11-15用户决定，拆为B1–B4）：[B1](validation/phase-07-b1/README.md)、[B2](validation/phase-07-b2/README.md)、[B3](validation/phase-07-b3/README.md)、[B4](validation/phase-07-b4/README.md)已完成（P7-B完成）；P7-C（拆为C1–C3）：[C1](validation/phase-07-c1/README.md)、[C2](validation/phase-07-c2/README.md)、[C3](validation/phase-07-c3/README.md)已完成（P7-C完成；C3前修正数学页低缩放绘制延迟、拖动不流畅与复杂函数崩溃，[记录](validation/phase-07-perf/README.md)）；P7-D（2026-11-23审查，拆为D1–D3）：[D1](validation/phase-07-d1/README.md)、[D2](validation/phase-07-d2/README.md)、[D3](validation/phase-07-d3/README.md)已完成（P7-D完成；方程标签只存在于覆盖层，导出与缩略图从不画方程，未新增）。[P7收尾回归](validation/phase-07-close/README.md)通过（2026-11-23），P7完成。前置：[P6](phase-06-math-kernel.md)已完成（2026-11-13）。下一阶段：[P8](phase-08-release.md)。
 
 目标：在 Symja Core 的统一语义与数值执行器上增加绘图与求解能力，不把 CAS 放进逐点绘图路径。
 
@@ -96,15 +96,17 @@
 
 ## 验收
 
-- [ ] `1/x`、`tan(x)`、`sin(x²)`、`sqrt(x)`、piecewise、极坐标/参数曲线等用例通过。（P7-A显式与piecewise，P7-B参数/极坐标/隐式）
+- [x] `1/x`、`tan(x)`、`sin(x²)`、`sqrt(x)`、piecewise、极坐标/参数曲线等用例通过。（P7-A显式与piecewise，P7-B参数/极坐标/隐式）
   - P7-A部分已完成：显式与piecewise的黄金用例（`MathGraphGoldenTest`）与真机通过；参数/极坐标待P7-B。
   - P7-B部分已完成：参数/极坐标/隐式曲线的黄金几何（`MathCurveGoldenTest`，B3）与宿主对象、绘制、导出（B4）通过。
-- [ ] 渐近线、空洞、不连续和高频曲线不产生错误连线；最大深度和采样预算有效。（P7-A，P7-B）
-  - P7-A部分已完成：显式曲线错误连线0、最大深度（间距/64，边界/1024）与点数预算在用例中；极端混叠只部分覆盖带状区域（记录）。
+- [x] 渐近线、空洞、不连续和高频曲线不产生错误连线；最大深度和采样预算有效。（P7-A，P7-B）
+  - P7-A部分已完成：显式曲线错误连线0、最大深度（间距/64，边界/1024）与点数预算在用例中；极端混叠只部分覆盖带状区域（记录，接受）。P7-B：参数/极坐标按参数细分、隐式曲线不跨分支连线（B3黄金几何）。
 - [x] 方程组/约束输出带条件与求解状态，局部数值解不标成完整精确解集。（P7-C）
   - C3：交点/零点/极值的解集状态、残差与排除条件（[记录](validation/phase-07-c3/README.md)）；点在线上等约束不涉及求解，不在本步。
-- [ ] 依赖循环、未定义传播、约束冲突、超时和取消可控。（P7-C）
-- [ ] 正确性、黄金图/几何误差、真机性能和内存达到记录的门槛。（各步记录门槛，P7-C末尾联合回归）
+- [x] 依赖循环、未定义传播、约束冲突、超时和取消可控。（P7-C）
+  - C1：未定义保留与恢复、来源缺失（约束到已删除对象）、存储中的循环、超时标记（[记录](validation/phase-07-c1/README.md)）；取消在插件各求值器的预算/取消用例中。
+- [x] 正确性、黄金图/几何误差、真机性能和内存达到记录的门槛。（各步记录门槛，P7-C末尾联合回归）
+  - [收尾回归](validation/phase-07-close/README.md)：clean构建与联合组通过；对P6末插件的同机A/B采样快约2倍、精确lane +0.5ms/项、插件原生堆+9MB（归因于编译求值，接受）。
 
 只参考算法思想；引入或复制第三方实现前核对其许可和归属。新增功能不改变宿主对所有文档、placement、缓存文件和导出的所有权；插件只返回计算结果，不新增保存回调、格式迁移或私有文件。精确解使用P5已有的精确结果契约，不降为Double；屏幕/绘图数值是独立近似投影。
 

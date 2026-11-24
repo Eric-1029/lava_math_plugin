@@ -1,0 +1,461 @@
+{
+  "device": "SM-S948W",
+  "api": 37,
+  "reps": 7,
+  "coldFirstScalar": {
+    "medianMs": 485.109374,
+    "minMs": 475.828176,
+    "maxMs": 513.386719,
+    "n": 3
+  },
+  "coldFirstGraph": {
+    "medianMs": 576.228906,
+    "minMs": 570.157031,
+    "maxMs": 583.698698,
+    "n": 3
+  },
+  "engine": "symja-core-3.2.0\/scalar-6\/graph-5\/analysis-2\/curve-2\/derivative-1\/solve-1",
+  "pluginAfterInit": {
+    "totalPssKb": 84221,
+    "javaHeapKb": 17256,
+    "nativeHeapKb": 7948,
+    "codeKb": 48612,
+    "running": true
+  },
+  "scalarPerInput": {
+    "sqrt(-1)": {
+      "medianMs": 4.198542,
+      "minMs": 3.632969,
+      "maxMs": 5.126458,
+      "n": 7
+    },
+    "log(-1)": {
+      "medianMs": 4.438281,
+      "minMs": 4.00724,
+      "maxMs": 6.453593,
+      "n": 7
+    },
+    "log(0)": {
+      "medianMs": 5.205052,
+      "minMs": 3.895573,
+      "maxMs": 5.576875,
+      "n": 7
+    },
+    "1\/0": {
+      "medianMs": 8.191042,
+      "minMs": 5.963178,
+      "maxMs": 10.252448,
+      "n": 7
+    },
+    "0^0": {
+      "medianMs": 6.032708,
+      "minMs": 5.21,
+      "maxMs": 10.678855,
+      "n": 7
+    },
+    "\\sqrt{-4}": {
+      "medianMs": 5.823438,
+      "minMs": 4.038229,
+      "maxMs": 6.499532,
+      "n": 7
+    },
+    "(-8)^(1\/3)": {
+      "medianMs": 22.114323,
+      "minMs": 19.311094,
+      "maxMs": 28.149844,
+      "n": 7
+    },
+    "sin(pi\/5)": {
+      "medianMs": 5.560573,
+      "minMs": 5.191094,
+      "maxMs": 5.991875,
+      "n": 7
+    },
+    "cos(pi\/12)": {
+      "medianMs": 6.140364,
+      "minMs": 4.83125,
+      "maxMs": 8.601875,
+      "n": 7
+    },
+    "tan(pi\/8)": {
+      "medianMs": 4.475468,
+      "minMs": 3.834167,
+      "maxMs": 6.163646,
+      "n": 7
+    },
+    "sin(pi\/7)": {
+      "medianMs": 4.965937,
+      "minMs": 4.630417,
+      "maxMs": 6.377968,
+      "n": 7
+    },
+    "log(8)\/log(2)": {
+      "medianMs": 7.395157,
+      "minMs": 5.428646,
+      "maxMs": 10.043698,
+      "n": 7
+    },
+    "\\log_{2}{8}": {
+      "medianMs": 7.279114,
+      "minMs": 5.189323,
+      "maxMs": 10.073125,
+      "n": 7
+    },
+    "\\log_{3}{5}": {
+      "medianMs": 5.575625,
+      "minMs": 5.338489,
+      "maxMs": 5.848542,
+      "n": 7
+    },
+    "e^2": {
+      "medianMs": 4.214895,
+      "minMs": 2.835313,
+      "maxMs": 7.078646,
+      "n": 7
+    },
+    "asin(1\/2)": {
+      "medianMs": 9.272447,
+      "minMs": 4.095782,
+      "maxMs": 12.454427,
+      "n": 7
+    },
+    "acos(-1)": {
+      "medianMs": 4.921511,
+      "minMs": 4.332552,
+      "maxMs": 5.343177,
+      "n": 7
+    },
+    "atan(1)": {
+      "medianMs": 7.981406,
+      "minMs": 5.523073,
+      "maxMs": 10.053073,
+      "n": 7
+    },
+    "sqrt(2)+sqrt(8)": {
+      "medianMs": 12.860364,
+      "minMs": 10.830312,
+      "maxMs": 13.403333,
+      "n": 7
+    },
+    "sqrt(3+2*sqrt(2))": {
+      "medianMs": 5.583125,
+      "minMs": 5.355313,
+      "maxMs": 7.290834,
+      "n": 7
+    },
+    "1\/sqrt(2)": {
+      "medianMs": 3.482656,
+      "minMs": 3.382657,
+      "maxMs": 3.66651,
+      "n": 7
+    },
+    "\\frac{1}{1+\\sqrt{2}}": {
+      "medianMs": 4.507032,
+      "minMs": 4.373073,
+      "maxMs": 5.223281,
+      "n": 7
+    },
+    "abs(-3\/4)": {
+      "medianMs": 5.313386,
+      "minMs": 4.622136,
+      "maxMs": 6.040313,
+      "n": 7
+    },
+    "floor(pi)": {
+      "medianMs": 9.092083,
+      "minMs": 7.540833,
+      "maxMs": 10.877916,
+      "n": 7
+    },
+    "2^100": {
+      "medianMs": 5.640052,
+      "minMs": 2.58573,
+      "maxMs": 8.232083,
+      "n": 7
+    },
+    "sinh(0)": {
+      "medianMs": 2.448073,
+      "minMs": 2.417344,
+      "maxMs": 3.018645,
+      "n": 7
+    },
+    "cos(1)": {
+      "medianMs": 3.135364,
+      "minMs": 2.814687,
+      "maxMs": 6.424271,
+      "n": 7
+    },
+    "pi^2\/6": {
+      "medianMs": 4.440573,
+      "minMs": 3.981197,
+      "maxMs": 8.734688,
+      "n": 7
+    },
+    "sqrt(12)\/sqrt(3)": {
+      "medianMs": 7.578906,
+      "minMs": 5.525521,
+      "maxMs": 14.601146,
+      "n": 7
+    },
+    "(x^2-1)\/(x-1)": {
+      "medianMs": 4.751563,
+      "minMs": 2.996771,
+      "maxMs": 7.689167,
+      "n": 7
+    },
+    "x+1": {
+      "medianMs": 4.521875,
+      "minMs": 4.236823,
+      "maxMs": 6.412395,
+      "n": 7
+    },
+    "sin(x)^2+cos(x)^2": {
+      "medianMs": 10.051823,
+      "minMs": 8.851041,
+      "maxMs": 11.433229,
+      "n": 7
+    }
+  },
+  "scalarStatuses": {
+    "sqrt(-1)": "UNDEFINED",
+    "log(-1)": "UNDEFINED",
+    "log(0)": "UNDEFINED",
+    "1\/0": "UNDEFINED",
+    "0^0": "UNDEFINED",
+    "\\sqrt{-4}": "UNDEFINED",
+    "(-8)^(1\/3)": "UNDEFINED",
+    "sin(pi\/5)": "EXACT",
+    "cos(pi\/12)": "EXACT",
+    "tan(pi\/8)": "EXACT",
+    "sin(pi\/7)": "EXACT",
+    "log(8)\/log(2)": "EXACT",
+    "\\log_{2}{8}": "EXACT",
+    "\\log_{3}{5}": "EXACT",
+    "e^2": "EXACT",
+    "asin(1\/2)": "EXACT",
+    "acos(-1)": "EXACT",
+    "atan(1)": "EXACT",
+    "sqrt(2)+sqrt(8)": "EXACT",
+    "sqrt(3+2*sqrt(2))": "EXACT",
+    "1\/sqrt(2)": "EXACT",
+    "\\frac{1}{1+\\sqrt{2}}": "EXACT",
+    "abs(-3\/4)": "EXACT",
+    "floor(pi)": "APPROXIMATE",
+    "2^100": "EXACT",
+    "sinh(0)": "EXACT",
+    "cos(1)": "EXACT",
+    "pi^2\/6": "EXACT",
+    "sqrt(12)\/sqrt(3)": "EXACT",
+    "(x^2-1)\/(x-1)": "UNSUPPORTED",
+    "x+1": "UNSUPPORTED",
+    "sin(x)^2+cos(x)^2": "UNSUPPORTED"
+  },
+  "scalarPerInputMedianSumMs": 207.192758,
+  "scalarBatch32": {
+    "medianMs": 74.51776,
+    "minMs": 66.594167,
+    "maxMs": 78.47224,
+    "n": 7
+  },
+  "graph": {
+    "801": {
+      "perFunction": {
+        "y=x^2": {
+          "medianMs": 36.733334,
+          "minMs": 28.081042,
+          "maxMs": 38.803021,
+          "n": 7
+        },
+        "y=\\sin(x)": {
+          "medianMs": 28.167343,
+          "minMs": 27.002031,
+          "maxMs": 28.78349,
+          "n": 7
+        },
+        "y=\\frac{1}{x-1}": {
+          "medianMs": 31.618073,
+          "minMs": 28.013177,
+          "maxMs": 33.030625,
+          "n": 7
+        },
+        "y=\\sqrt{x}": {
+          "medianMs": 26.278438,
+          "minMs": 24.394167,
+          "maxMs": 27.674115,
+          "n": 7
+        },
+        "y=\\frac{x^2-1}{x-1}-6": {
+          "medianMs": 26.299427,
+          "minMs": 25.33,
+          "maxMs": 27.711354,
+          "n": 7
+        },
+        "y=e^{x}": {
+          "medianMs": 23.78625,
+          "minMs": 22.473385,
+          "maxMs": 24.401198,
+          "n": 7
+        },
+        "y=x^3-3x": {
+          "medianMs": 22.398282,
+          "minMs": 19.765417,
+          "maxMs": 25.532812,
+          "n": 7
+        },
+        "y=\\frac{x+2}{x^2-4}": {
+          "medianMs": 20.937604,
+          "minMs": 20.571094,
+          "maxMs": 23.263229,
+          "n": 7
+        }
+      },
+      "medianSumMs": 216.218751,
+      "pointsPerMs": 29.636652558408315,
+      "statuses": {
+        "READY": 64
+      }
+    },
+    "16384": {
+      "perFunction": {
+        "y=x^2": {
+          "medianMs": 275.306823,
+          "minMs": 251.38099,
+          "maxMs": 279.661666,
+          "n": 7
+        },
+        "y=\\sin(x)": {
+          "medianMs": 247.771979,
+          "minMs": 245.04151,
+          "maxMs": 251.762187,
+          "n": 7
+        },
+        "y=\\frac{1}{x-1}": {
+          "medianMs": 251.291041,
+          "minMs": 245.633125,
+          "maxMs": 256.759791,
+          "n": 7
+        },
+        "y=\\sqrt{x}": {
+          "medianMs": 271.021041,
+          "minMs": 244.812709,
+          "maxMs": 278.568802,
+          "n": 7
+        },
+        "y=\\frac{x^2-1}{x-1}-6": {
+          "medianMs": 293.496354,
+          "minMs": 289.29802,
+          "maxMs": 297.157031,
+          "n": 7
+        },
+        "y=e^{x}": {
+          "medianMs": 284.731041,
+          "minMs": 274.667917,
+          "maxMs": 285.659688,
+          "n": 7
+        },
+        "y=x^3-3x": {
+          "medianMs": 281.319115,
+          "minMs": 275.765729,
+          "maxMs": 286.168958,
+          "n": 7
+        },
+        "y=\\frac{x+2}{x^2-4}": {
+          "medianMs": 288.926249,
+          "minMs": 253.782708,
+          "maxMs": 293.166823,
+          "n": 7
+        }
+      },
+      "medianSumMs": 2193.8636429999997,
+      "pointsPerMs": 59.744825262141426,
+      "statuses": {
+        "READY": 64
+      }
+    }
+  },
+  "analyzeGraph": {
+    "available": true,
+    "y=x^2": {
+      "medianMs": 3.536875,
+      "minMs": 3.080312,
+      "maxMs": 4.397865,
+      "n": 7
+    },
+    "y=\\sin(x)": {
+      "medianMs": 4.773646,
+      "minMs": 4.651875,
+      "maxMs": 5.024584,
+      "n": 7
+    },
+    "y=\\frac{1}{x-1}": {
+      "medianMs": 9.018803,
+      "minMs": 8.174635,
+      "maxMs": 10.194271,
+      "n": 7
+    },
+    "y=\\sqrt{x}": {
+      "medianMs": 3.140208,
+      "minMs": 2.947396,
+      "maxMs": 3.960885,
+      "n": 7
+    },
+    "y=\\frac{x^2-1}{x-1}-6": {
+      "medianMs": 13.102188,
+      "minMs": 12.719844,
+      "maxMs": 15.09776,
+      "n": 7
+    },
+    "y=e^{x}": {
+      "medianMs": 3.096459,
+      "minMs": 2.890208,
+      "maxMs": 3.322396,
+      "n": 7
+    },
+    "y=x^3-3x": {
+      "medianMs": 6.273125,
+      "minMs": 6.171823,
+      "maxMs": 6.458854,
+      "n": 7
+    },
+    "y=\\frac{x+2}{x^2-4}": {
+      "medianMs": 21.856303,
+      "minMs": 20.074636,
+      "maxMs": 35.405521,
+      "n": 7
+    }
+  },
+  "pagePrepare8": {
+    "noAnalysis": {
+      "medianMs": 121.107552,
+      "minMs": 111.783334,
+      "maxMs": 128.298386,
+      "n": 7
+    },
+    "coldAnalysis": {
+      "medianMs": 176.187188,
+      "minMs": 146.694219,
+      "maxMs": 191.1525,
+      "n": 7
+    },
+    "warmAnalysis": {
+      "medianMs": 125.547917,
+      "minMs": 113.159323,
+      "maxMs": 129.199948,
+      "n": 7
+    },
+    "analysesAvailable": 8
+  },
+  "pluginAfterWorkload": {
+    "totalPssKb": 119800,
+    "javaHeapKb": 32444,
+    "nativeHeapKb": 22360,
+    "codeKb": 48488,
+    "running": true
+  },
+  "host": {
+    "pssBeforeKb": 337730,
+    "pssAfterKb": 360781,
+    "gcCount": 12,
+    "gcTimeMs": 123
+  }
+}

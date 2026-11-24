@@ -1,0 +1,131 @@
+{
+  "results": [
+    {
+      "test": "@install-plugin=/tmp/claude-1000/-home-eric-lava-StudioProjects/2274d905-8f9e-475f-869f-da2a6a9bb0e5/scratchpad/p7base/lava_math_plugin/app/build/outputs/apk/debug/app-debug.apk",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 0.7,
+      "summary": "",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 102.0,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-kernel-perf/cold-symja-core-3.2.0_scalar-input-5_graph-input-3_analysis-1.json",
+        "e2e/math-kernel-perf/symja-core-3.2.0_scalar-input-5_graph-input-3_analysis-1.json"
+      ]
+    },
+    {
+      "test": "@install-plugin",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 0.7,
+      "summary": "",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 61.4,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-kernel-perf/cold-symja-core-3.2.0_scalar-6_graph-5_analysis-2_curve-2_derivative-1_solve-1.json",
+        "e2e/math-kernel-perf/symja-core-3.2.0_scalar-6_graph-5_analysis-2_curve-2_derivative-1_solve-1.json"
+      ]
+    },
+    {
+      "test": "@install-plugin=/tmp/claude-1000/-home-eric-lava-StudioProjects/2274d905-8f9e-475f-869f-da2a6a9bb0e5/scratchpad/p7base/lava_math_plugin/app/build/outputs/apk/debug/app-debug.apk",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 0.7,
+      "summary": "",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 86.3,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-kernel-perf/cold-symja-core-3.2.0_scalar-input-5_graph-input-3_analysis-1.json",
+        "e2e/math-kernel-perf/symja-core-3.2.0_scalar-input-5_graph-input-3_analysis-1.json"
+      ]
+    },
+    {
+      "test": "@install-plugin",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 0.7,
+      "summary": "",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 60.8,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-kernel-perf/cold-symja-core-3.2.0_scalar-6_graph-5_analysis-2_curve-2_derivative-1_solve-1.json",
+        "e2e/math-kernel-perf/symja-core-3.2.0_scalar-6_graph-5_analysis-2_curve-2_derivative-1_solve-1.json"
+      ]
+    },
+    {
+      "test": "@install-plugin=/tmp/claude-1000/-home-eric-lava-StudioProjects/2274d905-8f9e-475f-869f-da2a6a9bb0e5/scratchpad/p7base/lava_math_plugin/app/build/outputs/apk/debug/app-debug.apk",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 0.7,
+      "summary": "",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 87.1,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-kernel-perf/cold-symja-core-3.2.0_scalar-input-5_graph-input-3_analysis-1.json",
+        "e2e/math-kernel-perf/symja-core-3.2.0_scalar-input-5_graph-input-3_analysis-1.json"
+      ]
+    },
+    {
+      "test": "@install-plugin",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 0.8,
+      "summary": "",
+      "crashLines": [],
+      "files": []
+    },
+    {
+      "test": "com.lavacrafter.notes.math.MathKernelPerformanceDeviceTest",
+      "passed": true,
+      "timedOut": false,
+      "seconds": 61.4,
+      "summary": "OK (2 tests)",
+      "crashLines": [],
+      "files": [
+        "e2e/math-kernel-perf/cold-symja-core-3.2.0_scalar-6_graph-5_analysis-2_curve-2_derivative-1_solve-1.json",
+        "e2e/math-kernel-perf/symja-core-3.2.0_scalar-6_graph-5_analysis-2_curve-2_derivative-1_solve-1.json"
+      ]
+    }
+  ],
+  "settingsRestored": true
+}

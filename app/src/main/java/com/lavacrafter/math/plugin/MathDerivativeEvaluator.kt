@@ -18,6 +18,9 @@ import java.util.concurrent.TimeoutException
 import kotlin.math.abs
 import kotlin.math.max
 
+/** `BigInteger.TWO` is API 33: on Android 7–12 it threw NoSuchFieldError and every derivative came back empty. */
+private val BigTwo: java.math.BigInteger = java.math.BigInteger.valueOf(2)
+
 /**
  * P7-C2 (math2/8 differentiate): Core's `D` of a raw function, printed back into the function
  * dialect (and checked by parsing it again), with the function's value and slope at each position.
@@ -120,8 +123,8 @@ internal object MathDerivativeEvaluator {
         val inner = args.getOrNull(0)
         val exponent = args.getOrNull(1)
         if (ast.head() == S.Power && args.size == 2 && exponent is IRational && inner is IAST && inner.head() == S.Power &&
-            inner.size() == 3 && inner.get(2).isInteger && (inner.get(2) as IInteger).toBigNumerator() == java.math.BigInteger.TWO &&
-            exponent.toBigDenominator() == java.math.BigInteger.TWO) {
+            inner.size() == 3 && inner.get(2).isInteger && (inner.get(2) as IInteger).toBigNumerator() == BigTwo &&
+            exponent.toBigDenominator() == BigTwo) {
             val k = exponent.toBigNumerator().toInt()
             if (k == 1) F.Abs(inner.get(1)) else F.Power(F.Abs(inner.get(1)), F.ZZ(k.toLong()))
         } else null
@@ -305,7 +308,7 @@ internal object MathDerivativeEvaluator {
         private fun power(base: IExpr, exponent: IExpr): Out {
             if (exponent.isNumber && exponent.isNegative) return product(listOf(F.Power(base, exponent)))
             if (exponent is IRational && exponent.toBigNumerator() == java.math.BigInteger.ONE &&
-                exponent.toBigDenominator() == java.math.BigInteger.TWO) return Out("\\sqrt{${print(base).text}}", ATOM)
+                exponent.toBigDenominator() == BigTwo) return Out("\\sqrt{${print(base).text}}", ATOM)
             val shownBase = if (base == S.E) "e" else wrap(print(base), ATOM)
             return Out("$shownBase^{${print(exponent).text}}", POWER)
         }

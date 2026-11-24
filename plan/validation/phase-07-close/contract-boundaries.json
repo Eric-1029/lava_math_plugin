@@ -1,0 +1,89 @@
+{
+  "api": {
+    "publicAidl": [
+      "com/lavacrafter/plugin/api/ILavaPlugin.aidl"
+    ],
+    "sha256": "132437fe69ca695f11f327b0823a231817eaf44842a4e7b3587cfcd2c20fbdbc"
+  },
+  "math": {
+    "publicAidl": [
+      "com/lavacrafter/plugin/math/IMathPlugin.aidl",
+      "com/lavacrafter/plugin/math/IMathEvents.aidl"
+    ],
+    "sha256": "773324e8ce9950e858566e23ebfda0e202ecfa10e0920d9ec1aba3658de5ff4c"
+  },
+  "hostDebug": {
+    "bytes": 52775455,
+    "sha256": "d543eaacaf5bdc38e93375c2584decba4571b9116ffe56a27239f7a1c88c5f06",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": false,
+    "legacyExp4jStillPresent": false
+  },
+  "hostProfile": {
+    "bytes": 42188947,
+    "sha256": "edd1d6154bc49c1b01bcaf0b8cf5856247283b988ee2c2751de7d57919685dcf",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": false,
+    "legacyExp4jStillPresent": false
+  },
+  "hostRelease": {
+    "bytes": 41762747,
+    "sha256": "1cf452b1fdd36433245abdaaacd5a798e00d913aec9543d79953527d18db1901",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": false,
+    "legacyExp4jStillPresent": false
+  },
+  "pluginDebug": {
+    "bytes": 20921075,
+    "sha256": "ca62e7a2db21a3caae71ef899335faf39e98e01e85ff1efd10542293519e48ce",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": true,
+    "legacyExp4jStillPresent": false
+  },
+  "pluginProfile": {
+    "bytes": 15727496,
+    "sha256": "06aa8e88200e6c490ad762ca815ac0569fbbde470636291bca7353cce9f36ab3",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": true,
+    "legacyExp4jStillPresent": false
+  },
+  "pluginRelease": {
+    "bytes": 15719564,
+    "sha256": "f09419d68f72eab5f7adad43565c96f59c6f13d3eee16d1deb566277e75236a1",
+    "genericApi": true,
+    "mathCapability": true,
+    "core": true,
+    "legacyExp4jStillPresent": false
+  },
+  "mathExtension": {
+    "baseWire": "3/0",
+    "mathCapability": "2/9",
+    "graphResultFormat": 1,
+    "graphAnalysisFormat": 1,
+    "curveResultFormat": 1,
+    "derivativeEvalFormat": 1,
+    "solveEvalFormat": 1,
+    "graphSolveFormat": 1,
+    "geometryEvalFormat": 1,
+    "scalarBatchFormat": 1,
+    "exactFormat": 1,
+    "existingTransactionOrderPreserved": true,
+    "hostStorageIndependent": true,
+    "hostWorkspaceSourceFormat": 9
+  },
+  "sourceOwnership": {
+    "pluginFileCreation": false,
+    "pluginSaveProtocol": false,
+    "apiPersistenceTypes": false
+  },
+  "functionConsumers": {
+    "drawHitLabelsHaveNoEvaluatorOrIpc": true,
+    "constructionsUsePluginSolving": true,
+    "hostExp4j": false
+  }
+}
