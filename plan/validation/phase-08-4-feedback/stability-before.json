@@ -1,0 +1,51 @@
+{
+  "scale": 0.25,
+  "still": {
+    "preparations": 16,
+    "changedPixels": [
+      21823,
+      0
+    ]
+  },
+  "functions": 4,
+  "samples": 1490,
+  "pans": [
+    {
+      "revision": 64,
+      "overlap": 1395,
+      "onOldSamples": 0
+    },
+    {
+      "revision": 73,
+      "overlap": 1205,
+      "onOldSamples": 0
+    },
+    {
+      "revision": 83,
+      "overlap": 1078,
+      "onOldSamples": 0
+    },
+    {
+      "revision": 92,
+      "overlap": 1434,
+      "onOldSamples": 0
+    },
+    {
+      "revision": 102,
+      "overlap": 1120,
+      "onOldSamples": 0.010714285714285714
+    }
+  ],
+  "stillAfterPans": {
+    "preparations": 16,
+    "changedPixels": [
+      0,
+      0
+    ]
+  },
+  "labels": [
+    "y=200\\sin(\\frac{x}{5}) [745.5537,1531.8116][1103.3037,1695.464]",
+    "y=300\\sin(\\frac{x}{40}) [774.228,1507.0431][1159.978,1670.6954]",
+    "y=100\\tan(\\frac{x}{60}) [687.7107,1171.5239][1082.4607,1335.1763]"
+  ]
+}
