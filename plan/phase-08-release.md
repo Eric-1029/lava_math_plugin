@@ -91,6 +91,31 @@
 
 状态（2026-11-24）：18项均已修正，记录见[phase-08-4-review](validation/phase-08-4-review/README.md)。
 
+## P8-4前：合并最新main（2026-11-24）
+
+lava_note合并`origin/main`（258个提交：存储优化PR1–PR7、画布联合优化8B/8C/9/9B、PDF导出、自然排序等），冲突按“优先保留main”并依据main新增的文档处理（合并提交`ed02e746`）：
+
+| 处 | 处理 | 依据 |
+| --- | --- | --- |
+| `MathSnapshot`字段 | main的`nextWorkspaceId`/`nextWorkspacePageId`保留第5–6位，迁移字段排在其后 | kotlinx ProtoBuf按声明位置编号；main用户的文件已用第5–6位（storage-pr6） |
+| 备份 | 用main的“锁内冻结、保留恢复文件”；分支的跳过恢复文件与评审H7的预恢复去掉 | storage-pr4、storage-format |
+| 快照存储 | main的写入探针与`absolutePath`锁，保留分支的`transaction` | storage-pr2 |
+| 渲染器 | main的裁剪与PDF诊断，改用`quickRejectCompat`（minSdk 24） | 平台门槛：API24运行兼容 |
+| 数学保存/页面读取 | main的延迟预览与损坏恢复，包在分支的数学事务内、带页坐标设置 | storage-pr3、storage-pr5 |
+
+合并后的处理（用户决定：清掉手机上旧分支版本写的测试数据，不写迁移；但读不了的笔记元素只是不显示，不能导致笔记打不开）：
+
+1. 构建：main把AGP升到9.5.1；组合构建要求同一版本，lava_plugin_api与本仓库同步升到9.5.1。
+2. 旧分支版本写的数学文件在合并后解不开（第5位类型不同）。数学源、分支嵌入读不了或版本未知时，先按main的隔离规则复制到`quarantine/`，再当作没有（数学源移走；分支嵌入写成空列表，页`math.bin`由PR3从它重建）：笔记照常打开，只是那部分数学不显示。`MathBranchEraCompatibilityTest`用旧布局写出全部数学文件后打开笔记（修正前：`Unreadable math source`，笔记打不开）；main写的带计数器文件可读、迁移后计数器保留。
+3. 计数器（storage-pr6）：分支所有改写`MathSnapshot`的路径都由`copy`保留计数器；删除时写回计数器的修复在合并后仍在。`StorageIdAllocationTest`改为接受分支的版本号。
+4. 备份冻结（storage-pr4）：分支的备份测试改为main的设计（恢复残留原样进入备份）；数学写入都在仓库的笔记锁内，与冻结互斥。
+5. fsync（storage-pr2）：`MathSourceSnapshotStore.retainOriginal`不再吞掉`SyncFailedException`。
+6. 按页写数学与损坏恢复（storage-pr5/pr3）：页`math.bin`的所有写入都经`writeMath`（按内容写版本号）；三处不带页设置的嵌入解析在合并前就存在，`null`表示保留部件已有的坐标设置，不是错误。
+7. lint：main的PDF诊断日志用了API 35的`SystemClock.uptimeNanos()`，API 35以下改用`uptimeMillis`；AGP 9.5.1的lint新报出2个`WrongCall`（2026-07的旧代码，main同样存在），未改。
+8. 回归：三个仓库JVM、lint、边界脚本；真机`:math`、`:absent`、`:recovery`、main的`StorageCorruptionDeviceTest`与`StorageSmokeRestartTest`。
+
+结果（2026-11-24）：API与插件JVM通过（AGP 9.5.1）；宿主JVM 2625/2625（含main新增测试；main的`ImportPipelineTest.aCancelWhileWaitingForTheLockCommitsNothing`合并后跑过一次失败，单独重跑通过，属时序不稳）；lint 6个错误（既有4个＋新lint报出的2个`WrongCall`）；边界脚本通过；真机64/64步通过（`:math`、`:absent`、`:recovery`、存储损坏与重启冒烟、键盘、稳定性、嵌入标签）。
+
 ## 验收门槛
 
 - [ ] API24的原生数学工作区/embed UI + 计算专用插件链路、输入、保存、返回、旋转/分屏有实际结果；物理笔覆盖单独记录。
