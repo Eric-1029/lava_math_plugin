@@ -1,0 +1,204 @@
+modules 185
+
+## The Apache Software License, Version 2.0 (167)
+   androidx.activity:activity:1.13.0  [META-INF/androidx/activity/activity/LICENSE.txt]
+   androidx.activity:activity-compose:1.13.0  [META-INF/androidx/activity/activity-compose/LICENSE.txt]
+   androidx.activity:activity-ktx:1.13.0  [META-INF/androidx/activity/activity-ktx/LICENSE.txt]
+   androidx.annotation:annotation:1.11.0
+   androidx.annotation:annotation-experimental:1.5.0  [META-INF/androidx/annotation/annotation-experimental/LICENSE.txt]
+   androidx.annotation:annotation-jvm:1.11.0  [META-INF/androidx/annotation/annotation/LICENSE.txt]
+   androidx.appcompat:appcompat:1.7.1
+   androidx.appcompat:appcompat-resources:1.7.1
+   androidx.arch.core:core-common:2.2.0
+   androidx.arch.core:core-runtime:2.2.0
+   androidx.autofill:autofill:1.0.0
+   androidx.cardview:cardview:1.0.0
+   androidx.collection:collection:1.5.0
+   androidx.collection:collection-jvm:1.5.0  [META-INF/androidx/collection/collection/LICENSE.txt]
+   androidx.collection:collection-ktx:1.5.0  [META-INF/androidx/collection/collection-ktx/LICENSE.txt]
+   androidx.compose.animation:animation:1.12.0
+   androidx.compose.animation:animation-android:1.12.0
+   androidx.compose.animation:animation-core:1.12.0
+   androidx.compose.animation:animation-core-android:1.12.0
+   androidx.compose.foundation:foundation:1.12.0
+   androidx.compose.foundation:foundation-android:1.12.0
+   androidx.compose.foundation:foundation-layout:1.12.0
+   androidx.compose.foundation:foundation-layout-android:1.12.0
+   androidx.compose.material:material-icons-core:1.7.8
+   androidx.compose.material:material-icons-core-android:1.7.8
+   androidx.compose.material:material-icons-extended:1.7.8
+   androidx.compose.material:material-icons-extended-android:1.7.8
+   androidx.compose.material:material-ripple:1.12.0
+   androidx.compose.material:material-ripple-android:1.12.0
+   androidx.compose.material3:material3:1.5.0-alpha26
+   androidx.compose.material3:material3-android:1.5.0-alpha26
+   androidx.compose.material3:material3-ripple:1.5.0-alpha26
+   androidx.compose.material3:material3-ripple-android:1.5.0-alpha26
+   androidx.compose.material3:material3-window-size-class:1.5.0-alpha26
+   androidx.compose.material3:material3-window-size-class-android:1.5.0-alpha26
+   androidx.compose.runtime:runtime:1.12.0
+   androidx.compose.runtime:runtime-android:1.12.0
+   androidx.compose.runtime:runtime-annotation:1.12.0
+   androidx.compose.runtime:runtime-annotation-android:1.12.0
+   androidx.compose.runtime:runtime-retain:1.12.0
+   androidx.compose.runtime:runtime-retain-android:1.12.0
+   androidx.compose.runtime:runtime-saveable:1.12.0
+   androidx.compose.runtime:runtime-saveable-android:1.12.0
+   androidx.compose.ui:ui:1.12.0
+   androidx.compose.ui:ui-android:1.12.0
+   androidx.compose.ui:ui-geometry:1.12.0
+   androidx.compose.ui:ui-geometry-android:1.12.0
+   androidx.compose.ui:ui-graphics:1.12.0
+   androidx.compose.ui:ui-graphics-android:1.12.0
+   androidx.compose.ui:ui-text:1.12.0
+   androidx.compose.ui:ui-text-android:1.12.0
+   androidx.compose.ui:ui-unit:1.12.0
+   androidx.compose.ui:ui-unit-android:1.12.0
+   androidx.compose.ui:ui-util:1.12.0
+   androidx.compose.ui:ui-util-android:1.12.0
+   androidx.concurrent:concurrent-futures:1.1.0
+   androidx.constraintlayout:constraintlayout:2.2.1  [META-INF/androidx/constraintlayout/constraintlayout/LICENSE.txt]
+   androidx.constraintlayout:constraintlayout-core:1.1.1  [META-INF/androidx/constraintlayout/constraintlayout-core/LICENSE.txt]
+   androidx.coordinatorlayout:coordinatorlayout:1.1.0
+   androidx.core:core:1.19.0  [META-INF/androidx/core/core/LICENSE.txt]
+   androidx.core:core-ktx:1.19.0  [META-INF/androidx/core/core-ktx/LICENSE.txt]
+   androidx.core:core-viewtree:1.0.0  [META-INF/androidx/core/core-viewtree/LICENSE.txt]
+   androidx.cursoradapter:cursoradapter:1.0.0
+   androidx.customview:customview:1.2.0  [META-INF/androidx/customview/customview/LICENSE.txt]
+   androidx.customview:customview-poolingcontainer:1.0.0
+   androidx.datastore:datastore:1.2.1
+   androidx.datastore:datastore-android:1.2.1
+   androidx.datastore:datastore-core:1.2.1
+   androidx.datastore:datastore-core-android:1.2.1
+   androidx.datastore:datastore-core-okio:1.2.1
+   androidx.datastore:datastore-core-okio-jvm:1.2.1  [META-INF/androidx/datastore/datastore-core-okio/LICENSE.txt]
+   androidx.datastore:datastore-preferences:1.2.1
+   androidx.datastore:datastore-preferences-android:1.2.1
+   androidx.datastore:datastore-preferences-core:1.2.1
+   androidx.datastore:datastore-preferences-core-android:1.2.1
+   androidx.datastore:datastore-preferences-proto:1.2.1  [META-INF/androidx/datastore/datastore-preferences-proto/LICENSE.txt]
+   androidx.drawerlayout:drawerlayout:1.1.1
+   androidx.dynamicanimation:dynamicanimation:1.1.0  [META-INF/androidx/dynamicanimation/dynamicanimation/LICENSE.txt]
+   androidx.emoji2:emoji2:1.4.0
+   androidx.emoji2:emoji2-views-helper:1.4.0
+   androidx.fragment:fragment:1.5.7
+   androidx.fragment:fragment-ktx:1.5.7
+   androidx.graphics:graphics-core:1.0.4
+   androidx.graphics:graphics-path:1.0.1
+   androidx.graphics:graphics-shapes:1.0.1
+   androidx.graphics:graphics-shapes-android:1.0.1
+   androidx.ink:ink-authoring:1.1.0-alpha10
+   androidx.ink:ink-authoring-android:1.1.0-alpha10
+   androidx.ink:ink-brush:1.1.0-alpha10
+   androidx.ink:ink-brush-android:1.1.0-alpha10
+   androidx.ink:ink-geometry:1.1.0-alpha10
+   androidx.ink:ink-geometry-android:1.1.0-alpha10
+   androidx.ink:ink-nativeloader:1.1.0-alpha10
+   androidx.ink:ink-nativeloader-android:1.1.0-alpha10
+   androidx.ink:ink-rendering:1.1.0-alpha10
+   androidx.ink:ink-rendering-android:1.1.0-alpha10
+   androidx.ink:ink-strokes:1.1.0-alpha10
+   androidx.ink:ink-strokes-android:1.1.0-alpha10
+   androidx.input:input-motionprediction:1.0.0  [META-INF/androidx/input/input-motionprediction/LICENSE.txt]
+   androidx.interpolator:interpolator:1.0.0
+   androidx.lifecycle:lifecycle-common:2.11.0
+   androidx.lifecycle:lifecycle-common-java8:2.11.0  [META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt]
+   androidx.lifecycle:lifecycle-common-jvm:2.11.0  [META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt]
+   androidx.lifecycle:lifecycle-livedata:2.11.0  [META-INF/androidx/lifecycle/lifecycle-livedata/LICENSE.txt]
+   androidx.lifecycle:lifecycle-livedata-core:2.11.0  [META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt]
+   androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0  [META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt]
+   androidx.lifecycle:lifecycle-process:2.11.0  [META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt]
+   androidx.lifecycle:lifecycle-runtime:2.11.0
+   androidx.lifecycle:lifecycle-runtime-android:2.11.0
+   androidx.lifecycle:lifecycle-runtime-compose:2.11.0
+   androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
+   androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
+   androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0
+   androidx.lifecycle:lifecycle-viewmodel:2.11.0  [META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt]
+   androidx.lifecycle:lifecycle-viewmodel-android:2.11.0
+   androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
+   androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0
+   androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0  [META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt]
+   androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0
+   androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0
+   androidx.loader:loader:1.0.0
+   androidx.navigation:navigation-common:2.9.8
+   androidx.navigation:navigation-common-android:2.9.8
+   androidx.navigation:navigation-compose:2.9.8
+   androidx.navigation:navigation-compose-android:2.9.8
+   androidx.navigation:navigation-runtime:2.9.8
+   androidx.navigation:navigation-runtime-android:2.9.8
+   androidx.navigationevent:navigationevent:1.0.0
+   androidx.navigationevent:navigationevent-android:1.0.0
+   androidx.navigationevent:navigationevent-compose:1.0.0
+   androidx.navigationevent:navigationevent-compose-android:1.0.0
+   androidx.profileinstaller:profileinstaller:1.4.0  [META-INF/androidx/profileinstaller/profileinstaller/LICENSE.txt]
+   androidx.recyclerview:recyclerview:1.2.1
+   androidx.resourceinspection:resourceinspection-annotation:1.0.1
+   androidx.room:room-common:2.8.4
+   androidx.room:room-common-jvm:2.8.4  [META-INF/androidx/room/room-common/LICENSE.txt]
+   androidx.room:room-ktx:2.8.4  [META-INF/androidx/room/room-ktx/LICENSE.txt]
+   androidx.room:room-runtime:2.8.4
+   androidx.room:room-runtime-android:2.8.4
+   androidx.savedstate:savedstate:1.4.0
+   androidx.savedstate:savedstate-android:1.4.0
+   androidx.savedstate:savedstate-compose:1.4.0
+   androidx.savedstate:savedstate-compose-android:1.4.0
+   androidx.savedstate:savedstate-ktx:1.4.0  [META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt]
+   androidx.sqlite:sqlite:2.6.2
+   androidx.sqlite:sqlite-android:2.6.2
+   androidx.sqlite:sqlite-framework:2.6.2
+   androidx.sqlite:sqlite-framework-android:2.6.2
+   androidx.startup:startup-runtime:1.1.1
+   androidx.test.espresso:espresso-idling-resource:3.5.0
+   androidx.tracing:tracing:1.2.0
+   androidx.transition:transition:1.5.0
+   androidx.vectordrawable:vectordrawable:1.1.0
+   androidx.vectordrawable:vectordrawable-animated:1.1.0
+   androidx.versionedparcelable:versionedparcelable:1.1.1
+   androidx.viewpager:viewpager:1.0.0
+   androidx.viewpager2:viewpager2:1.0.0
+   androidx.window:window:1.5.0  [META-INF/androidx/window/window/LICENSE.txt]
+   androidx.window:window-core:1.5.0
+   androidx.window:window-core-android:1.5.0
+   com.google.android.material:material:1.14.0
+   com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+   com.squareup.okio:okio:3.9.1
+   com.squareup.okio:okio-jvm:3.9.1
+   org.jetbrains:annotations:23.0.0
+   org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+   org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0
+
+## BSD-2-Clause (4)
+   org.commonmark:commonmark:0.24.0  [META-INF/LICENSE.txt]
+   org.commonmark:commonmark-ext-gfm-strikethrough:0.24.0  [META-INF/LICENSE.txt]
+   org.commonmark:commonmark-ext-gfm-tables:0.24.0  [META-INF/LICENSE.txt]
+   org.commonmark:commonmark-ext-task-list-items:0.24.0  [META-INF/LICENSE.txt]
+
+## Apache-2.0 (4)
+   org.jetbrains.kotlin:kotlin-stdlib:2.4.10
+   org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.11.0
+   org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.11.0
+   org.jetbrains.kotlinx:kotlinx-serialization-protobuf-jvm:1.11.0
+
+## Apache License, Version 2.0 (3)
+   com.google.guava:failureaccess:1.0.3  [META-INF/LICENSE]
+   com.google.guava:guava:33.6.0-android
+   com.google.j2objc:j2objc-annotations:3.1
+
+## Apache License, Version 2.0 | The Apache Software License, Version 2.0 (3)
+   io.legere:pdfiumandroid:2.0.3
+   io.legere:pdfiumandroid-api:2.0.3
+   io.legere:pdfiumandroid-core:2.0.3
+
+## BSD-3-Clause (1)
+   androidx.datastore:datastore-preferences-external-protobuf:1.2.1  [META-INF/androidx/datastore/datastore-preferences-external-protobuf/LICENSE.txt]
+
+## Apache 2.0 (1)
+   com.google.errorprone:error_prone_annotations:2.47.0
+
+## (none) (1)
+   com.lavacrafter.plugins:math:project
+
+## The Apache License, Version 2.0 (1)
+   org.jspecify:jspecify:1.0.0
