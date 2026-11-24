@@ -125,8 +125,13 @@ internal object MathGraphSolver {
             }
             checkBudget()
             if (points.size > pointLimit) throw TooMany()
+            // The host rejects a whole batch holding a point beyond ±MAX_COORDINATE (requireMatches): such
+            // points are left out, and a problem left with none of the points it found is not answered.
+            val bounded = if (problem.kind == GraphSolve.VALUES) points
+                else points.filter { abs(it.x) <= GraphSolve.MAX_COORDINATE && abs(it.y) <= GraphSolve.MAX_COORDINATE }
+            if (bounded.isEmpty() && points.isNotEmpty()) return GraphSolve.Solution(GraphSolve.UNSUPPORTED, problem.hash(), 0, emptyList())
             return GraphSolve.Solution(GraphSolve.READY, problem.hash(), first.orientation,
-                points.map { CurveBatch.Point(it.x, it.y, false) })
+                bounded.map { CurveBatch.Point(it.x, it.y, false) })
         } catch (cancel: CancellationException) { throw cancel
         } catch (_: Exhausted) { return GraphSolve.Solution(GraphSolve.TIMEOUT, problem.hash(), 0, emptyList())
         } catch (_: TimeoutException) { return GraphSolve.Solution(GraphSolve.TIMEOUT, problem.hash(), 0, emptyList())
@@ -149,7 +154,9 @@ internal object MathGraphSolver {
         val samples = ArrayList<Pair<Double, Double>>()
         var axis = start
         while (axis <= end + ROOT_TOLERANCE) {
-            f(axis)?.let { samples += axis to it }
+            // Never past the range asked about (the last step may overshoot end by the tolerance).
+            val at = axis.coerceAtMost(end)
+            f(at)?.let { samples += at to it }
             axis += step
         }
         if (samples.isEmpty()) return emptyList()
@@ -158,8 +165,9 @@ internal object MathGraphSolver {
             var bestValue = f(guess) ?: return guess
             var probe = guess - step
             while (probe <= guess + step + ROOT_TOLERANCE) {
-                f(probe)?.let { value ->
-                    if (if (findMax) value > bestValue else value < bestValue) { bestValue = value; bestAxis = probe }
+                val at = probe.coerceIn(start, end)
+                f(at)?.let { value ->
+                    if (if (findMax) value > bestValue else value < bestValue) { bestValue = value; bestAxis = at }
                 }
                 probe += step / 8.0
             }

@@ -95,4 +95,12 @@ class MathSolutionSetEvaluatorTest {
             MathSolutionSetEvaluator.evaluate(SolveEval.Request(GraphSolve.ZEROS, "y=x", "x", "", "x", 0.0, 1.0, emptyList()), 1, 2000) { true }
         }
     }
+
+    /** Review P4: an exact root where the denominator vanishes, though Core leaves it unexpanded, is excluded. */
+    @Test fun exactRootsWhereTheDenominatorVanishesAreExcluded() {
+        val result = solve(GraphSolve.ZEROS, "y=\\frac{(x^2-x-1)^2}{x^2-x-1}")
+        assertEquals(SolveEval.READY, result.status)
+        val golden = (1 + sqrt(5.0)) / 2
+        assertTrue(result.solutions.none { kotlin.math.abs(it.x.number - golden) < 1e-6 || kotlin.math.abs(it.x.number - (1 - golden)) < 1e-6 })
+    }
 }

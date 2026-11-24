@@ -21,6 +21,8 @@ class MathPluginService : Service() {
     @Volatile private var destroyed = false
     private class Lane {
         @Volatile var generation = -1L
+        /** cancel/cancelExact stop work up to and including this generation, also the one running. */
+        @Volatile var canceledThrough = -1L
         var pending: Request? = null
         var scheduled = false
     }
@@ -159,6 +161,7 @@ class MathPluginService : Service() {
     }
     private fun caller() = PeerIdentity.requireCaller(this, HostConfig.HOST_PACKAGE)
     private fun cancel(lane: Lane, generation: Long) = synchronized(lane) {
+        if (generation > lane.canceledThrough) lane.canceledThrough = generation
         if (generation >= lane.generation) {
             lane.generation = generation
             lane.pending?.output?.close(); lane.pending = null
@@ -186,7 +189,7 @@ class MathPluginService : Service() {
             try {
                 require(OsConstants.S_ISREG(Os.fstat(request.output.fileDescriptor).st_mode)) { "Output must be a regular host file" }
                 require(request.expression.length <= (if (request.graph != null || request.analyzeVariable != null || request.curve != null) MathProtocol.MAX_INPUT_CHARS else MathProtocol.MAX_EXPRESSION_CHARS) && request.revision >= 0)
-                val canceled = { session.closed || lane.generation != request.generation }
+                val canceled = { session.closed || lane.generation != request.generation || request.generation <= lane.canceledThrough }
                 ParcelFileDescriptor.AutoCloseOutputStream(request.output).use { output ->
                     val plot = request.plot
                     val graph = request.graph
@@ -227,7 +230,7 @@ class MathPluginService : Service() {
             } catch (failure: StackOverflowError) { error = "Expression too deep"
             } catch (failure: OutOfMemoryError) { error = "Expression too large"
             } finally { runCatching { request.output.close() } }
-            if (!session.closed && lane.generation == request.generation) runCatching {
+            if (!session.closed && lane.generation == request.generation && request.generation > lane.canceledThrough) runCatching {
                 if (request.plot == null && request.graph == null && request.solve == null && request.curve == null) session.events.onExactEvaluated(session.id, request.generation, error)
                 else session.events.onEvaluated(session.id, request.generation, error)
             }

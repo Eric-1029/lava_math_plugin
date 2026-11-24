@@ -106,4 +106,17 @@ class MathGraphSolverTest {
         assertEquals(GraphSolve.UNSUPPORTED, solve(problem(GraphSolve.ZEROS, "sin(x)", -10_000.0, 10_000.0)).single().status)
         assertThrows(CancellationException::class.java) { solve(problem(GraphSolve.ZEROS, "x", -1.0, 1.0)) { true } }
     }
+
+    /** Review P1/P2: a point beyond ±MAX_COORDINATE no longer costs the batch; extrema stay in their range. */
+    @Test fun largePointsAreLeftOutAndExtremaStayInTheirRange() {
+        // exp on [0, 30]: the endpoint maximum is about 1e13, beyond what the host accepts.
+        val (large, line) = solve(problem(GraphSolve.MAXIMA, "exp(x)", 0.0, 30.0), problem(GraphSolve.ZEROS, "x-1", -2.0, 2.0))
+        assertTrue(large.points.all { abs(it.y) <= GraphSolve.MAX_COORDINATE })
+        assertEquals(GraphSolve.READY, line.status)
+        assertEquals(1.0, line.points.single().x, 1e-9)
+        val maxima = solve(problem(GraphSolve.MAXIMA, "x", 0.0, 1.0)).single()
+        assertEquals(GraphSolve.READY, maxima.status)
+        assertTrue(maxima.points.isNotEmpty() && maxima.points.all { it.x in 0.0..1.0 })
+        assertTrue(solve(problem(GraphSolve.MINIMA, "-x", 0.0, 1.0)).single().points.all { it.x in 0.0..1.0 })
+    }
 }

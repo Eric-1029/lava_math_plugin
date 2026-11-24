@@ -105,9 +105,12 @@ internal object MathSolutionSetEvaluator {
             } else roots(equation, a, context)
             val numerical = FastRealFunction.compile1(equation, a, engine) ?: MathGraphEvaluator.coreEvaluatorFor(equation, a, engine)
             val denominatorValues = denominators.map { FastRealFunction.compile1(it, a, engine) ?: MathGraphEvaluator.coreEvaluatorFor(it, a, engine) }
+            fun nearZero(i: Int, root: Root) = abs(denominatorValues[i].value(root.value)).let { it.isNaN() || it <= 1e-9 * max(1.0, abs(root.value)) }
+            // Core does not expand a substituted closed form, so a denominator that is zero there may not
+            // evaluate to a literal 0: the numerical test (the approximate branch's) decides as well.
             fun excluded(root: Root): Boolean = denominators.indices.any { i ->
-                if (root.exact != null) context.ev(denominators[i].replaceAll(F.Rule(a, root.exact)).orElse(denominators[i])).isZero
-                else abs(denominatorValues[i].value(root.value)).let { it.isNaN() || it <= 1e-9 * max(1.0, abs(root.value)) }
+                if (root.exact != null) context.ev(denominators[i].replaceAll(F.Rule(a, root.exact)).orElse(denominators[i])).isZero || nearZero(i, root)
+                else nearZero(i, root)
             }
             val ranged = found.filter { inRange(it.value) }.sortedBy { it.value }
             val (domain, outside) = ranged.partition { !excluded(it) }
@@ -137,7 +140,8 @@ internal object MathSolutionSetEvaluator {
                     root.exact != null -> context.result(valueTree.replaceAll(F.Rule(a, root.exact)).orElse(valueTree), hash, revision)
                     else -> approximate(valueNumerical.value(root.value), context, hash, revision)
                 }
-                if (!value.real()) continue
+                // A root in range and in the domain that cannot be listed leaves the set incomplete.
+                if (!value.real()) { allListed = false; continue }
                 // A crossing with a line parallel to the value axis is at its axis position exactly.
                 val residual = if (single != null) 0.0 else abs(numerical.value(root.value))
                 if (!residual.isFinite()) { allListed = false; continue }

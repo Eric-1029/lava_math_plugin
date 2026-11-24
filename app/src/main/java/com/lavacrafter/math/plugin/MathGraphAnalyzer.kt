@@ -10,6 +10,8 @@ import org.matheclipse.core.expression.S
 import org.matheclipse.core.interfaces.IAST
 import org.matheclipse.core.interfaces.IExpr
 import java.util.concurrent.CancellationException
+import kotlin.math.abs
+import kotlin.math.max
 import java.util.concurrent.TimeoutException
 
 /**
@@ -56,6 +58,12 @@ internal object MathGraphAnalyzer {
             fun depends(node: IExpr): Boolean = node == x || (node is IAST && (1 until node.size()).any { depends(node.get(it)) })
             fun num(expr: IExpr): Double? = runCatching { engine.evalDouble(expr) }.getOrNull()?.takeIf(Double::isFinite)
 
+            fun negligibleImaginaryPart(root: IExpr): Boolean {
+                val im = num(F.Im(root)) ?: return true
+                val re = num(F.Re(root)) ?: return true
+                return abs(im) <= 1e-9 * max(1.0, abs(re))
+            }
+
             /** Real roots of g, or null when they cannot all be found exactly. */
             fun realRoots(g: IExpr): List<IExpr>? {
                 val numerator = ev(F.unaryAST1(S.Numerator, ev(F.unaryAST1(S.Together, g))))
@@ -72,8 +80,11 @@ internal object MathGraphAnalyzer {
                     if (equation !is IAST || equation.head() != S.Equal || equation.get(1) != x) return null
                     val root = equation.get(2)
                     if (depends(root)) return null
-                    // Complex roots are not in the real domain.
-                    if (MathExactEvaluator.hasZeroImaginaryPart(engine, root)) root else null
+                    // Complex roots are not in the real domain. A real root in Cardano form keeps an imaginary
+                    // part that is only numerical noise: not provably real, it makes the analysis incomplete.
+                    if (MathExactEvaluator.hasZeroImaginaryPart(engine, root)) root
+                    else if (negligibleImaginaryPart(root)) return null
+                    else null
                 }
             }
 
@@ -157,8 +168,13 @@ internal object MathGraphAnalyzer {
                 complete = false
             }
             checkBudget()
-            return result(GraphAnalysis.READY, complete, conditions.sortedBy { it.approximate }.take(GraphAnalysis.MAX_CONDITIONS),
-                holes.take(GraphAnalysis.MAX_HOLES))
+            // Every kept hole keeps its x ≠ r condition; the other conditions fill the rest in order.
+            val keptHoles = holes.take(GraphAnalysis.MAX_HOLES)
+            val holeConditions = conditions.filter { c -> c.relation == GraphAnalysis.NOT_EQUAL && keptHoles.any { it.axis == c.bound } }
+            val keptConditions = (holeConditions + (conditions - holeConditions.toSet()).sortedBy { it.approximate }
+                .take((GraphAnalysis.MAX_CONDITIONS - holeConditions.size).coerceAtLeast(0)))
+                .take(GraphAnalysis.MAX_CONDITIONS).sortedBy { it.approximate }
+            return result(GraphAnalysis.READY, complete, keptConditions, keptHoles)
         } catch (cancel: CancellationException) { throw cancel
         } catch (_: TimeoutException) { return result(GraphAnalysis.TIMEOUT)
         } catch (_: org.matheclipse.core.eval.exception.TimeoutException) { return result(GraphAnalysis.TIMEOUT)

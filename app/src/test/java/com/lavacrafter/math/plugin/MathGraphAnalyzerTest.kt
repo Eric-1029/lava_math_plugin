@@ -93,4 +93,22 @@ class MathGraphAnalyzerTest {
         assertTrue(analyze("y=\\sqrt[3]{x}").let { it.complete && it.conditions.isEmpty() })
         assertTrue(analyze("x^2+sin(x)").let { it.complete && it.conditions.isEmpty() && it.holes.isEmpty() })
     }
+
+    /** Review P6: real roots that Roots writes with i (Cardano) are not dropped while claiming completeness. */
+    @Test fun realRootsInCardanoFormAreNotSilentlyDropped() {
+        val analysis = analyze("y=\\frac{1}{x^3-3x+1}")
+        assertEquals(GraphAnalysis.READY, analysis.status)
+        if (analysis.complete) assertEquals(3, analysis.conditions.count { it.relation == GraphAnalysis.NOT_EQUAL })
+    }
+
+    /** Review P7: when conditions are cut to MAX_CONDITIONS, every kept hole keeps its x ≠ r condition. */
+    @Test fun truncatedConditionsKeepTheConditionsOfKeptHoles() {
+        val poles = (1..17).joinToString("+") { "\\frac{1}{x-$it}" }
+        val analysis = analyze("y=$poles+\\frac{x^2-400}{x-20}")
+        assertEquals(GraphAnalysis.READY, analysis.status)
+        assertFalse(analysis.complete)
+        assertEquals(GraphAnalysis.MAX_CONDITIONS, analysis.conditions.size)
+        assertTrue(analysis.holes.isNotEmpty())
+        for (hole in analysis.holes) assertTrue(analysis.conditions.any { it.relation == GraphAnalysis.NOT_EQUAL && it.bound == hole.axis })
+    }
 }
