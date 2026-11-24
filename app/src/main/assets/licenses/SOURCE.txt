@@ -1,0 +1,19 @@
+Lava Math plugin — corresponding source
+
+This application is free software under the GNU General Public License version 3 only
+(GPL-3.0-only.txt). It contains Symja (matheclipse-core, -parser, -external 3.2.0) under the GNU Lesser
+General Public License version 3 (LGPL-3.0-only.txt) and other modules listed in THIRD_PARTY_NOTICES.txt.
+
+The complete corresponding source of this build is:
+
+- the plugin: https://github.com/Eric-1029/lava_math_plugin at the commit shown on the plugin's
+  screen ("source") and in its version name;
+- the protocol library it is built with: https://github.com/Eric-1029/lava_plugin_api at the commit
+  recorded for that plugin commit (the two repositories are checked out side by side);
+- every other module: the exact versions in THIRD_PARTY_NOTICES.txt, from Maven Central; Symja's own
+  source is https://github.com/axkr/symja_android_library (tag v3.2.0).
+
+To rebuild, including with a modified version of Symja or any other module: check out both
+repositories side by side, change the dependency in app/build.gradle.kts if wanted, and run
+./gradlew assembleRelease (JDK 17, Android SDK 37). A rebuilt plugin pairs with lava_note only when both
+are signed with the same key.

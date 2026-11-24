@@ -12,6 +12,16 @@ val releaseSigningProperties = Properties()
 val hasReleaseSigning = releaseSigningPropertiesFile.exists() && releaseKeystoreFile.exists()
 if (hasReleaseSigning) releaseSigningPropertiesFile.inputStream().use { releaseSigningProperties.load(it) }
 else println("Release signing files not found. Release builds will be unsigned.")
+
+// P8-2: the build names the exact source it came from (GPL corresponding source), shown on the plugin's screen.
+fun gitState(dir: File): String {
+    fun git(vararg args: String) = providers.exec { commandLine("git", "-C", dir.path, *args); isIgnoreExitValue = true }
+        .standardOutput.asText.map { it.trim() }.getOrElse("")
+    val commit = git("rev-parse", "--short=12", "HEAD").ifEmpty { return "unknown" }
+    return commit + if (git("status", "--porcelain", "--untracked-files=no").isNotEmpty()) "-dirty" else ""
+}
+val sourceCommit = gitState(rootDir)
+val apiSourceCommit = gitState(rootDir.resolve("../lava_plugin_api"))
 android {
     namespace = "com.lavacrafter.math.plugin"
     compileSdk = 37
@@ -23,6 +33,10 @@ android {
         versionName = "1.0.0-alpha.1"
         manifestPlaceholders["hostPackage"] = "com.lavacrafter.notes"
         buildConfigField("String", "HOST_PACKAGE", "\"com.lavacrafter.notes\"")
+        buildConfigField("String", "SOURCE_URL", "\"https://github.com/Eric-1029/lava_math_plugin\"")
+        buildConfigField("String", "SOURCE_COMMIT", "\"$sourceCommit\"")
+        buildConfigField("String", "API_SOURCE_URL", "\"https://github.com/Eric-1029/lava_plugin_api\"")
+        buildConfigField("String", "API_SOURCE_COMMIT", "\"$apiSourceCommit\"")
     }
     buildFeatures { buildConfig = true }
     signingConfigs {
