@@ -168,6 +168,19 @@ lava_note合并`origin/main`（258个提交：存储优化PR1–PR7、画布联�
 
 记录：[validation/phase-08-4-acceptance/](validation/phase-08-4-acceptance/README.md)。
 
+## P8-4后：PR #151 评审修正（2026-11-25）
+
+| 评审项 | 修正（只改lava_note） | 验证 |
+| --- | --- | --- |
+| 旋转/镜像后数学页无法保存 | 副本带着原对象的身份（尚未盖上部件编号时为0），两个对象声明同一ID，`canonical()`拒绝整次保存。副本改为新身份并丢弃派生值；`canonical()`遇到重复ID时改分配新ID，不再失败 | `MathConstraintExactTest.aRotatedCopyIsANewObjectAndThePageSaves`、`MathSourceMigrationTest.twoObjectsClaimingOneIdentityAreSavedWithTwo`（修正前均失败） |
+| 插件超时后实时绘制永久停止 | `withTimeout`抛出的是取消异常，调用方当作自身取消；改为`withPluginTimeout`，超时是普通`IOException`（`MathPluginTimeoutException`） | `MathPluginTimeoutTest`（含合法null结果不被当作超时，首版即错在此） |
+| 画布数学保存失败后不重试、改动被覆盖 | 页面只在写入成功后标记已保存 | `CanvasMathControllerTest`（修正前失败） |
+| 坐标系设置可能丢失 | 保存改在`persistenceScope`上，与部件保存相同 | 真机`coordinatesAppliedJustBeforeLeavingThePageAreSaved`通过；去掉修正时也通过（本机离开页面要等部件保存，坐标写入先完成），作为回归保护 |
+| 小问题 | 函数状态文字在镜像坐标下正向绘制；旧插件（低于math2/3）提示“函数需要更新的数学插件”而非“无法识别”；绑定失败不留`result-*.pending`；缩略图按源页坐标系解析嵌入（极坐标、空源页不再误报来源缺失）；画布内容层与数学覆盖层只在变化时重绘 | `MathFunctionReadFailureTest`；其余按代码核对 |
+| 打开旧笔记时写入精确值与缩略图 | 不改：笔记页部件打开时计算精确值并随页保存是既有设计（`MainActivityMathExactCanvasE2eTest`），导出与缩略图依赖它。用户2026-11-25决定保持现状 | — |
+
+验证：宿主JVM 2637/2637（新增7项）；真机`@install-plugin :math`、键盘、边缘、`:absent`：第一次运行中途手机息屏锁定，15步因界面不在前台失败（`No compose hierarchies`）；解锁后重跑这15步全部通过，其余39步首次即通过。
+
 ## 验收门槛
 
 - [x] 真机（SM-S948W）上原生数学工作区/embed UI + 计算专用插件链路、输入、保存、返回、旋转/分屏有实际结果；物理笔覆盖单独记录。低版本兼容以minSdk24配置与lint NewApi 0为门槛（用户2026-11-11决定）。
