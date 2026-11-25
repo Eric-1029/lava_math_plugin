@@ -1,0 +1,252 @@
+PASS @install-plugin (0.5s)
+PASS 02-MathConstructionSolveDeviceTest (1.7s)
+PASS 03-MathEditorSelectionSyncDeviceTest (3.1s)
+PASS 04-MathExactConstraintsDeviceTest (14.2s)
+PASS 05-MathExactGeometryDeviceTest (1.5s)
+PASS 06-MathExactLabelsScreenDeviceTest (4.2s)
+PASS 07-MathExactSixExamplesDeviceTest (14.2s)
+PASS 08-MathFunctionAnalysisDeviceTest (1.2s)
+PASS 09-MathFunctionHoleExportDeviceTest (1.6s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/09-MathFunctionHoleExportDeviceTest/e2e/math-function-hole/hole.pdf
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/09-MathFunctionHoleExportDeviceTest/e2e/math-function-hole/pdf.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/09-MathFunctionHoleExportDeviceTest/e2e/math-function-hole/preview.png
+PASS 10-MathAdaptiveSamplingDeviceTest (1.3s)
+PASS 11-MathCurveDeviceTest (1.3s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/11-MathCurveDeviceTest/e2e/math-p7-curves/timings.json
+PASS 12-MathCurveExportDeviceTest (1.3s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/12-MathCurveExportDeviceTest/e2e/math-p7-curve-export/checks.json
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/12-MathCurveExportDeviceTest/e2e/math-p7-curve-export/output.pdf
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/12-MathCurveExportDeviceTest/e2e/math-p7-curve-export/pdf.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/12-MathCurveExportDeviceTest/e2e/math-p7-curve-export/preview.png
+PASS 13-MathDerivativeDeviceTest (1.1s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/13-MathDerivativeDeviceTest/e2e/math-p7-derivatives/timings.json
+PASS 14-MathPluginRobustnessDeviceTest (1.4s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/14-MathPluginRobustnessDeviceTest/e2e/math-plugin-robustness/timings.json
+PASS 15-MathExactSolutionDeviceTest (1.8s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/15-MathExactSolutionDeviceTest/e2e/math-p7-solutions/timings.json
+PASS 16-MathFunctionColdExportDeviceTest (1.7s)
+PASS 17-MathFunctionInputDeviceTest (5.9s)
+PASS 18-MathInputClientDeviceTest (1.0s)
+PASS 19-MathLiveFunctionDeviceTest (6.9s)
+PASS 20-MathMigrationBaselineDeviceTest (1.8s)
+PASS 21-MathNumericEditorDeviceTest (7.4s)
+PASS 22-MathPageNavigationDeviceTest (6.1s)
+PASS 23-MathPaperDeviceIntegrationTest (8.4s)
+PASS 24-MathPluginComputeDeviceTest (2.0s)
+PASS 25-MathPluginExactDeviceTest (21.6s)
+PASS 26-MathPluginPocDeviceTest (29.8s)
+PASS 27-MathPluginRenderingDeviceTest (9.9s)
+PASS 28-MainActivityMathEmbedSelectionE2eTest (8.3s)
+PASS 29-MainActivityMathExactCanvasE2eTest (3.3s)
+PASS 30-MainActivityMathProductionEntryE2eTest (35.7s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/0-math-page.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/1-points.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/2-line-selected.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/3-midpoint-selected.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/3-midpoint-tool.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/4-midpoint.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/5-point-on-line.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/6-circle.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/7-intersection.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/8-function.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/9-back-to-first-paper.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/9a-second-paper.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/point-1_3--5.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/point-3--8.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/30-MainActivityMathProductionEntryE2eTest/e2e/math-c3-entry/point-5-1_7.png
+PASS 31-MainActivityMathEmbedProductionE2eTest (12.8s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/31-MainActivityMathEmbedProductionE2eTest/e2e/math-c3-embed/1-embed-selection.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/31-MainActivityMathEmbedProductionE2eTest/e2e/math-c3-embed/2-embed-placed.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/31-MainActivityMathEmbedProductionE2eTest/e2e/math-c3-embed/3-embed-transformed.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/31-MainActivityMathEmbedProductionE2eTest/e2e/math-c3-embed/4-source-edited.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/31-MainActivityMathEmbedProductionE2eTest/e2e/math-c3-embed/5-canvas-after-edit.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/31-MainActivityMathEmbedProductionE2eTest/e2e/math-c3-embed/6-restored.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/31-MainActivityMathEmbedProductionE2eTest/e2e/math-c3-embed/tap-a.txt
+PASS 32-MainActivityMathSplitPaneE2eTest (10.6s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/32-MainActivityMathSplitPaneE2eTest/e2e/math-c3-split/1-split.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/32-MainActivityMathSplitPaneE2eTest/e2e/math-c3-split/2-bottom-focused.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/32-MainActivityMathSplitPaneE2eTest/e2e/math-c3-split/3-editing.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/32-MainActivityMathSplitPaneE2eTest/e2e/math-c3-split/4-edited-in-other-pane.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/32-MainActivityMathSplitPaneE2eTest/e2e/math-c3-split/result.txt
+PASS 33-MainActivityMathUndoRedoE2eTest (25.7s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/33-MainActivityMathUndoRedoE2eTest/e2e/math-c3-undo/1-placed.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/33-MainActivityMathUndoRedoE2eTest/e2e/math-c3-undo/2-after-history.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/33-MainActivityMathUndoRedoE2eTest/e2e/math-c3-undo/panes-undone.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/33-MainActivityMathUndoRedoE2eTest/e2e/math-c3-undo/panes.png
+PASS 34-MainActivityMathLifecycleE2eTest (16.9s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/34-MainActivityMathLifecycleE2eTest/e2e/math-c3-lifecycle/1-editing.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/34-MainActivityMathLifecycleE2eTest/e2e/math-c3-lifecycle/2-back.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/34-MainActivityMathLifecycleE2eTest/e2e/math-c3-lifecycle/reconnected.png
+PASS 35-MainActivityMathDataLifecycleE2eTest (11.4s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/35-MainActivityMathDataLifecycleE2eTest/e2e/math-c3-data/1-two-embeds.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/35-MainActivityMathDataLifecycleE2eTest/e2e/math-c3-data/2-copy-edited.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/35-MainActivityMathDataLifecycleE2eTest/e2e/math-c3-data/3-restored.png
+PASS 36-MainActivityMathHighFrequencyE2eTest (35.2s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/36-MainActivityMathHighFrequencyE2eTest/e2e/math-c3-burst/function.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/36-MainActivityMathHighFrequencyE2eTest/e2e/math-c3-burst/point.png
+PASS 37-MainActivityMathInputE2eTest (7.2s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/37-MainActivityMathInputE2eTest/e2e/math-c4-input/1-full-width.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/37-MainActivityMathInputE2eTest/e2e/math-c4-input/2-saved.png
+PASS 38-MainActivityMathFunctionHoleE2eTest (9.1s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/38-MainActivityMathFunctionHoleE2eTest/e2e/math-p6-hole/1-hole.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/38-MainActivityMathFunctionHoleE2eTest/e2e/math-p6-hole/2-hover.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/38-MainActivityMathFunctionHoleE2eTest/e2e/math-p6-hole/3-settings.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/38-MainActivityMathFunctionHoleE2eTest/e2e/math-p6-hole/4-canvas-embed.png
+PASS 39-MainActivityMathPiecewiseE2eTest (6.4s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/39-MainActivityMathPiecewiseE2eTest/e2e/math-p7-piecewise/1-preview.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/39-MainActivityMathPiecewiseE2eTest/e2e/math-p7-piecewise/2-page.png
+PASS 40-MainActivityNotePageMathE2eTest (4.3s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/40-MainActivityNotePageMathE2eTest/e2e/math-p7-note-page/1-note-page.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/40-MainActivityNotePageMathE2eTest/e2e/math-p7-note-page/2-workspace.png
+PASS 41-MainActivityMathCoordinatesE2eTest (15.3s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/41-MainActivityMathCoordinatesE2eTest/e2e/math-p7-coordinates/1-settings.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/41-MainActivityMathCoordinatesE2eTest/e2e/math-p7-coordinates/2-rectangular.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/41-MainActivityMathCoordinatesE2eTest/e2e/math-p7-coordinates/3-polar.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/41-MainActivityMathCoordinatesE2eTest/e2e/math-p7-coordinates/4-recreated.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/41-MainActivityMathCoordinatesE2eTest/e2e/math-p7-coordinates/5-embed.png
+PASS 42-MainActivityMathCurveE2eTest (18.8s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/42-MainActivityMathCurveE2eTest/e2e/math-p7-curves-ui/1-parametric-field.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/42-MainActivityMathCurveE2eTest/e2e/math-p7-curves-ui/2-polar-field.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/42-MainActivityMathCurveE2eTest/e2e/math-p7-curves-ui/3-implicit-field.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/42-MainActivityMathCurveE2eTest/e2e/math-p7-curves-ui/4-three-curves.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/42-MainActivityMathCurveE2eTest/e2e/math-p7-curves-ui/5-settings.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/42-MainActivityMathCurveE2eTest/e2e/math-p7-curves-ui/6-recreated.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/42-MainActivityMathCurveE2eTest/e2e/math-p7-curves-ui/7-embed.png
+PASS 43-MainActivityMathUndefinedE2eTest (13.7s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/43-MainActivityMathUndefinedE2eTest/e2e/math-p7-undefined/1-defined.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/43-MainActivityMathUndefinedE2eTest/e2e/math-p7-undefined/2-undefined.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/43-MainActivityMathUndefinedE2eTest/e2e/math-p7-undefined/3-list.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/43-MainActivityMathUndefinedE2eTest/e2e/math-p7-undefined/4-restored.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/43-MainActivityMathUndefinedE2eTest/e2e/math-p7-undefined/5-recreated.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/43-MainActivityMathUndefinedE2eTest/e2e/math-p7-undefined/6-deleted.png
+PASS 44-MainActivityMathDerivativeE2eTest (14.3s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/44-MainActivityMathDerivativeE2eTest/e2e/math-p7-derivative/1-function.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/44-MainActivityMathDerivativeE2eTest/e2e/math-p7-derivative/2-derivative.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/44-MainActivityMathDerivativeE2eTest/e2e/math-p7-derivative/3-tangent-field.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/44-MainActivityMathDerivativeE2eTest/e2e/math-p7-derivative/4-tangent.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/44-MainActivityMathDerivativeE2eTest/e2e/math-p7-derivative/5-cubic.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/44-MainActivityMathDerivativeE2eTest/e2e/math-p7-derivative/6-derivative-settings.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/44-MainActivityMathDerivativeE2eTest/e2e/math-p7-derivative/7-recreated.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/44-MainActivityMathDerivativeE2eTest/e2e/math-p7-derivative/8-source-deleted.png
+PASS 45-MainActivityMathViewportPerformanceE2eTest (20.9s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/45-MainActivityMathViewportPerformanceE2eTest/e2e/math-viewport-performance/low.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/45-MainActivityMathViewportPerformanceE2eTest/e2e/math-viewport-performance/perf.json
+PASS 46-MainActivityMathComplexFunctionE2eTest (170.9s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/all.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/input-0.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/input-1.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/input-2.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/input-3.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/input-4.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/input-5.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/input-6.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/input-7.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/page-0.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/page-1.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/page-2.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/page-3.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/page-4.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/page-5.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/page-6.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/46-MainActivityMathComplexFunctionE2eTest/e2e/math-complex-functions/page-7.png
+PASS 47-MainActivityMathExactSolutionE2eTest (13.4s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/47-MainActivityMathExactSolutionE2eTest/e2e/math-p7-solutions/1-page.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/47-MainActivityMathExactSolutionE2eTest/e2e/math-p7-solutions/2-crossing.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/47-MainActivityMathExactSolutionE2eTest/e2e/math-p7-solutions/3-crossing-settings.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/47-MainActivityMathExactSolutionE2eTest/e2e/math-p7-solutions/4-numeric.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/47-MainActivityMathExactSolutionE2eTest/e2e/math-p7-solutions/5-followed.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/47-MainActivityMathExactSolutionE2eTest/e2e/math-p7-solutions/6-recreated.png
+PASS 48-MainActivityMathKeypadE2eTest (59.9s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/1-dialog-keypad.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/1-keypad.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/1-piecewise.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/2-added.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/2-latex.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/3-feedback-keys.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/4-deep-empty.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/5-deep-filled.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/6-nested-fractions.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/7-nested-numerators.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/8-missing-marked.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/8b-empty-exponent-marked.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/48-MainActivityMathKeypadE2eTest/e2e/math-p7-keypad/9-implicit-reason.png
+PASS 49-MainActivityMathEdgeE2eTest (15.9s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/drag-0.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/drag-100.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/drag-1000.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/drag-250.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/drag-500.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/during-1200.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/during-300.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/during-600.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/during-900.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/edge.json
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/fling-0.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/fling-100.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/fling-1000.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/fling-250.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/fling-500.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/49-MainActivityMathEdgeE2eTest/e2e/math-edge/still.png
+PASS @uninstall-plugin (0.2s)
+PASS 51-MathPluginAbsentDeviceTest (2.9s)
+PASS 52-MathFunctionOfflineDeviceTest (2.5s)
+PASS 53-MathNumericEditorOfflineDeviceTest (2.3s)
+PASS 54-MathFunctionExportOfflineDeviceTest (1.1s)
+PASS 55-MathConstructionOfflineDeviceTest (1.5s)
+PASS 56-MainActivityMathPluginAbsentE2eTest (8.1s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/56-MainActivityMathPluginAbsentE2eTest/e2e/math-c3-absent/1-recoloured.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/56-MainActivityMathPluginAbsentE2eTest/e2e/math-c3-absent/2-ink.png
+PASS @install-plugin (0.5s)
+PASS 58-PluginDocumentRecoveryDeviceTest-killBeforeCommit (1.0s)
+PASS 59-PluginDocumentRecoveryDeviceTest-verifyBeforeCommit (1.0s)
+PASS 60-PluginDocumentRecoveryDeviceTest-killAfterCommit (1.4s)
+PASS 61-PluginDocumentRecoveryDeviceTest-verifyAfterCommit (1.6s)
+PASS 62-MainActivityMathProcessDeathE2eTest-killWhileSaving (8.6s)
+PASS 63-MainActivityMathProcessDeathE2eTest-reopenAfterProcessDeath (6.6s)
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/63-MainActivityMathProcessDeathE2eTest-reopenAfterProcessDeath/e2e/math-c3-process-death/recovered-and-edited.png
+   /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119/63-MainActivityMathProcessDeathE2eTest-reopenAfterProcessDeath/e2e/math-c3-process-death/recovered.txt
+FAIL 64-MainActivityPdfDuplicateE2eTest (125.6s)
+There were 4 failures:
+1) duplicateFirstPdfPageWithoutInk(com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest.openAfterDuplicating(MainActivityPdfDuplicateE2eTest.kt:96)
+	at com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest.duplicateFirstPdfPageWithoutInk(MainActivityPdfDuplicateE2eTest.kt:110)
+2) duplicateOnlyPdfPageWithInk(com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest.openAfterDuplicating(MainActivityPdfDuplicateE2eTest.kt:96)
+	at com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest.duplicateOnlyPdfPageWithInk(MainActivityPdfDuplicateE2eTest.kt:112)
+3) duplicateFirstPdfPageWithInk(com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest.openAfterDuplicating(MainActivityPdfDuplicateE2eTest.kt:96)
+	at com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest.duplicateFirstPdfPageWithInk(MainActivityPdfDuplicateE2eTest.kt:111)
+4) duplicateOnlyPdfPageTwiceWithoutInk(com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest.openAfterDuplicating(MainActivityPdfDuplicateE2eTest.kt:96)
+	at com.lavacrafter.notes.automation.MainActivityPdfDuplicateE2eTest.duplicateOnlyPdfPageTwiceWithoutInk(MainActivityPdfDuplicateE2eTest.kt:113)
+
+FAILURES!!!
+Tests run: 4,  Failures: 4
+FAIL 65-MainActivityUnreadablePageE2eTest (62.8s)
+There were 2 failures:
+1) firstPageRebuiltFromLegacyOpensNormally(com.lavacrafter.notes.automation.MainActivityUnreadablePageE2eTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at com.lavacrafter.notes.automation.MainActivityUnreadablePageE2eTest.openWithDamagedFirstPage(MainActivityUnreadablePageE2eTest.kt:71)
+	at com.lavacrafter.notes.automation.MainActivityUnreadablePageE2eTest.firstPageRebuiltFromLegacyOpensNormally(MainActivityUnreadablePageE2eTest.kt:93)
+2) firstPageNoCopyCanRebuildShowsPlaceholder(com.lavacrafter.notes.automation.MainActivityUnreadablePageE2eTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at com.lavacrafter.notes.automation.MainActivityUnreadablePageE2eTest.openWithDamagedFirstPage(MainActivityUnreadablePageE2eTest.kt:71)
+	at com.lavacrafter.notes.automation.MainActivityUnreadablePageE2eTest.firstPageNoCopyCanRebuildShowsPlaceholder(MainActivityUnreadablePageE2eTest.kt:94)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+PASS 66-StorageSmokeRestartTest-prepare (6.0s)
+PASS @force-stop (0.0s)
+PASS 68-StorageSmokeRestartTest-assertAfterRestart (4.0s)
+PASS 69-NotePdfExportDeviceIntegrationTest (6.2s)
+PASS 70-NotePreviewGeneratorDeviceIntegrationTest (1.1s)
+PASS 71-PageStoreDeviceIntegrationTest (1.1s)
+PASS 72-StorageCorruptionDeviceTest (1.5s)
+PASS 73-PdfImportDeviceIntegrationTest (1.1s)
+PASS 74-StalePageIndexPreviewDeviceTest (1.7s)
+PASS 75-FolderTrashDeviceTest (1.5s)
+69/71 test steps passed; artifacts: /home/eric/lava/StudioProjects/lava_note/build/device-test/20261124-210119

@@ -142,9 +142,35 @@ lava_note合并`origin/main`（258个提交：存储优化PR1–PR7、画布联�
 
 验证：宿主JVM 2630/2630；真机`:math`与键盘46/47通过，`MainActivityMathCurveE2eTest`一次因点“嵌入”未生效（未进入嵌入模式）失败，单独重跑两次均通过，判为偶发。
 
+## P8-4：发布验收（2026-11-24开始）
+
+**计划复查（开始前）**
+
+| 发现 | 处理 |
+| --- | --- |
+| 验收门槛第1项与末段写“API24验收”，与用户2026-11-11决定（只在真机验收）和本计划核对表矛盾 | 改为真机验收，API24以minSdk24与lint NewApi 0为门槛 |
+| 核对表写“main有249个提交不在分支上”“不向main发PR” | 已过时：2026-11-24已合并最新main（`ed02e746`），分支有指向main的PR #151（用户建立）。核对表保留为开始时的记录 |
+| “先内部alpha使用feature flag” | 宿主没有数学插件功能开关（核对表）；alpha即用户真机上的release双APK。用户2026-11-24决定：lava_note不需要功能开关 |
+| 第5项回滚 | main只读v7数学（`setOf(7)`），分支写v8–12：回滚到main构建会读不到数学。回滚只能指向本分支的构建；v7原文保留为`math_snapshot.bin.v7-original` |
+| 第6项性能与内存 | 上次A/B在P7收尾；之后插件有P8-4评审修正，宿主有采样网格对齐与裁剪剔除，需重测 |
+
+**步骤**（自动化部分在Debug/Profile上跑，与release同源；release包只由`install_release.py --confirm-release`安装，测试不驱动它）
+
+| 步 | 内容 | 门槛 |
+| --- | --- | --- |
+| A1 | 三仓库clean构建、JVM、lint（插件与API 0错误，宿主NewApi 0）、边界脚本、`verifyProfileIsolation`/`verifyReleaseIsolation` | 3、7、第1项的低版本门槛 |
+| A2 | 真机联合组：`@install-plugin :math`、键盘、边缘、`:absent`、`:recovery` | 1、2（缺插件）、3、4（数学部分）、6（精确结构） |
+| A3 | 非数学回归：存储、PDF导出与导入、缩略图、回收站、不可读页、文件夹回收站等设备测试 | 3、4 |
+| A4 | 性能与内存：与P7收尾插件同机A/B（`MathKernelPerformanceDeviceTest`三轮）；视口性能测试 | 6 |
+| A5 | release双APK：构建、签名证书一致、绑定权限为signature级、安装回读 | 2 |
+| A6 | 用户在release上手动验收（清单见验收记录）：安装顺序与缺插件、插件卸载重装、真实笔记、备份恢复、PDF、旋转/分屏、物理笔 | 1、2、4 |
+| A7 | 三个仓库的分支/SHA、API版本、结果与Git状态 | 9 |
+
+记录：[validation/phase-08-4-acceptance/](validation/phase-08-4-acceptance/README.md)。
+
 ## 验收门槛
 
-- [ ] API24的原生数学工作区/embed UI + 计算专用插件链路、输入、保存、返回、旋转/分屏有实际结果；物理笔覆盖单独记录。
+- [ ] 真机（SM-S948W）上原生数学工作区/embed UI + 计算专用插件链路、输入、保存、返回、旋转/分屏有实际结果；物理笔覆盖单独记录。低版本兼容以minSdk24配置与lint NewApi 0为门槛（用户2026-11-11决定）。
 - [ ] 两端签名和权限匹配；安装顺序、新旧兼容、缺插件及升级/卸载场景可恢复。
 - [ ] 删除宿主旧计算路径后，原生 UI/renderer 与其他笔记功能正常，绘制热路径无 IPC/CAS。
 - [ ] 真实笔记复制、分支、删除/回收站、备份恢复、PDF 和缩略图回归通过。
@@ -153,9 +179,11 @@ lava_note合并`origin/main`（258个提交：存储优化PR1–PR7、画布联�
 - [ ] 插件/API无文档保存、持久化格式、v7导入或私有文件；无插件时宿主仍可编辑并正式保存，所有源/草稿/结果缓存/备份归宿主。
 - [ ] GPL 标记、Apache 归属、实际 Symja/第三方模块许可、源码和分发清单核对完成。
   - 插件与API：[P8-2](validation/phase-08-2/README.md)完成核对；源码仓库公开（或其他提供源码的方式）待用户决定。
-  - 宿主：[P8-3](validation/phase-08-3/README.md)完成核对（185个模块均为Apache-2.0/BSD，无GPL/LGPL）；宿主APK没有许可/第三方声明界面（upstream既有），是否在本分支补充待用户决定。
+  - 宿主：[P8-3](validation/phase-08-3/README.md)完成核对（185个模块均为Apache-2.0/BSD，无GPL/LGPL）；宿主APK没有许可/第三方声明界面（upstream既有）。用户2026-11-24决定：宿主许可界面暂不改动。
 - [ ] 三个仓库分别记录分支/SHA、API 版本、验证结果和最终 Git 状态，区分已提交、未提交与已发布。
 
 先内部 alpha 使用 feature flag 和测试笔记，再以小批真实笔记验证 beta，最后启用默认。发布、推送和部署按当时授权执行，本计划不代表这些操作已完成。
 
-平台门槛：本阶段仅维护 API24 运行兼容与验收；共享测试在 API24 执行，不维护 API37 专项或双平台矩阵。compileSdk/targetSdk 37 编译配置另行管理。
+用户2026-11-24决定：暂不处理发布（分批、源码提供方式与对外分发都留待以后）；lava_note不加功能开关。
+
+平台门槛：按用户2026-11-11决定只在真机（SM-S948W，Android17/API37）验收；API24运行兼容以minSdk24配置、宿主与插件lint NewApi 0为门槛，API24设备未运行时如实记录。compileSdk/targetSdk 37编译配置另行管理。
