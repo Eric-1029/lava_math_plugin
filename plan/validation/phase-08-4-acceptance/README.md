@@ -66,9 +66,9 @@
 | 绑定权限 | 宿主定义`com.lavacrafter.notes.permission.BIND_LAVA_PLUGIN`，protectionLevel `signature`；插件声明使用并以它保护服务 |
 | 版本 | 宿主`com.lavacrafter.notes` 1.0，插件`com.lavacrafter.math.plugin` 1.0.0-alpha.1；`install_release.py`安装回读一致（2026-11-24 20:50） |
 
-## A6 用户在release上手动验收（待用户）
+## A6 用户在release上手动验收（通过）
 
-自动化不能覆盖的部分（release包、物理笔、真实笔记）。结果由用户反馈后记录。
+自动化不能覆盖的部分（release包、物理笔、真实笔记）。用户2026-11-24按下列清单在release双APK上完成，**全部通过**（第1步卸载插件后由`install_release.py --confirm-release --no-build`重装）。
 
 1. 缺插件：系统设置中卸载“Lava 数学插件”→打开含函数的笔记与数学页：不崩溃，已有图形保留，可编辑并保存其他内容；新建函数时提示插件不可用。
 2. 重装插件（由`install_release.py --confirm-release`重装）→回到应用：函数重新计算并显示，不需要重启应用。
@@ -80,7 +80,13 @@
 8. 旋转屏幕、分屏下编辑函数与键盘输入，保存后返回。
 9. S Pen：数学页上用笔选择与操作、笔记上与嵌入交互；Air command悬浮按钮遮挡时的表现另记。
 
-不做：卸载宿主（会删除全部笔记）。安装顺序中“先插件后宿主”因此不在本机release上验证。
+不做：卸载宿主（会删除全部笔记）。安装顺序中“先插件后宿主”因此不在本机release上验证。Debug上有对应证据：A4之后卸载Debug宿主与测试包、保留Debug插件，再由运行器安装宿主，随后视口测试（依赖插件计算函数）3次通过。
+
+## 回滚说明（门槛第5项）
+
+- 本分支写v8–12数学（note级`math/math_snapshot.bin`，以及内容需要时的分支嵌入与页`math.bin`）；main只读v7（`setOf(7)`）。回滚只能指向本分支的构建。
+- 首次正式保存前，原v7/v8数学源逐字节保留为同目录`math_snapshot.bin.v7-original`/`.v8-original`（含未识别字段），随笔记复制、备份、恢复、删除（[P5-C记录](../../phase-05c-production-migration.md)、`lava_note/docs/ARCHITECTURE_AND_MIGRATION_PLAN.md`）。
+- 若必须回到只读v7的宿主：先用本分支构建导出备份；再把各笔记的`.v7-original`改回`math_snapshot.bin`。迁移后的数学编辑会丢失；需要v10+的分支嵌入/页数学（曲线、分段等）不能被旧宿主读取。
 
 ## 用户决定（2026-11-24）
 
